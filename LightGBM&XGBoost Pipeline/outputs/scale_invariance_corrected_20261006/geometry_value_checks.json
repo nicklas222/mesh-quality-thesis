@@ -1,0 +1,5002 @@
+[
+  {
+    "geometry_key": "b5680.step",
+    "diagonal_mm": 50.472520983789146,
+    "bbox_surface_area_mm2": 3111.257909169896,
+    "body_surface_area_mm2": 2871.610609939148,
+    "volume_mm3": 6070.751285821894,
+    "normalized_volume": 0.04721472328460106,
+    "surface_area_to_bbox_surface_area": 0.9229741454334504,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5681.step",
+    "diagonal_mm": 50.281853077137306,
+    "bbox_surface_area_mm2": 3047.714341246987,
+    "body_surface_area_mm2": 2850.7343554763565,
+    "volume_mm3": 5819.104057684263,
+    "normalized_volume": 0.045774361934258705,
+    "surface_area_to_bbox_surface_area": 0.9353679630978686,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5682.step",
+    "diagonal_mm": 50.26538132392384,
+    "bbox_surface_area_mm2": 3047.1596054062225,
+    "body_surface_area_mm2": 2836.934659057932,
+    "volume_mm3": 5825.423975458314,
+    "normalized_volume": 0.04586913964030792,
+    "surface_area_to_bbox_surface_area": 0.9310095388586431,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5683.step",
+    "diagonal_mm": 50.68351024407034,
+    "bbox_surface_area_mm2": 3135.6079866840455,
+    "body_surface_area_mm2": 2909.484146181685,
+    "volume_mm3": 5987.950003845961,
+    "normalized_volume": 0.045991556588385996,
+    "surface_area_to_bbox_surface_area": 0.9278851688531735,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5684.step",
+    "diagonal_mm": 50.458061198389366,
+    "bbox_surface_area_mm2": 3077.7509777013393,
+    "body_surface_area_mm2": 2885.354585584389,
+    "volume_mm3": 5976.14703122412,
+    "normalized_volume": 0.04651891710470722,
+    "surface_area_to_bbox_surface_area": 0.9374879925273734,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5685.step",
+    "diagonal_mm": 50.61384188862115,
+    "bbox_surface_area_mm2": 3156.5547527657395,
+    "body_surface_area_mm2": 2898.8620282079823,
+    "volume_mm3": 5992.668328507674,
+    "normalized_volume": 0.046218125721241815,
+    "surface_area_to_bbox_surface_area": 0.9183626628583047,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5686.step",
+    "diagonal_mm": 50.51696393456655,
+    "bbox_surface_area_mm2": 3126.3583487416054,
+    "body_surface_area_mm2": 2882.801335365904,
+    "volume_mm3": 5984.808356522217,
+    "normalized_volume": 0.04642356876175799,
+    "surface_area_to_bbox_surface_area": 0.9220956185417017,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5687.step",
+    "diagonal_mm": 50.490815873340146,
+    "bbox_surface_area_mm2": 3135.835424175346,
+    "body_surface_area_mm2": 2862.732736117005,
+    "volume_mm3": 6089.091600829886,
+    "normalized_volume": 0.04730590355471135,
+    "surface_area_to_bbox_surface_area": 0.9129091131655416,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5688.step",
+    "diagonal_mm": 50.52242925309677,
+    "bbox_surface_area_mm2": 3142.0788323593238,
+    "body_surface_area_mm2": 2907.6404062628744,
+    "volume_mm3": 6161.073431744843,
+    "normalized_volume": 0.047775331783671396,
+    "surface_area_to_bbox_surface_area": 0.9253874779709412,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5689.step",
+    "diagonal_mm": 50.67805119591344,
+    "bbox_surface_area_mm2": 3179.3662737112436,
+    "body_surface_area_mm2": 2919.87473064221,
+    "volume_mm3": 6041.880701510759,
+    "normalized_volume": 0.046420779409353775,
+    "surface_area_to_bbox_surface_area": 0.9183826207082044,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5691.step",
+    "diagonal_mm": 50.68722774556062,
+    "bbox_surface_area_mm2": 3191.385415119928,
+    "body_surface_area_mm2": 2983.1558997218417,
+    "volume_mm3": 6091.380686287083,
+    "normalized_volume": 0.046775681686306254,
+    "surface_area_to_bbox_surface_area": 0.9347526267396126,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5692.step",
+    "diagonal_mm": 50.84092074924791,
+    "bbox_surface_area_mm2": 3237.831298294025,
+    "body_surface_area_mm2": 2956.824814037256,
+    "volume_mm3": 6063.230798558173,
+    "normalized_volume": 0.04613854327538406,
+    "surface_area_to_bbox_surface_area": 0.9132115115432888,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5693.step",
+    "diagonal_mm": 484.81205494058753,
+    "bbox_surface_area_mm2": 315519.1391041746,
+    "body_surface_area_mm2": 208360.4291092716,
+    "volume_mm3": 1527156.463918419,
+    "normalized_volume": 0.013401805304540309,
+    "surface_area_to_bbox_surface_area": 0.6603733443899815,
+    "correction_count": 3
+  },
+  {
+    "geometry_key": "b5696.step",
+    "diagonal_mm": 73.99293066911044,
+    "bbox_surface_area_mm2": 7749.727755050719,
+    "body_surface_area_mm2": 5636.642748843543,
+    "volume_mm3": 19816.01733176536,
+    "normalized_volume": 0.04891540870853216,
+    "surface_area_to_bbox_surface_area": 0.727334291862057,
+    "correction_count": 4
+  },
+  {
+    "geometry_key": "b5697.step",
+    "diagonal_mm": 239.8316790332978,
+    "bbox_surface_area_mm2": 113807.80526537148,
+    "body_surface_area_mm2": 60847.44711947972,
+    "volume_mm3": 1034624.8438902604,
+    "normalized_volume": 0.07500034462296228,
+    "surface_area_to_bbox_surface_area": 0.5346509141231448,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5702.step",
+    "diagonal_mm": 55.958653038678854,
+    "bbox_surface_area_mm2": 6194.112549706933,
+    "body_surface_area_mm2": 2399.9999999999995,
+    "volume_mm3": 7999.999999999998,
+    "normalized_volume": 0.04565498773131453,
+    "surface_area_to_bbox_surface_area": 0.3874647063223855,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5703.step",
+    "diagonal_mm": 51.898217873813394,
+    "bbox_surface_area_mm2": 5330.046682481144,
+    "body_surface_area_mm2": 3351.9999999999995,
+    "volume_mm3": 4668.000000000001,
+    "normalized_volume": 0.03339438983011697,
+    "surface_area_to_bbox_surface_area": 0.6288875500879552,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5704.step",
+    "diagonal_mm": 50.90050433946329,
+    "bbox_surface_area_mm2": 5109.93932798784,
+    "body_surface_area_mm2": 3551.9999999999995,
+    "volume_mm3": 3391.999999999998,
+    "normalized_volume": 0.025721102914997802,
+    "surface_area_to_bbox_surface_area": 0.6951158853384437,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5705.step",
+    "diagonal_mm": 14.224177460670314,
+    "bbox_surface_area_mm2": 390.6108984999024,
+    "body_surface_area_mm2": 362.5094867065546,
+    "volume_mm3": 273.8497945520563,
+    "normalized_volume": 0.09515485103583189,
+    "surface_area_to_bbox_surface_area": 0.9280577887066946,
+    "correction_count": 4
+  },
+  {
+    "geometry_key": "b5706.step",
+    "diagonal_mm": 80.10056193628269,
+    "bbox_surface_area_mm2": 11652.874652049784,
+    "body_surface_area_mm2": 11813.166190625936,
+    "volume_mm3": 37991.35863546934,
+    "normalized_volume": 0.07392275369808855,
+    "surface_area_to_bbox_surface_area": 1.0137555361541588,
+    "correction_count": 3
+  },
+  {
+    "geometry_key": "b5708.step",
+    "diagonal_mm": 28.033723755088076,
+    "bbox_surface_area_mm2": 1316.39485396523,
+    "body_surface_area_mm2": 826.6326406918228,
+    "volume_mm3": 964.1004415138552,
+    "normalized_volume": 0.04376026197828648,
+    "surface_area_to_bbox_surface_area": 0.6279518931586895,
+    "correction_count": 2
+  },
+  {
+    "geometry_key": "b5709.step",
+    "diagonal_mm": 27.67901494767915,
+    "bbox_surface_area_mm2": 1209.6770879124672,
+    "body_surface_area_mm2": 797.8094158844607,
+    "volume_mm3": 587.4434551361553,
+    "normalized_volume": 0.027702194805056427,
+    "surface_area_to_bbox_surface_area": 0.65952263116865,
+    "correction_count": 2
+  },
+  {
+    "geometry_key": "b5710.step",
+    "diagonal_mm": 180.10575493439495,
+    "bbox_surface_area_mm2": 56529.952363779805,
+    "body_surface_area_mm2": 34222.49024320655,
+    "volume_mm3": 276412.6433099779,
+    "normalized_volume": 0.047312416875965255,
+    "surface_area_to_bbox_surface_area": 0.6053868579789178,
+    "correction_count": 4
+  },
+  {
+    "geometry_key": "b5711.step",
+    "diagonal_mm": 113.41940483244866,
+    "bbox_surface_area_mm2": 15359.967545809233,
+    "body_surface_area_mm2": 8237.25593771244,
+    "volume_mm3": 19075.750592597225,
+    "normalized_volume": 0.013074333043434264,
+    "surface_area_to_bbox_surface_area": 0.5362808165541905,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5712.step",
+    "diagonal_mm": 42.847533229147956,
+    "bbox_surface_area_mm2": 2519.8986912833507,
+    "body_surface_area_mm2": 1727.8759594743865,
+    "volume_mm3": 2356.1944901923453,
+    "normalized_volume": 0.0299525404482809,
+    "surface_area_to_bbox_surface_area": 0.6856926294105905,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5713.step",
+    "diagonal_mm": 431.11993151713233,
+    "bbox_surface_area_mm2": 216528.08211618735,
+    "body_surface_area_mm2": 214184.97787143785,
+    "volume_mm3": 211733.2699081707,
+    "normalized_volume": 0.002642377117583707,
+    "surface_area_to_bbox_surface_area": 0.98917875121855,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5714.step",
+    "diagonal_mm": 432.59281892998047,
+    "bbox_surface_area_mm2": 217309.91207503167,
+    "body_surface_area_mm2": 214184.97787143785,
+    "volume_mm3": 211733.2699081707,
+    "normalized_volume": 0.002615478697050817,
+    "surface_area_to_bbox_surface_area": 0.9856199186969674,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5715.step",
+    "diagonal_mm": 969.6679359324193,
+    "bbox_surface_area_mm2": 1398322.9133877861,
+    "body_surface_area_mm2": 998834.7976335302,
+    "volume_mm3": 999812.4328539608,
+    "normalized_volume": 0.001096602995725909,
+    "surface_area_to_bbox_surface_area": 0.7143091113436765,
+    "correction_count": 4
+  },
+  {
+    "geometry_key": "b5716.step",
+    "diagonal_mm": 970.639350147349,
+    "bbox_surface_area_mm2": 1400945.2245502803,
+    "body_surface_area_mm2": 998834.79763353,
+    "volume_mm3": 999812.4328539604,
+    "normalized_volume": 0.001093313854437114,
+    "surface_area_to_bbox_surface_area": 0.7129720563872636,
+    "correction_count": 4
+  },
+  {
+    "geometry_key": "b5717.step",
+    "diagonal_mm": 1366.6798377521836,
+    "bbox_surface_area_mm2": 2253679.4725367674,
+    "body_surface_area_mm2": 1744878.0944164586,
+    "volume_mm3": 4056041.415926544,
+    "normalized_volume": 0.0015889199523012522,
+    "surface_area_to_bbox_surface_area": 0.7742352520309393,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5718.step",
+    "diagonal_mm": 665.2592022583744,
+    "bbox_surface_area_mm2": 809554.2988122822,
+    "body_surface_area_mm2": 460229.8438364679,
+    "volume_mm3": 1067270.7079632718,
+    "normalized_volume": 0.003624949143705302,
+    "surface_area_to_bbox_surface_area": 0.5684978073881923,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5719.step",
+    "diagonal_mm": 1062.0503837921783,
+    "bbox_surface_area_mm2": 1824936.9277777988,
+    "body_surface_area_mm2": 835940.5516490141,
+    "volume_mm3": 1936520.7079632804,
+    "normalized_volume": 0.0016165412262103649,
+    "surface_area_to_bbox_surface_area": 0.45806544813958455,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5753.step",
+    "diagonal_mm": 28.516737540726215,
+    "bbox_surface_area_mm2": 839.7621421944262,
+    "body_surface_area_mm2": 740.4234459272155,
+    "volume_mm3": 529.3476678533785,
+    "normalized_volume": 0.022826613659751038,
+    "surface_area_to_bbox_surface_area": 0.8817061507349884,
+    "correction_count": 1
+  },
+  {
+    "geometry_key": "b5758.step",
+    "diagonal_mm": 122.51373810980238,
+    "bbox_surface_area_mm2": 18731.132821123974,
+    "body_surface_area_mm2": 10572.084343234204,
+    "volume_mm3": 33863.446164023975,
+    "normalized_volume": 0.018415214385813512,
+    "surface_area_to_bbox_surface_area": 0.5644124380620253,
+    "correction_count": 1
+  },
+  {
+    "geometry_key": "b5759.step",
+    "diagonal_mm": 415.49886009610015,
+    "bbox_surface_area_mm2": 208384.8743547151,
+    "body_surface_area_mm2": 189274.9209998196,
+    "volume_mm3": 92825.0160022247,
+    "normalized_volume": 0.0012940633063808396,
+    "surface_area_to_bbox_surface_area": 0.9082949114513641,
+    "correction_count": 1
+  },
+  {
+    "geometry_key": "b5760.step",
+    "diagonal_mm": 212.39147003590995,
+    "bbox_surface_area_mm2": 72944.39951479415,
+    "body_surface_area_mm2": 50648.08827192381,
+    "volume_mm3": 791328.6202062147,
+    "normalized_volume": 0.08259346015812011,
+    "surface_area_to_bbox_surface_area": 0.6943382714618367,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5761.step",
+    "diagonal_mm": 172.06808076125222,
+    "bbox_surface_area_mm2": 35271.8989535168,
+    "body_surface_area_mm2": 27564.85987934128,
+    "volume_mm3": 110204.09565682845,
+    "normalized_volume": 0.021632005822679032,
+    "surface_area_to_bbox_surface_area": 0.7814963383646492,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5762.step",
+    "diagonal_mm": 167.75530999910606,
+    "bbox_surface_area_mm2": 47865.59812690348,
+    "body_surface_area_mm2": 40911.56665281653,
+    "volume_mm3": 232207.4431374078,
+    "normalized_volume": 0.04918665725876715,
+    "surface_area_to_bbox_surface_area": 0.8547175477542326,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5763.step",
+    "diagonal_mm": 716.5330797524778,
+    "bbox_surface_area_mm2": 886344.3247839436,
+    "body_surface_area_mm2": 950044.601580316,
+    "volume_mm3": 2354968.9145266684,
+    "normalized_volume": 0.006401421789810127,
+    "surface_area_to_bbox_surface_area": 1.0718685447801564,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5764.step",
+    "diagonal_mm": 277.5109179751223,
+    "bbox_surface_area_mm2": 91074.06074464056,
+    "body_surface_area_mm2": 65437.74556639457,
+    "volume_mm3": 836767.8867247226,
+    "normalized_volume": 0.039152976390708,
+    "surface_area_to_bbox_surface_area": 0.7185113415539165,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5765.step",
+    "diagonal_mm": 2932.0388873729185,
+    "bbox_surface_area_mm2": 11841101.220741944,
+    "body_surface_area_mm2": 8547079.68,
+    "volume_mm3": 1359208636.416,
+    "normalized_volume": 0.053923360221421156,
+    "surface_area_to_bbox_surface_area": 0.7218145948307715,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5766.step",
+    "diagonal_mm": 93.1867753939582,
+    "bbox_surface_area_mm2": 10588.44338904953,
+    "body_surface_area_mm2": 7776.263513468212,
+    "volume_mm3": 20553.79563480968,
+    "normalized_volume": 0.025399734828527906,
+    "surface_area_to_bbox_surface_area": 0.7344104537131825,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5767.step",
+    "diagonal_mm": 86.64155146748833,
+    "bbox_surface_area_mm2": 11668.555344513727,
+    "body_surface_area_mm2": 8914.629558033183,
+    "volume_mm3": 25348.98691215593,
+    "normalized_volume": 0.038974625041681595,
+    "surface_area_to_bbox_surface_area": 0.7639874255920315,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5768.step",
+    "diagonal_mm": 217.94517996285336,
+    "bbox_surface_area_mm2": 75000.25701752781,
+    "body_surface_area_mm2": 71066.6563150425,
+    "volume_mm3": 539945.3825836346,
+    "normalized_volume": 0.05215645022120491,
+    "surface_area_to_bbox_surface_area": 0.9475521703670161,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5769.step",
+    "diagonal_mm": 116.99235233092149,
+    "bbox_surface_area_mm2": 17292.951848970646,
+    "body_surface_area_mm2": 13355.658328049203,
+    "volume_mm3": 100203.53193950858,
+    "normalized_volume": 0.06257640505405096,
+    "surface_area_to_bbox_surface_area": 0.7723180197742927,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5770.step",
+    "diagonal_mm": 43.57459539584247,
+    "bbox_surface_area_mm2": 2128.3448539159112,
+    "body_surface_area_mm2": 2261.42697574481,
+    "volume_mm3": 4419.867288915634,
+    "normalized_volume": 0.05342064651455198,
+    "surface_area_to_bbox_surface_area": 1.0625284580100085,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5771.step",
+    "diagonal_mm": 922.6554252103637,
+    "bbox_surface_area_mm2": 291316.6532515532,
+    "body_surface_area_mm2": 239031.78,
+    "volume_mm3": 3097155.096,
+    "normalized_volume": 0.003943159411662016,
+    "surface_area_to_bbox_surface_area": 0.8205221958031867,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5772.step",
+    "diagonal_mm": 128.83974427839533,
+    "bbox_surface_area_mm2": 33087.86405753122,
+    "body_surface_area_mm2": 24801.334991210915,
+    "volume_mm3": 30970.97112167373,
+    "normalized_volume": 0.014481223645980031,
+    "surface_area_to_bbox_surface_area": 0.7495598672700003,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5773.step",
+    "diagonal_mm": 39.876132952213865,
+    "bbox_surface_area_mm2": 2637.950560596311,
+    "body_surface_area_mm2": 1949.22136827202,
+    "volume_mm3": 3329.856605258695,
+    "normalized_volume": 0.05251536952743478,
+    "surface_area_to_bbox_surface_area": 0.7389150492006935,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5774.step",
+    "diagonal_mm": 50.413500388039104,
+    "bbox_surface_area_mm2": 4818.526880019546,
+    "body_surface_area_mm2": 3808.865837876323,
+    "volume_mm3": 6867.328288450142,
+    "normalized_volume": 0.05359783529570404,
+    "surface_area_to_bbox_surface_area": 0.7904627145840208,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5776.step",
+    "diagonal_mm": 165.41329424524224,
+    "bbox_surface_area_mm2": 21480.440126356618,
+    "body_surface_area_mm2": 14557.678913002592,
+    "volume_mm3": 25915.18393850558,
+    "normalized_volume": 0.005725890826797044,
+    "surface_area_to_bbox_surface_area": 0.6777179064939288,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5777.step",
+    "diagonal_mm": 161.94396468742883,
+    "bbox_surface_area_mm2": 27140.85159246263,
+    "body_surface_area_mm2": 26376.42044673276,
+    "volume_mm3": 179313.5821722668,
+    "normalized_volume": 0.042220063717260295,
+    "surface_area_to_bbox_surface_area": 0.9718346661627169,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5778.step",
+    "diagonal_mm": 57.0913945815144,
+    "bbox_surface_area_mm2": 6184.460608594823,
+    "body_surface_area_mm2": 4898.609219931496,
+    "volume_mm3": 7316.398501331245,
+    "normalized_volume": 0.039317454868026645,
+    "surface_area_to_bbox_surface_area": 0.7920835025003925,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5779.step",
+    "diagonal_mm": 111.3811103905465,
+    "bbox_surface_area_mm2": 18597.416751402052,
+    "body_surface_area_mm2": 19710.0,
+    "volume_mm3": 121285.0,
+    "normalized_volume": 0.08777532839888207,
+    "surface_area_to_bbox_surface_area": 1.0598246123894637,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5780.step",
+    "diagonal_mm": 630.3356633048768,
+    "bbox_surface_area_mm2": 788080.3174201081,
+    "body_surface_area_mm2": 614129.4646661672,
+    "volume_mm3": 36777082.18663593,
+    "normalized_volume": 0.1468458346035583,
+    "surface_area_to_bbox_surface_area": 0.7792726846377872,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5781.step",
+    "diagonal_mm": 162.14620810069664,
+    "bbox_surface_area_mm2": 31137.459025133507,
+    "body_surface_area_mm2": 16772.139905864497,
+    "volume_mm3": 68236.22171752297,
+    "normalized_volume": 0.01600643373752786,
+    "surface_area_to_bbox_surface_area": 0.5386483172029669,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5782.step",
+    "diagonal_mm": 101.97709970366763,
+    "bbox_surface_area_mm2": 12577.328238724318,
+    "body_surface_area_mm2": 6451.599999999999,
+    "volume_mm3": 16387.064,
+    "normalized_volume": 0.015452301782769675,
+    "surface_area_to_bbox_surface_area": 0.5129547291400234,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5783.step",
+    "diagonal_mm": 358.0941589999718,
+    "bbox_surface_area_mm2": 171872.60045687013,
+    "body_surface_area_mm2": 137701.98140395587,
+    "volume_mm3": 2177161.23541066,
+    "normalized_volume": 0.04741315786274779,
+    "surface_area_to_bbox_surface_area": 0.8011863498772798,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5784.step",
+    "diagonal_mm": 126.36953011415584,
+    "bbox_surface_area_mm2": 23106.043850461974,
+    "body_surface_area_mm2": 23781.612800000003,
+    "volume_mm3": 29234.90825599997,
+    "normalized_volume": 0.014486872016345447,
+    "surface_area_to_bbox_surface_area": 1.0292377593460043,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5786.step",
+    "diagonal_mm": 76.74376321245646,
+    "bbox_surface_area_mm2": 7540.313923131948,
+    "body_surface_area_mm2": 5415.436182854508,
+    "volume_mm3": 8747.829588356642,
+    "normalized_volume": 0.019354013505060497,
+    "surface_area_to_bbox_surface_area": 0.7181977087507186,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5787.step",
+    "diagonal_mm": 33.71518555202949,
+    "bbox_surface_area_mm2": 937.2097526197488,
+    "body_surface_area_mm2": 885.5244064289184,
+    "volume_mm3": 944.5601358723676,
+    "normalized_volume": 0.02464636921863159,
+    "surface_area_to_bbox_surface_area": 0.9448518903624763,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5788.step",
+    "diagonal_mm": 30.03480872575992,
+    "bbox_surface_area_mm2": 820.0990740060739,
+    "body_surface_area_mm2": 906.9819825484656,
+    "volume_mm3": 722.8780148567936,
+    "normalized_volume": 0.026680281351181858,
+    "surface_area_to_bbox_surface_area": 1.1059419663992307,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5789.step",
+    "diagonal_mm": 74.30054562058145,
+    "bbox_surface_area_mm2": 5321.8198516270795,
+    "body_surface_area_mm2": 2166.6106854288496,
+    "volume_mm3": 1608.374038428575,
+    "normalized_volume": 0.003921128233670019,
+    "surface_area_to_bbox_surface_area": 0.40711838165029873,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5790.step",
+    "diagonal_mm": 86.0866585064855,
+    "bbox_surface_area_mm2": 9690.961525973984,
+    "body_surface_area_mm2": 5270.853833188815,
+    "volume_mm3": 5456.468539909311,
+    "normalized_volume": 0.008552717023736616,
+    "surface_area_to_bbox_surface_area": 0.5438937941360851,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5791.step",
+    "diagonal_mm": 129.21694180788836,
+    "bbox_surface_area_mm2": 9408.947391970236,
+    "body_surface_area_mm2": 6750.46245774911,
+    "volume_mm3": 6276.611618384053,
+    "normalized_volume": 0.0029091551359304055,
+    "surface_area_to_bbox_surface_area": 0.7174513977525345,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5794.step",
+    "diagonal_mm": 80.48029102682281,
+    "bbox_surface_area_mm2": 7847.157115522451,
+    "body_surface_area_mm2": 6597.6089295757,
+    "volume_mm3": 12049.376879884476,
+    "normalized_volume": 0.023115110500614038,
+    "surface_area_to_bbox_surface_area": 0.8407642197611895,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5797.step",
+    "diagonal_mm": 98.08402438660852,
+    "bbox_surface_area_mm2": 5514.925629688479,
+    "body_surface_area_mm2": 4510.536782490695,
+    "volume_mm3": 5121.075529913072,
+    "normalized_volume": 0.005427081596910055,
+    "surface_area_to_bbox_surface_area": 0.8178780794810975,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5799.step",
+    "diagonal_mm": 49.27240132235156,
+    "bbox_surface_area_mm2": 4258.732269843656,
+    "body_surface_area_mm2": 3534.832124557499,
+    "volume_mm3": 5937.611657928861,
+    "normalized_volume": 0.04963643757357891,
+    "surface_area_to_bbox_surface_area": 0.8300198041534242,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5800.step",
+    "diagonal_mm": 91.24995792787517,
+    "bbox_surface_area_mm2": 16645.085896968943,
+    "body_surface_area_mm2": 17208.64839242558,
+    "volume_mm3": 49394.8146847555,
+    "normalized_volume": 0.06501047537712347,
+    "surface_area_to_bbox_surface_area": 1.0338575900986646,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5801.step",
+    "diagonal_mm": 67.72529697942292,
+    "bbox_surface_area_mm2": 9102.14442214839,
+    "body_surface_area_mm2": 7180.893181392155,
+    "volume_mm3": 29319.535714832844,
+    "normalized_volume": 0.09438529433216612,
+    "surface_area_to_bbox_surface_area": 0.7889232304333444,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5802.step",
+    "diagonal_mm": 24.632758977811573,
+    "bbox_surface_area_mm2": 1014.8293492133571,
+    "body_surface_area_mm2": 1074.0974448153156,
+    "volume_mm3": 1252.3375057148107,
+    "normalized_volume": 0.08378807540566012,
+    "surface_area_to_bbox_surface_area": 1.0584020314823375,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5803.step",
+    "diagonal_mm": 144.17012467544325,
+    "bbox_surface_area_mm2": 13934.809627506913,
+    "body_surface_area_mm2": 12980.83128208648,
+    "volume_mm3": 34379.751469464056,
+    "normalized_volume": 0.011472997812506143,
+    "surface_area_to_bbox_surface_area": 0.9315399082641712,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5804.step",
+    "diagonal_mm": 97.02664858442901,
+    "bbox_surface_area_mm2": 9640.825343539047,
+    "body_surface_area_mm2": 2459.9414435393446,
+    "volume_mm3": 2951.377007291161,
+    "normalized_volume": 0.003231108916764447,
+    "surface_area_to_bbox_surface_area": 0.2551588018538178,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5805.step",
+    "diagonal_mm": 53.75182644784292,
+    "bbox_surface_area_mm2": 2784.381244862361,
+    "body_surface_area_mm2": 2394.631825228128,
+    "volume_mm3": 3882.299106494346,
+    "normalized_volume": 0.02499823315980753,
+    "surface_area_to_bbox_surface_area": 0.8600229690695609,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5808.step",
+    "diagonal_mm": 54.637585637780354,
+    "bbox_surface_area_mm2": 2378.9720320042807,
+    "body_surface_area_mm2": 2832.448737935309,
+    "volume_mm3": 1775.4128278968085,
+    "normalized_volume": 0.010884910259552842,
+    "surface_area_to_bbox_surface_area": 1.1906187629910785,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5809.step",
+    "diagonal_mm": 53.57028843829996,
+    "bbox_surface_area_mm2": 1877.2489520710965,
+    "body_surface_area_mm2": 1622.4499999999998,
+    "volume_mm3": 1040.6375,
+    "normalized_volume": 0.0067690468142523365,
+    "surface_area_to_bbox_surface_area": 0.8642700256724145,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5810.step",
+    "diagonal_mm": 73.45248221014906,
+    "bbox_surface_area_mm2": 6354.131376166533,
+    "body_surface_area_mm2": 4925.547576184911,
+    "volume_mm3": 7697.942807822957,
+    "normalized_volume": 0.019424741595689063,
+    "surface_area_to_bbox_surface_area": 0.7751724483790118,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5811.step",
+    "diagonal_mm": 88.31387783785512,
+    "bbox_surface_area_mm2": 4945.797377279038,
+    "body_surface_area_mm2": 4218.105571640793,
+    "volume_mm3": 6454.516605383696,
+    "normalized_volume": 0.009370804072859304,
+    "surface_area_to_bbox_surface_area": 0.8528666360289532,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5812.step",
+    "diagonal_mm": 159.49366793481795,
+    "bbox_surface_area_mm2": 44472.13414321389,
+    "body_surface_area_mm2": 25160.200301337256,
+    "volume_mm3": 274251.98880429333,
+    "normalized_volume": 0.06759575890443072,
+    "surface_area_to_bbox_surface_area": 0.5657520329542475,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5813.step",
+    "diagonal_mm": 159.4949489031431,
+    "bbox_surface_area_mm2": 44471.25160113904,
+    "body_surface_area_mm2": 25022.71879879685,
+    "volume_mm3": 274202.31837953307,
+    "normalized_volume": 0.06758188811861279,
+    "surface_area_to_bbox_surface_area": 0.5626717912782095,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5814.step",
+    "diagonal_mm": 43.51113311222256,
+    "bbox_surface_area_mm2": 2581.5424089179587,
+    "body_surface_area_mm2": 1531.713331866531,
+    "volume_mm3": 1495.7035776356868,
+    "normalized_volume": 0.018157010829070657,
+    "surface_area_to_bbox_surface_area": 0.5933326241611275,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5816.step",
+    "diagonal_mm": 45.09942392591172,
+    "bbox_surface_area_mm2": 2467.093711313924,
+    "body_surface_area_mm2": 1406.5341876542527,
+    "volume_mm3": 1576.0134032214016,
+    "normalized_volume": 0.01718094007911725,
+    "surface_area_to_bbox_surface_area": 0.570117860219084,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5817.step",
+    "diagonal_mm": 29.439438653949015,
+    "bbox_surface_area_mm2": 1479.3721740285596,
+    "body_surface_area_mm2": 1178.1100532044406,
+    "volume_mm3": 1345.8262330224827,
+    "normalized_volume": 0.05274732200577913,
+    "surface_area_to_bbox_surface_area": 0.7963581267019945,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5818.step",
+    "diagonal_mm": 62.90099427012214,
+    "bbox_surface_area_mm2": 4968.515736387762,
+    "body_surface_area_mm2": 2854.039259505037,
+    "volume_mm3": 3356.107199387,
+    "normalized_volume": 0.013485383247270253,
+    "surface_area_to_bbox_surface_area": 0.5744249210288295,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5819.step",
+    "diagonal_mm": 53.72386778294946,
+    "bbox_surface_area_mm2": 4117.890120035022,
+    "body_surface_area_mm2": 3683.8520335629146,
+    "volume_mm3": 4502.925356271107,
+    "normalized_volume": 0.02903975399569971,
+    "surface_area_to_bbox_surface_area": 0.8945969722794799,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b5820.step",
+    "diagonal_mm": 39.79739558437738,
+    "bbox_surface_area_mm2": 1964.035889512906,
+    "body_surface_area_mm2": 1598.8794565058856,
+    "volume_mm3": 1889.833799278216,
+    "normalized_volume": 0.02998193484848882,
+    "surface_area_to_bbox_surface_area": 0.8140785334133678,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5821.step",
+    "diagonal_mm": 90.98628736145787,
+    "bbox_surface_area_mm2": 9022.858643575824,
+    "body_surface_area_mm2": 9409.425224650942,
+    "volume_mm3": 13237.634525220286,
+    "normalized_volume": 0.01757448282980088,
+    "surface_area_to_bbox_surface_area": 1.0428430275088427,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5822.step",
+    "diagonal_mm": 90.03735296468479,
+    "bbox_surface_area_mm2": 4968.178705831705,
+    "body_surface_area_mm2": 3010.512297399337,
+    "volume_mm3": 4066.494189234834,
+    "normalized_volume": 0.005571241703676725,
+    "surface_area_to_bbox_surface_area": 0.6059589390102983,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5823.step",
+    "diagonal_mm": 104.72436571597375,
+    "bbox_surface_area_mm2": 11234.462045775412,
+    "body_surface_area_mm2": 7957.242999296641,
+    "volume_mm3": 29652.698577958014,
+    "normalized_volume": 0.025817905510427244,
+    "surface_area_to_bbox_surface_area": 0.7082887428765554,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5825.step",
+    "diagonal_mm": 141.03223130951375,
+    "bbox_surface_area_mm2": 25695.20495269451,
+    "body_surface_area_mm2": 20200.61924897228,
+    "volume_mm3": 78969.54477050308,
+    "normalized_volume": 0.028151692062199238,
+    "surface_area_to_bbox_surface_area": 0.7861629936854798,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5828.step",
+    "diagonal_mm": 22.718428249861372,
+    "bbox_surface_area_mm2": 1014.6939870638308,
+    "body_surface_area_mm2": 388.1455920946744,
+    "volume_mm3": 189.9458377021845,
+    "normalized_volume": 0.016199251036082316,
+    "surface_area_to_bbox_surface_area": 0.38252477795579715,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5829.step",
+    "diagonal_mm": 151.7281188621429,
+    "bbox_surface_area_mm2": 17259.553989750802,
+    "body_surface_area_mm2": 13266.05669810478,
+    "volume_mm3": 20581.61940559109,
+    "normalized_volume": 0.005892252138217017,
+    "surface_area_to_bbox_surface_area": 0.7686210608908277,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5830.step",
+    "diagonal_mm": 13.283096264171427,
+    "bbox_surface_area_mm2": 298.80212541724893,
+    "body_surface_area_mm2": 229.9367746714229,
+    "volume_mm3": 155.59965232213943,
+    "normalized_volume": 0.06639122196395658,
+    "surface_area_to_bbox_surface_area": 0.7695285779856416,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5831.step",
+    "diagonal_mm": 110.62527030786617,
+    "bbox_surface_area_mm2": 20642.80553580896,
+    "body_surface_area_mm2": 977.4055544282128,
+    "volume_mm3": 136.56687092434032,
+    "normalized_volume": 0.00010087471579137775,
+    "surface_area_to_bbox_surface_area": 0.04734848432945381,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5833.step",
+    "diagonal_mm": 16.65491069696626,
+    "bbox_surface_area_mm2": 503.1356688351265,
+    "body_surface_area_mm2": 395.2318336960482,
+    "volume_mm3": 579.1666486084399,
+    "normalized_volume": 0.12536509090250011,
+    "surface_area_to_bbox_surface_area": 0.7855372977453572,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5834.step",
+    "diagonal_mm": 108.68305180116715,
+    "bbox_surface_area_mm2": 15879.434862356786,
+    "body_surface_area_mm2": 12434.601537052597,
+    "volume_mm3": 56944.95192817872,
+    "normalized_volume": 0.044357775255113294,
+    "surface_area_to_bbox_surface_area": 0.7830632289395647,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5835.step",
+    "diagonal_mm": 91.19820943285298,
+    "bbox_surface_area_mm2": 7816.529950819804,
+    "body_surface_area_mm2": 3553.289936456393,
+    "volume_mm3": 6909.24994358879,
+    "normalized_volume": 0.009109026572340926,
+    "surface_area_to_bbox_surface_area": 0.45458662076561496,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5837.step",
+    "diagonal_mm": 242.72692004545056,
+    "bbox_surface_area_mm2": 86016.19772545948,
+    "body_surface_area_mm2": 75898.68516867493,
+    "volume_mm3": 199834.6836145652,
+    "normalized_volume": 0.013973880716375219,
+    "surface_area_to_bbox_surface_area": 0.8823766589976817,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5838.step",
+    "diagonal_mm": 231.5211590941762,
+    "bbox_surface_area_mm2": 63869.76107077824,
+    "body_surface_area_mm2": 47628.637061435904,
+    "volume_mm3": 318817.91765358974,
+    "normalized_volume": 0.025690387604300396,
+    "surface_area_to_bbox_surface_area": 0.7457149715756023,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5839.step",
+    "diagonal_mm": 176.2863131885187,
+    "bbox_surface_area_mm2": 41395.30635760689,
+    "body_surface_area_mm2": 22976.853535267364,
+    "volume_mm3": 141279.43425567227,
+    "normalized_volume": 0.025788326599523757,
+    "surface_area_to_bbox_surface_area": 0.5550593909554455,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5840.step",
+    "diagonal_mm": 141.4964153798208,
+    "bbox_surface_area_mm2": 24419.9941463288,
+    "body_surface_area_mm2": 15002.909203934409,
+    "volume_mm3": 92118.6577578324,
+    "normalized_volume": 0.03251706117924511,
+    "surface_area_to_bbox_surface_area": 0.614369893540285,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5841.step",
+    "diagonal_mm": 141.115140246836,
+    "bbox_surface_area_mm2": 25789.90709945545,
+    "body_surface_area_mm2": 20031.71783759496,
+    "volume_mm3": 81720.05940013293,
+    "normalized_volume": 0.02908089969690758,
+    "surface_area_to_bbox_surface_area": 0.7767270258223584,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5848.step",
+    "diagonal_mm": 265.13636266056494,
+    "bbox_surface_area_mm2": 6439.088696714403,
+    "body_surface_area_mm2": 5051.677230581232,
+    "volume_mm3": 7492.53257153567,
+    "normalized_volume": 0.0004019950982832429,
+    "surface_area_to_bbox_surface_area": 0.7845329468995963,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5849.step",
+    "diagonal_mm": 260.24702506829897,
+    "bbox_surface_area_mm2": 8457.295026739057,
+    "body_surface_area_mm2": 6635.037006352924,
+    "volume_mm3": 13068.73605768905,
+    "normalized_volume": 0.0007414404329452777,
+    "surface_area_to_bbox_surface_area": 0.784534178525784,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5850.step",
+    "diagonal_mm": 31.8898028687377,
+    "bbox_surface_area_mm2": 1583.9488274229516,
+    "body_surface_area_mm2": 1319.444647628026,
+    "volume_mm3": 2309.0422890288587,
+    "normalized_volume": 0.0711994080750963,
+    "surface_area_to_bbox_surface_area": 0.8330096432311719,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5851.step",
+    "diagonal_mm": 286.38818251925693,
+    "bbox_surface_area_mm2": 65442.93371660651,
+    "body_surface_area_mm2": 65615.93414292591,
+    "volume_mm3": 124448.14492568116,
+    "normalized_volume": 0.005298136549179311,
+    "surface_area_to_bbox_surface_area": 1.0026435310352766,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5852.step",
+    "diagonal_mm": 700.3536890729292,
+    "bbox_surface_area_mm2": 510087.4371376179,
+    "body_surface_area_mm2": 260500.0,
+    "volume_mm3": 1231999.9999999998,
+    "normalized_volume": 0.0035863976888304426,
+    "surface_area_to_bbox_surface_area": 0.5106967571320895,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5856.step",
+    "diagonal_mm": 96.87167979539359,
+    "bbox_surface_area_mm2": 8857.357850510914,
+    "body_surface_area_mm2": 3249.3983350566136,
+    "volume_mm3": 4634.336386665119,
+    "normalized_volume": 0.005097967497093958,
+    "surface_area_to_bbox_surface_area": 0.3668586490348451,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5857.step",
+    "diagonal_mm": 38.28195463555251,
+    "bbox_surface_area_mm2": 2085.2909453602547,
+    "body_surface_area_mm2": 1166.6996802900965,
+    "volume_mm3": 1547.9816648432618,
+    "normalized_volume": 0.027592020212878106,
+    "surface_area_to_bbox_surface_area": 0.5594901195375102,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5858.step",
+    "diagonal_mm": 400.0113274035541,
+    "bbox_surface_area_mm2": 163399.99411575584,
+    "body_surface_area_mm2": 82400.0,
+    "volume_mm3": 120000.0,
+    "normalized_volume": 0.0018748407174088964,
+    "surface_area_to_bbox_surface_area": 0.5042839838881891,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5862.step",
+    "diagonal_mm": 93.68405378565127,
+    "bbox_surface_area_mm2": 12863.456257979733,
+    "body_surface_area_mm2": 4794.749240683059,
+    "volume_mm3": 8437.926290328276,
+    "normalized_volume": 0.01026215814411548,
+    "surface_area_to_bbox_surface_area": 0.372741908902491,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5863.step",
+    "diagonal_mm": 25.475034269100593,
+    "bbox_surface_area_mm2": 1199.9399419865526,
+    "body_surface_area_mm2": 1244.063958224227,
+    "volume_mm3": 1611.6157114000189,
+    "normalized_volume": 0.09748036842644713,
+    "surface_area_to_bbox_surface_area": 1.0367718539018087,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5864.step",
+    "diagonal_mm": 32.030845852224125,
+    "bbox_surface_area_mm2": 1889.9309047670063,
+    "body_surface_area_mm2": 1987.04705640534,
+    "volume_mm3": 3034.737315406921,
+    "normalized_volume": 0.09234553093460261,
+    "surface_area_to_bbox_surface_area": 1.0513860858052408,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5866.step",
+    "diagonal_mm": 153.26549119752636,
+    "bbox_surface_area_mm2": 25735.57844750586,
+    "body_surface_area_mm2": 7047.688577590464,
+    "volume_mm3": 8296.31620586738,
+    "normalized_volume": 0.002304369679292762,
+    "surface_area_to_bbox_surface_area": 0.2738500163097552,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5867.step",
+    "diagonal_mm": 648.2640134511489,
+    "bbox_surface_area_mm2": 438241.23651037377,
+    "body_surface_area_mm2": 224800.0,
+    "volume_mm3": 1058499.9999999998,
+    "normalized_volume": 0.003885394503300222,
+    "surface_area_to_bbox_surface_area": 0.5129594873135099,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5868.step",
+    "diagonal_mm": 21.22295441224341,
+    "bbox_surface_area_mm2": 488.9909188482409,
+    "body_surface_area_mm2": 384.0375072810833,
+    "volume_mm3": 114.86207697968077,
+    "normalized_volume": 0.012015978470860961,
+    "surface_area_to_bbox_surface_area": 0.7853673605751971,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5869.step",
+    "diagonal_mm": 608.9004607042767,
+    "bbox_surface_area_mm2": 387872.6891305591,
+    "body_surface_area_mm2": 197800.0,
+    "volume_mm3": 927999.9999999998,
+    "normalized_volume": 0.0041106364439234015,
+    "surface_area_to_bbox_surface_area": 0.5099611432900344,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5870.step",
+    "diagonal_mm": 118.42788135801193,
+    "bbox_surface_area_mm2": 24000.251236393106,
+    "body_surface_area_mm2": 19264.21593585816,
+    "volume_mm3": 40903.52167956582,
+    "normalized_volume": 0.024626280468564743,
+    "surface_area_to_bbox_surface_area": 0.8026672615262712,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5877.step",
+    "diagonal_mm": 105.7844122015625,
+    "bbox_surface_area_mm2": 9266.231015868549,
+    "body_surface_area_mm2": 7181.145974876894,
+    "volume_mm3": 16086.716864339338,
+    "normalized_volume": 0.013589465843772627,
+    "surface_area_to_bbox_surface_area": 0.7749802441336809,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b5880.step",
+    "diagonal_mm": 118.52254153986658,
+    "bbox_surface_area_mm2": 13216.288160581498,
+    "body_surface_area_mm2": 3992.5221281502377,
+    "volume_mm3": 3650.760379448936,
+    "normalized_volume": 0.0021927062853325514,
+    "surface_area_to_bbox_surface_area": 0.30209103188732017,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5883.step",
+    "diagonal_mm": 1777.2945007003061,
+    "bbox_surface_area_mm2": 3767424.927865118,
+    "body_surface_area_mm2": 2680000.0,
+    "volume_mm3": 224000000.0,
+    "normalized_volume": 0.03989971807498064,
+    "surface_area_to_bbox_surface_area": 0.7113612218727534,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5885.step",
+    "diagonal_mm": 2627.8430561700193,
+    "bbox_surface_area_mm2": 12851743.690127643,
+    "body_surface_area_mm2": 7539999.999999999,
+    "volume_mm3": 1040000000.0,
+    "normalized_volume": 0.057310614749204895,
+    "surface_area_to_bbox_surface_area": 0.5866908165770549,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5887.step",
+    "diagonal_mm": 2589.1010007978243,
+    "bbox_surface_area_mm2": 12569155.208379993,
+    "body_surface_area_mm2": 7664999.999999999,
+    "volume_mm3": 1139999999.9999998,
+    "normalized_volume": 0.06568374003673064,
+    "surface_area_to_bbox_surface_area": 0.6098261874345906,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5888.step",
+    "diagonal_mm": 3015.824104600493,
+    "bbox_surface_area_mm2": 17232059.557119027,
+    "body_surface_area_mm2": 7757000.0,
+    "volume_mm3": 573600000.0000001,
+    "normalized_volume": 0.020911785639212987,
+    "surface_area_to_bbox_surface_area": 0.4501493262768683,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5891.step",
+    "diagonal_mm": 184.11963298735824,
+    "bbox_surface_area_mm2": 49814.36434026883,
+    "body_surface_area_mm2": 35212.38282914174,
+    "volume_mm3": 118279.7526606442,
+    "normalized_volume": 0.01895003891280965,
+    "surface_area_to_bbox_surface_area": 0.7068720698434533,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5892.step",
+    "diagonal_mm": 167.69947491932527,
+    "bbox_surface_area_mm2": 45556.39647156551,
+    "body_surface_area_mm2": 24032.210000000003,
+    "volume_mm3": 215080.21500000003,
+    "normalized_volume": 0.04560425375519171,
+    "surface_area_to_bbox_surface_area": 0.5275265793904474,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5893.step",
+    "diagonal_mm": 132.75058342574638,
+    "bbox_surface_area_mm2": 34589.33384901476,
+    "body_surface_area_mm2": 17939.92465284654,
+    "volume_mm3": 156251.79858086415,
+    "normalized_volume": 0.066790656121114,
+    "surface_area_to_bbox_surface_area": 0.5186548180186344,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5895.step",
+    "diagonal_mm": 119.31693982219355,
+    "bbox_surface_area_mm2": 12447.410336518502,
+    "body_surface_area_mm2": 5259.073674509511,
+    "volume_mm3": 6606.996687137015,
+    "normalized_volume": 0.003889535773522134,
+    "surface_area_to_bbox_surface_area": 0.4225034390551357,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5896.step",
+    "diagonal_mm": 37.90935380076774,
+    "bbox_surface_area_mm2": 2758.123668065276,
+    "body_surface_area_mm2": 2916.524183190272,
+    "volume_mm3": 2599.312076146381,
+    "normalized_volume": 0.04771108355652905,
+    "surface_area_to_bbox_surface_area": 1.0574305340108656,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5897.step",
+    "diagonal_mm": 126.33293735243687,
+    "bbox_surface_area_mm2": 16581.985458857387,
+    "body_surface_area_mm2": 11499.027042807133,
+    "volume_mm3": 16252.414763506316,
+    "normalized_volume": 0.008060613824811432,
+    "surface_area_to_bbox_surface_area": 0.6934650299469926,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5899.step",
+    "diagonal_mm": 301.1875812066209,
+    "bbox_surface_area_mm2": 151445.13266970916,
+    "body_surface_area_mm2": 90096.24047432977,
+    "volume_mm3": 1573331.4465242769,
+    "normalized_volume": 0.05758495620346457,
+    "surface_area_to_bbox_surface_area": 0.5949101095960815,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5901.step",
+    "diagonal_mm": 176.33169514426024,
+    "bbox_surface_area_mm2": 21126.912772711737,
+    "body_surface_area_mm2": 6227.163710766433,
+    "volume_mm3": 5032.597324208445,
+    "normalized_volume": 0.0009179119728480657,
+    "surface_area_to_bbox_surface_area": 0.29475029209235226,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5902.step",
+    "diagonal_mm": 54.04530626623888,
+    "bbox_surface_area_mm2": 1728.794473358277,
+    "body_surface_area_mm2": 910.6965583916054,
+    "volume_mm3": 633.8628863652219,
+    "normalized_volume": 0.004015331234654904,
+    "surface_area_to_bbox_surface_area": 0.5267812758693797,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5904.step",
+    "diagonal_mm": 73.73976810307877,
+    "bbox_surface_area_mm2": 8008.520552408525,
+    "body_surface_area_mm2": 5448.921980614978,
+    "volume_mm3": 20061.232042905103,
+    "normalized_volume": 0.05003251091735169,
+    "surface_area_to_bbox_surface_area": 0.6803905846225543,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5905.step",
+    "diagonal_mm": 37.1708880251255,
+    "bbox_surface_area_mm2": 1084.2903005538606,
+    "body_surface_area_mm2": 1255.287812,
+    "volume_mm3": 960.1180797599998,
+    "normalized_volume": 0.018694585394359805,
+    "surface_area_to_bbox_surface_area": 1.1577045477201016,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5906.step",
+    "diagonal_mm": 98.49197697661045,
+    "bbox_surface_area_mm2": 7324.451366903679,
+    "body_surface_area_mm2": 3077.8840399272544,
+    "volume_mm3": 3804.329654880258,
+    "normalized_volume": 0.003981764570310789,
+    "surface_area_to_bbox_surface_area": 0.4202204214004348,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5907.step",
+    "diagonal_mm": 212.69968317666653,
+    "bbox_surface_area_mm2": 39512.88980220577,
+    "body_surface_area_mm2": 25540.0,
+    "volume_mm3": 103400.0,
+    "normalized_volume": 0.010745336236974958,
+    "surface_area_to_bbox_surface_area": 0.6463713519271439,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5909.step",
+    "diagonal_mm": 58.551072871754194,
+    "bbox_surface_area_mm2": 2787.9298873840808,
+    "body_surface_area_mm2": 2786.650795723908,
+    "volume_mm3": 2180.3783530046967,
+    "normalized_volume": 0.010862437473800664,
+    "surface_area_to_bbox_surface_area": 0.9995412037921179,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5910.step",
+    "diagonal_mm": 90.89621231921585,
+    "bbox_surface_area_mm2": 9182.224455935846,
+    "body_surface_area_mm2": 4010.598223686153,
+    "volume_mm3": 3877.699111843078,
+    "normalized_volume": 0.0051634116232084646,
+    "surface_area_to_bbox_surface_area": 0.4367784999084294,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5911.step",
+    "diagonal_mm": 100.50203600424166,
+    "bbox_surface_area_mm2": 10699.537017701878,
+    "body_surface_area_mm2": 1606.4483999999995,
+    "volume_mm3": 1091.3784623999993,
+    "normalized_volume": 0.0010751047960134953,
+    "surface_area_to_bbox_surface_area": 0.15014186103026764,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5913.step",
+    "diagonal_mm": 140.83518249074768,
+    "bbox_surface_area_mm2": 24704.417807584567,
+    "body_surface_area_mm2": 21770.43563077884,
+    "volume_mm3": 146993.52989936847,
+    "normalized_volume": 0.05262168330957198,
+    "surface_area_to_bbox_surface_area": 0.8812365383528707,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5914.step",
+    "diagonal_mm": 142.35813407971594,
+    "bbox_surface_area_mm2": 26431.68644259006,
+    "body_surface_area_mm2": 21797.18979423791,
+    "volume_mm3": 147192.21154145093,
+    "normalized_volume": 0.05101970811118324,
+    "surface_area_to_bbox_surface_area": 0.8246613337208607,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5915.step",
+    "diagonal_mm": 141.0458561742217,
+    "bbox_surface_area_mm2": 24947.857014586654,
+    "body_surface_area_mm2": 21803.44629960664,
+    "volume_mm3": 147105.67343612073,
+    "normalized_volume": 0.05242620583129445,
+    "surface_area_to_bbox_surface_area": 0.873960688762104,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5916.step",
+    "diagonal_mm": 72.93185033236072,
+    "bbox_surface_area_mm2": 6528.01203343481,
+    "body_surface_area_mm2": 5355.972051707071,
+    "volume_mm3": 8431.268408374004,
+    "normalized_volume": 0.02173407788568467,
+    "surface_area_to_bbox_surface_area": 0.8204598925791113,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5917.step",
+    "diagonal_mm": 73.33282037529985,
+    "bbox_surface_area_mm2": 6619.284808251062,
+    "body_surface_area_mm2": 5432.254460637096,
+    "volume_mm3": 8689.32627150653,
+    "normalized_volume": 0.022033877971967677,
+    "surface_area_to_bbox_surface_area": 0.8206709059966251,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5918.step",
+    "diagonal_mm": 73.45987909023873,
+    "bbox_surface_area_mm2": 6660.392909264079,
+    "body_surface_area_mm2": 5480.015878740701,
+    "volume_mm3": 8949.550739384878,
+    "normalized_volume": 0.022576187692517947,
+    "surface_area_to_bbox_surface_area": 0.8227766669918876,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5919.step",
+    "diagonal_mm": 74.20044309992721,
+    "bbox_surface_area_mm2": 6811.723922872984,
+    "body_surface_area_mm2": 5538.3793236511865,
+    "volume_mm3": 9210.748699041113,
+    "normalized_volume": 0.02254630808681323,
+    "surface_area_to_bbox_surface_area": 0.8130657358343527,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5920.step",
+    "diagonal_mm": 100.11381690693777,
+    "bbox_surface_area_mm2": 18812.78636910288,
+    "body_surface_area_mm2": 10511.316179864983,
+    "volume_mm3": 6115.628196021864,
+    "normalized_volume": 0.00609479378361461,
+    "surface_area_to_bbox_surface_area": 0.5587325542126078,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5921.step",
+    "diagonal_mm": 126.90994563971566,
+    "bbox_surface_area_mm2": 32020.933271097325,
+    "body_surface_area_mm2": 12692.73762976208,
+    "volume_mm3": 7308.236073512146,
+    "normalized_volume": 0.0035754078835568597,
+    "surface_area_to_bbox_surface_area": 0.3963887473954038,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5922.step",
+    "diagonal_mm": 61.148980775935705,
+    "bbox_surface_area_mm2": 6470.752240852536,
+    "body_surface_area_mm2": 5673.570395660261,
+    "volume_mm3": 9759.28051141068,
+    "normalized_volume": 0.04268252792497617,
+    "surface_area_to_bbox_surface_area": 0.8768022919871146,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5925.step",
+    "diagonal_mm": 36.85487545830457,
+    "bbox_surface_area_mm2": 1531.5630184104689,
+    "body_surface_area_mm2": 1053.9836025811376,
+    "volume_mm3": 722.247882392876,
+    "normalized_volume": 0.014427843848357968,
+    "surface_area_to_bbox_surface_area": 0.6881751452023263,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5927.step",
+    "diagonal_mm": 440.5671132927049,
+    "bbox_surface_area_mm2": 114456.58412328335,
+    "body_surface_area_mm2": 92903.04,
+    "volume_mm3": 1114320.3519999995,
+    "normalized_volume": 0.013030882715309108,
+    "surface_area_to_bbox_surface_area": 0.8116880362245685,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5928.step",
+    "diagonal_mm": 330.8065397503258,
+    "bbox_surface_area_mm2": 198472.89840091747,
+    "body_surface_area_mm2": 101375.75917811142,
+    "volume_mm3": 2281620.689620661,
+    "normalized_volume": 0.06302620919291156,
+    "surface_area_to_bbox_surface_area": 0.5107788518981128,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5929.step",
+    "diagonal_mm": 359.78418441039065,
+    "bbox_surface_area_mm2": 178003.14406504465,
+    "body_surface_area_mm2": 220494.28443541224,
+    "volume_mm3": 277623.12670409895,
+    "normalized_volume": 0.005961141566680625,
+    "surface_area_to_bbox_surface_area": 1.2387100553394763,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5930.step",
+    "diagonal_mm": 124.42446321511568,
+    "bbox_surface_area_mm2": 28535.23820065648,
+    "body_surface_area_mm2": 18709.64,
+    "volume_mm3": 147483.576,
+    "normalized_volume": 0.07656430274798935,
+    "surface_area_to_bbox_surface_area": 0.6556679102671575,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5931.step",
+    "diagonal_mm": 135.18346396521844,
+    "bbox_surface_area_mm2": 18152.09064799766,
+    "body_surface_area_mm2": 16508.33021469882,
+    "volume_mm3": 92983.03638728969,
+    "normalized_volume": 0.0376385610799531,
+    "surface_area_to_bbox_surface_area": 0.9094451176355183,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5932.step",
+    "diagonal_mm": 142.86033874420914,
+    "bbox_surface_area_mm2": 26988.051752680596,
+    "body_surface_area_mm2": 21811.13774230181,
+    "volume_mm3": 147085.81252609938,
+    "normalized_volume": 0.050447047936281,
+    "surface_area_to_bbox_surface_area": 0.8081775573198021,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5933.step",
+    "diagonal_mm": 143.48601660691867,
+    "bbox_surface_area_mm2": 27658.855064715124,
+    "body_surface_area_mm2": 21713.591753532088,
+    "volume_mm3": 152903.9462937206,
+    "normalized_volume": 0.051759486253553984,
+    "surface_area_to_bbox_surface_area": 0.7850502742332415,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5934.step",
+    "diagonal_mm": 113.80289579465662,
+    "bbox_surface_area_mm2": 21203.78018741066,
+    "body_surface_area_mm2": 17524.829592013233,
+    "volume_mm3": 42242.680002320005,
+    "normalized_volume": 0.028661012197879403,
+    "surface_area_to_bbox_surface_area": 0.8264955322644906,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5937.step",
+    "diagonal_mm": 152.09672561397835,
+    "bbox_surface_area_mm2": 10137.75010687081,
+    "body_surface_area_mm2": 8615.244626422826,
+    "volume_mm3": 29159.45189490881,
+    "normalized_volume": 0.008287427894052788,
+    "surface_area_to_bbox_surface_area": 0.8498182077484714,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5938.step",
+    "diagonal_mm": 252.7260594813682,
+    "bbox_surface_area_mm2": 122578.25161494511,
+    "body_surface_area_mm2": 136811.01935632442,
+    "volume_mm3": 810833.3080518161,
+    "normalized_volume": 0.050232119480990246,
+    "surface_area_to_bbox_surface_area": 1.1161116882796525,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5941.step",
+    "diagonal_mm": 11.112758800523778,
+    "bbox_surface_area_mm2": 203.91149137310745,
+    "body_surface_area_mm2": 157.61662348876817,
+    "volume_mm3": 127.30573435631288,
+    "normalized_volume": 0.0927646054658807,
+    "surface_area_to_bbox_surface_area": 0.7729658707677678,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5942.step",
+    "diagonal_mm": 5767.241717088389,
+    "bbox_surface_area_mm2": 62017085.625649884,
+    "body_surface_area_mm2": 25452239.986141328,
+    "volume_mm3": 317283774.9247595,
+    "normalized_volume": 0.0016540300751197987,
+    "surface_area_to_bbox_surface_area": 0.4104069020556238,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5943.step",
+    "diagonal_mm": 1401.067097693325,
+    "bbox_surface_area_mm2": 1930074.643644718,
+    "body_surface_area_mm2": 1365884.3649999998,
+    "volume_mm3": 4854155.61425,
+    "normalized_volume": 0.0017649682278307465,
+    "surface_area_to_bbox_surface_area": 0.7076847361823729,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5950.step",
+    "diagonal_mm": 48.573738819480305,
+    "bbox_surface_area_mm2": 4299.612702831137,
+    "body_surface_area_mm2": 1918.521282328966,
+    "volume_mm3": 6207.673744548222,
+    "normalized_volume": 0.05416569049811603,
+    "surface_area_to_bbox_surface_area": 0.44620792962717093,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5952.step",
+    "diagonal_mm": 86.42808955402766,
+    "bbox_surface_area_mm2": 14924.15864365505,
+    "body_surface_area_mm2": 12492.59850535387,
+    "volume_mm3": 53026.13203897484,
+    "normalized_volume": 0.08213442273206831,
+    "surface_area_to_bbox_surface_area": 0.8370722131572256,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5953.step",
+    "diagonal_mm": 74.2719266733476,
+    "bbox_surface_area_mm2": 10946.252649730071,
+    "body_surface_area_mm2": 7830.659804681066,
+    "volume_mm3": 12831.122749772978,
+    "normalized_volume": 0.03131775264846093,
+    "surface_area_to_bbox_surface_area": 0.7153735671242858,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5958.step",
+    "diagonal_mm": 41.56449815414238,
+    "bbox_surface_area_mm2": 2193.4691687909044,
+    "body_surface_area_mm2": 1249.340696222983,
+    "volume_mm3": 1207.403276440563,
+    "normalized_volume": 0.016814529763881307,
+    "surface_area_to_bbox_surface_area": 0.5695729459063477,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5960.step",
+    "diagonal_mm": 91.76532312129999,
+    "bbox_surface_area_mm2": 13434.972960969402,
+    "body_surface_area_mm2": 11243.627789230231,
+    "volume_mm3": 23689.8217583148,
+    "normalized_volume": 0.030656741974232186,
+    "surface_area_to_bbox_surface_area": 0.836892476218199,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5961.step",
+    "diagonal_mm": 10594.781795812794,
+    "bbox_surface_area_mm2": 152537869.29263717,
+    "body_surface_area_mm2": 169800744.26879987,
+    "volume_mm3": 215618431.730031,
+    "normalized_volume": 0.00018130502163037066,
+    "surface_area_to_bbox_surface_area": 1.1131710771640886,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5963.step",
+    "diagonal_mm": 32.318696560188094,
+    "bbox_surface_area_mm2": 1164.4768067074215,
+    "body_surface_area_mm2": 668.5257456297452,
+    "volume_mm3": 731.6605477274476,
+    "normalized_volume": 0.021674452045460615,
+    "surface_area_to_bbox_surface_area": 0.5740996658576768,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5964.step",
+    "diagonal_mm": 25.01990100743185,
+    "bbox_surface_area_mm2": 529.9549514495942,
+    "body_surface_area_mm2": 409.58652945338014,
+    "volume_mm3": 468.62216353777177,
+    "normalized_volume": 0.02992030825836627,
+    "surface_area_to_bbox_surface_area": 0.7728704644291587,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5965.step",
+    "diagonal_mm": 28.334545218561733,
+    "bbox_surface_area_mm2": 1120.8266596717488,
+    "body_surface_area_mm2": 547.0576170795069,
+    "volume_mm3": 566.9212224392694,
+    "normalized_volume": 0.024921488358029247,
+    "surface_area_to_bbox_surface_area": 0.4880840514979552,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b5966.step",
+    "diagonal_mm": 205.83845956000465,
+    "bbox_surface_area_mm2": 79259.59309836826,
+    "body_surface_area_mm2": 50930.41515273793,
+    "volume_mm3": 447183.6064940045,
+    "normalized_volume": 0.051275075079985244,
+    "surface_area_to_bbox_surface_area": 0.6425772977351615,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5968.step",
+    "diagonal_mm": 359.7841844103768,
+    "bbox_surface_area_mm2": 178003.14406501694,
+    "body_surface_area_mm2": 220494.28443541224,
+    "volume_mm3": 277623.126704098,
+    "normalized_volume": 0.005961141566681294,
+    "surface_area_to_bbox_surface_area": 1.2387100553396693,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5969.step",
+    "diagonal_mm": 123.74191357832703,
+    "bbox_surface_area_mm2": 24922.91761339368,
+    "body_surface_area_mm2": 18070.631182298694,
+    "volume_mm3": 157584.94470915376,
+    "normalized_volume": 0.08316952867467496,
+    "surface_area_to_bbox_surface_area": 0.7250608240420239,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5970.step",
+    "diagonal_mm": 139.69007566445464,
+    "bbox_surface_area_mm2": 38703.11425859902,
+    "body_surface_area_mm2": 30402.44874584987,
+    "volume_mm3": 405416.654025908,
+    "normalized_volume": 0.14873217442096817,
+    "surface_area_to_bbox_surface_area": 0.7855297778548941,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5974.step",
+    "diagonal_mm": 178.73941816281095,
+    "bbox_surface_area_mm2": 32893.40294856483,
+    "body_surface_area_mm2": 14605.185733009152,
+    "volume_mm3": 24958.003406596887,
+    "normalized_volume": 0.004370678080991629,
+    "surface_area_to_bbox_surface_area": 0.4440156512795947,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5975.step",
+    "diagonal_mm": 114.04702486184667,
+    "bbox_surface_area_mm2": 3989.275068544389,
+    "body_surface_area_mm2": 2641.540872445757,
+    "volume_mm3": 2622.55246537968,
+    "normalized_volume": 0.001767959467855957,
+    "surface_area_to_bbox_surface_area": 0.6621606249402113,
+    "correction_count": 5
+  },
+  {
+    "geometry_key": "b5977.step",
+    "diagonal_mm": 80.3853188093678,
+    "bbox_surface_area_mm2": 6991.102186536118,
+    "body_surface_area_mm2": 3780.637600000009,
+    "volume_mm3": 4260.636640000019,
+    "normalized_volume": 0.00820246304226753,
+    "surface_area_to_bbox_surface_area": 0.5407784780032234,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5979.step",
+    "diagonal_mm": 136.8342896685534,
+    "bbox_surface_area_mm2": 27535.950315032813,
+    "body_surface_area_mm2": 12278.752297139534,
+    "volume_mm3": 40372.06433171516,
+    "normalized_volume": 0.015757819827764374,
+    "surface_area_to_bbox_surface_area": 0.4459171431042329,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5980.step",
+    "diagonal_mm": 241.77287247370123,
+    "bbox_surface_area_mm2": 91815.54400541371,
+    "body_surface_area_mm2": 59524.41861652613,
+    "volume_mm3": 579450.7210627272,
+    "normalized_volume": 0.04100093840133927,
+    "surface_area_to_bbox_surface_area": 0.6483043722206383,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5981.step",
+    "diagonal_mm": 246.1529538045446,
+    "bbox_surface_area_mm2": 119928.33410101928,
+    "body_surface_area_mm2": 47419.26,
+    "volume_mm3": 702595.3690000003,
+    "normalized_volume": 0.047107507729172535,
+    "surface_area_to_bbox_surface_area": 0.3953966371287816,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5982.step",
+    "diagonal_mm": 253.57259571828394,
+    "bbox_surface_area_mm2": 105261.41329409827,
+    "body_surface_area_mm2": 51612.79999999999,
+    "volume_mm3": 589934.3039999999,
+    "normalized_volume": 0.036182344269163974,
+    "surface_area_to_bbox_surface_area": 0.4903297265807639,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5985.step",
+    "diagonal_mm": 154.5779923627136,
+    "bbox_surface_area_mm2": 11675.921333386565,
+    "body_surface_area_mm2": 4240.207624536298,
+    "volume_mm3": 8639.290333262488,
+    "normalized_volume": 0.0023390261752895044,
+    "surface_area_to_bbox_surface_area": 0.3631582899082825,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5986.step",
+    "diagonal_mm": 137.13270460588984,
+    "bbox_surface_area_mm2": 15921.732741209047,
+    "body_surface_area_mm2": 15659.348333564987,
+    "volume_mm3": 40685.048126095935,
+    "normalized_volume": 0.015776538063767335,
+    "surface_area_to_bbox_surface_area": 0.9835203610116536,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5987.step",
+    "diagonal_mm": 114.79032457052497,
+    "bbox_surface_area_mm2": 14635.90153318327,
+    "body_surface_area_mm2": 14383.535304661556,
+    "volume_mm3": 61928.46444619724,
+    "normalized_volume": 0.04094250964222717,
+    "surface_area_to_bbox_surface_area": 0.9827570424719286,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b5988.step",
+    "diagonal_mm": 360.7231759880291,
+    "bbox_surface_area_mm2": 58488.176256144456,
+    "body_surface_area_mm2": 55267.64982789132,
+    "volume_mm3": 190994.50739908023,
+    "normalized_volume": 0.00406910353109496,
+    "surface_area_to_bbox_surface_area": 0.9449371371377852,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5990.step",
+    "diagonal_mm": 487.5871404672607,
+    "bbox_surface_area_mm2": 304841.5098486561,
+    "body_surface_area_mm2": 212374.5464257669,
+    "volume_mm3": 1660644.8919253403,
+    "normalized_volume": 0.014325838294330347,
+    "surface_area_to_bbox_surface_area": 0.6966720068116837,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5991.step",
+    "diagonal_mm": 540.0232073251501,
+    "bbox_surface_area_mm2": 454219.57847194583,
+    "body_surface_area_mm2": 570253.931592664,
+    "volume_mm3": 2291012.755233637,
+    "normalized_volume": 0.014547562625734896,
+    "surface_area_to_bbox_surface_area": 1.2554587222133244,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b5993.step",
+    "diagonal_mm": 75.55143632246131,
+    "bbox_surface_area_mm2": 10701.664885109194,
+    "body_surface_area_mm2": 8624.416938157916,
+    "volume_mm3": 23597.9355254515,
+    "normalized_volume": 0.05471996798123336,
+    "surface_area_to_bbox_surface_area": 0.8058948799787536,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b5994.step",
+    "diagonal_mm": 93.42722897752142,
+    "bbox_surface_area_mm2": 5199.80741840963,
+    "body_surface_area_mm2": 4648.415333947404,
+    "volume_mm3": 13526.606504883646,
+    "normalized_volume": 0.016587023210993992,
+    "surface_area_to_bbox_surface_area": 0.8939591334652024,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5997.step",
+    "diagonal_mm": 1681.9477066957754,
+    "bbox_surface_area_mm2": 2823803.948885153,
+    "body_surface_area_mm2": 1485722.8350000004,
+    "volume_mm3": 13501660.496625004,
+    "normalized_volume": 0.0028375904651571824,
+    "surface_area_to_bbox_surface_area": 0.5261423462441749,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5998.step",
+    "diagonal_mm": 619.4500784577056,
+    "bbox_surface_area_mm2": 224892.80273986497,
+    "body_surface_area_mm2": 146370.67500000002,
+    "volume_mm3": 1142997.7140000002,
+    "normalized_volume": 0.004808686063363757,
+    "surface_area_to_bbox_surface_area": 0.6508464175676977,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b5999.step",
+    "diagonal_mm": 1205.9599665944818,
+    "bbox_surface_area_mm2": 314105.5064551673,
+    "body_surface_area_mm2": 293467.155,
+    "volume_mm3": 2322866.322,
+    "normalized_volume": 0.0013244194322027773,
+    "surface_area_to_bbox_surface_area": 0.9342948435126749,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6000.step",
+    "diagonal_mm": 512.1820258800711,
+    "bbox_surface_area_mm2": 73869.74036447964,
+    "body_surface_area_mm2": 65806.31999999999,
+    "volume_mm3": 327741.28,
+    "normalized_volume": 0.0024392602842415304,
+    "surface_area_to_bbox_surface_area": 0.890842714152046,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6003.step",
+    "diagonal_mm": 178.02631544958538,
+    "bbox_surface_area_mm2": 4591.08025085855,
+    "body_surface_area_mm2": 3610.290788569672,
+    "volume_mm3": 5630.786861470944,
+    "normalized_volume": 0.0009979676836499285,
+    "surface_area_to_bbox_surface_area": 0.7863706559898475,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6007.step",
+    "diagonal_mm": 49.20813402712124,
+    "bbox_surface_area_mm2": 3545.779725111265,
+    "body_surface_area_mm2": 2608.895711184789,
+    "volume_mm3": 3182.5591844837186,
+    "normalized_volume": 0.02670950245630234,
+    "surface_area_to_bbox_surface_area": 0.735774896762072,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6008.step",
+    "diagonal_mm": 41.52466776093206,
+    "bbox_surface_area_mm2": 2724.061402579096,
+    "body_surface_area_mm2": 1808.9730922890085,
+    "volume_mm3": 2396.371684483717,
+    "normalized_volume": 0.033468456213905345,
+    "surface_area_to_bbox_surface_area": 0.6640720692185216,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6009.step",
+    "diagonal_mm": 36.55453057375566,
+    "bbox_surface_area_mm2": 2280.773056761728,
+    "body_surface_area_mm2": 1286.4400837000176,
+    "volume_mm3": 1732.6216844837177,
+    "normalized_volume": 0.03547154557109304,
+    "surface_area_to_bbox_surface_area": 0.5640368645561441,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6010.step",
+    "diagonal_mm": 234.54267982303125,
+    "bbox_surface_area_mm2": 91165.99834008733,
+    "body_surface_area_mm2": 67490.96626166267,
+    "volume_mm3": 422186.5791652335,
+    "normalized_volume": 0.03272191969852444,
+    "surface_area_to_bbox_surface_area": 0.7403085304884517,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6011.step",
+    "diagonal_mm": 691.3760057087582,
+    "bbox_surface_area_mm2": 794981.966948301,
+    "body_surface_area_mm2": 487545.1758336828,
+    "volume_mm3": 5854356.302426145,
+    "normalized_volume": 0.01771479948390408,
+    "surface_area_to_bbox_surface_area": 0.6132782831605899,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6012.step",
+    "diagonal_mm": 489.647682626292,
+    "bbox_surface_area_mm2": 231330.5879044557,
+    "body_surface_area_mm2": 233290.55161293107,
+    "volume_mm3": 1947549.138253944,
+    "normalized_volume": 0.016589653443797547,
+    "surface_area_to_bbox_surface_area": 1.0084725661497254,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6015.step",
+    "diagonal_mm": 168.93867618617386,
+    "bbox_surface_area_mm2": 54756.75855460308,
+    "body_surface_area_mm2": 40886.4728432416,
+    "volume_mm3": 221374.17389711423,
+    "normalized_volume": 0.045913425257227136,
+    "surface_area_to_bbox_surface_area": 0.7466927174381566,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6017.step",
+    "diagonal_mm": 659.9811426267246,
+    "bbox_surface_area_mm2": 333238.1122859548,
+    "body_surface_area_mm2": 274171.0849738647,
+    "volume_mm3": 285842.4016683665,
+    "normalized_volume": 0.0009943335007971462,
+    "surface_area_to_bbox_surface_area": 0.8227482837815259,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6019.step",
+    "diagonal_mm": 1234.7945130067314,
+    "bbox_surface_area_mm2": 2090944.0589666811,
+    "body_surface_area_mm2": 1114836.4800000002,
+    "volume_mm3": 56633693.184000015,
+    "normalized_volume": 0.030080898952155745,
+    "surface_area_to_bbox_surface_area": 0.5331737476281114,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6021.step",
+    "diagonal_mm": 57.875540124577064,
+    "bbox_surface_area_mm2": 4317.793522761362,
+    "body_surface_area_mm2": 2771.396662165317,
+    "volume_mm3": 5764.728828106873,
+    "normalized_volume": 0.02973676437533498,
+    "surface_area_to_bbox_surface_area": 0.6418548380222044,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6024.step",
+    "diagonal_mm": 128.82260722342338,
+    "bbox_surface_area_mm2": 23106.859937739595,
+    "body_surface_area_mm2": 9773.719401459965,
+    "volume_mm3": 11234.331769437656,
+    "normalized_volume": 0.005254979081783333,
+    "surface_area_to_bbox_surface_area": 0.422979125151354,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6027.step",
+    "diagonal_mm": 1493.1881824281813,
+    "bbox_surface_area_mm2": 2234968.745350497,
+    "body_surface_area_mm2": 1117215.5075000003,
+    "volume_mm3": 442450.7280000001,
+    "normalized_volume": 0.0001328988679723371,
+    "surface_area_to_bbox_surface_area": 0.49987970070015186,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6028.step",
+    "diagonal_mm": 201.95895109790146,
+    "bbox_surface_area_mm2": 57547.75263126055,
+    "body_surface_area_mm2": 7717.871809949489,
+    "volume_mm3": 12232.92165132657,
+    "normalized_volume": 0.0014850493116740993,
+    "surface_area_to_bbox_surface_area": 0.13411247975923668,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6029.step",
+    "diagonal_mm": 727.0636808428352,
+    "bbox_surface_area_mm2": 250439.34605111222,
+    "body_surface_area_mm2": 211314.6003293849,
+    "volume_mm3": 506866.9765121879,
+    "normalized_volume": 0.0013187930341941692,
+    "surface_area_to_bbox_surface_area": 0.8437755634701971,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6032.step",
+    "diagonal_mm": 110.50073679644035,
+    "bbox_surface_area_mm2": 19291.3147568731,
+    "body_surface_area_mm2": 17557.256453290156,
+    "volume_mm3": 71882.6535844802,
+    "normalized_volume": 0.05327562820927336,
+    "surface_area_to_bbox_surface_area": 0.9101119687570732,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6033.step",
+    "diagonal_mm": 62.2102901540069,
+    "bbox_surface_area_mm2": 6449.054129138616,
+    "body_surface_area_mm2": 5067.074790974977,
+    "volume_mm3": 25740.739938152885,
+    "normalized_volume": 0.10691394285521964,
+    "surface_area_to_bbox_surface_area": 0.7857082123222577,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6034.step",
+    "diagonal_mm": 103.09565099914795,
+    "bbox_surface_area_mm2": 15943.744018645866,
+    "body_surface_area_mm2": 7094.861908225997,
+    "volume_mm3": 30770.507541873685,
+    "normalized_volume": 0.028081068165824653,
+    "surface_area_to_bbox_surface_area": 0.44499346577119575,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6035.step",
+    "diagonal_mm": 7.188692629202854,
+    "bbox_surface_area_mm2": 56.77406567008243,
+    "body_surface_area_mm2": 44.5902581605798,
+    "volume_mm3": 5.148147987630577,
+    "normalized_volume": 0.013858023026329684,
+    "surface_area_to_bbox_surface_area": 0.7853983616339284,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6037.step",
+    "diagonal_mm": 184.83975997850274,
+    "bbox_surface_area_mm2": 55081.71509963361,
+    "body_surface_area_mm2": 34242.42817582487,
+    "volume_mm3": 242001.54830365727,
+    "normalized_volume": 0.038320569690539305,
+    "surface_area_to_bbox_surface_area": 0.6216659759756217,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6038.step",
+    "diagonal_mm": 514.4221449398314,
+    "bbox_surface_area_mm2": 174802.88304539453,
+    "body_surface_area_mm2": 174644.42741840606,
+    "volume_mm3": 196111.64596494063,
+    "normalized_volume": 0.0014406033389006132,
+    "surface_area_to_bbox_surface_area": 0.9990935182290597,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6039.step",
+    "diagonal_mm": 853.8030843796,
+    "bbox_surface_area_mm2": 60727.521811866536,
+    "body_surface_area_mm2": 91018.12284046233,
+    "volume_mm3": 89975.15821034588,
+    "normalized_volume": 0.0001445604398186761,
+    "surface_area_to_bbox_surface_area": 1.4987952764223753,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6040.step",
+    "diagonal_mm": 208.7283929851434,
+    "bbox_surface_area_mm2": 78452.18280424,
+    "body_surface_area_mm2": 61627.70430193677,
+    "volume_mm3": 1091096.1055428577,
+    "normalized_volume": 0.11998264102309592,
+    "surface_area_to_bbox_surface_area": 0.785544800655388,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6043.step",
+    "diagonal_mm": 119.0441665512479,
+    "bbox_surface_area_mm2": 18119.61800162709,
+    "body_surface_area_mm2": 9887.623754099071,
+    "volume_mm3": 18940.257879586803,
+    "normalized_volume": 0.011226943354661432,
+    "surface_area_to_bbox_surface_area": 0.545686104045416,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b6048.step",
+    "diagonal_mm": 85.81716704531456,
+    "bbox_surface_area_mm2": 14688.743395333446,
+    "body_surface_area_mm2": 12973.219830387998,
+    "volume_mm3": 12570.12379670385,
+    "normalized_volume": 0.01988918712138369,
+    "surface_area_to_bbox_surface_area": 0.8832082827799644,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6049.step",
+    "diagonal_mm": 76.81998768634305,
+    "bbox_surface_area_mm2": 11740.101537487335,
+    "body_surface_area_mm2": 15703.603340856507,
+    "volume_mm3": 11959.144295022808,
+    "normalized_volume": 0.026380158848250464,
+    "surface_area_to_bbox_surface_area": 1.3376037073200184,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b6053.step",
+    "diagonal_mm": 40.608779493795936,
+    "bbox_surface_area_mm2": 2957.3163279078417,
+    "body_surface_area_mm2": 3504.601360812864,
+    "volume_mm3": 8491.529567532085,
+    "normalized_volume": 0.12680200350314202,
+    "surface_area_to_bbox_surface_area": 1.1850613773509309,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6054.step",
+    "diagonal_mm": 143.75576016967986,
+    "bbox_surface_area_mm2": 25949.456772223533,
+    "body_surface_area_mm2": 21617.45631143516,
+    "volume_mm3": 86625.38994561392,
+    "normalized_volume": 0.029158785832029122,
+    "surface_area_to_bbox_surface_area": 0.8330600713990524,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6056.step",
+    "diagonal_mm": 80.68563360842172,
+    "bbox_surface_area_mm2": 8726.439256559615,
+    "body_surface_area_mm2": 5425.0,
+    "volume_mm3": 20825.00000000001,
+    "normalized_volume": 0.039645725415386336,
+    "surface_area_to_bbox_surface_area": 0.6216739543476519,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6058.step",
+    "diagonal_mm": 107.79286625613116,
+    "bbox_surface_area_mm2": 12387.041867688597,
+    "body_surface_area_mm2": 9728.783598671956,
+    "volume_mm3": 11583.3329721688,
+    "normalized_volume": 0.009248333456861884,
+    "surface_area_to_bbox_surface_area": 0.7854000739312373,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6059.step",
+    "diagonal_mm": 125.18813865163817,
+    "bbox_surface_area_mm2": 21564.782982936496,
+    "body_surface_area_mm2": 15827.045058211825,
+    "volume_mm3": 95247.20943693348,
+    "normalized_volume": 0.048547035366959555,
+    "surface_area_to_bbox_surface_area": 0.7339301800873788,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6063.step",
+    "diagonal_mm": 40.54518441402401,
+    "bbox_surface_area_mm2": 1931.2725866995775,
+    "body_surface_area_mm2": 1112.9262229804049,
+    "volume_mm3": 1093.2876708681267,
+    "normalized_volume": 0.016402747906600155,
+    "surface_area_to_bbox_surface_area": 0.5762657382727755,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6064.step",
+    "diagonal_mm": 51.973803276905564,
+    "bbox_surface_area_mm2": 3115.078573155499,
+    "body_surface_area_mm2": 1127.1895356733053,
+    "volume_mm3": 1012.422999179246,
+    "normalized_volume": 0.007211216055122805,
+    "surface_area_to_bbox_surface_area": 0.3618494715950262,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6066.step",
+    "diagonal_mm": 3740.779037745363,
+    "bbox_surface_area_mm2": 20857490.478787195,
+    "body_surface_area_mm2": 15303195.199999996,
+    "volume_mm3": 191990841.824,
+    "normalized_volume": 0.003667704561356664,
+    "surface_area_to_bbox_surface_area": 0.7337026098879865,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6067.step",
+    "diagonal_mm": 139.3807232598584,
+    "bbox_surface_area_mm2": 33708.64716810516,
+    "body_surface_area_mm2": 24809.02779133604,
+    "volume_mm3": 127223.20628414636,
+    "normalized_volume": 0.04698488791170975,
+    "surface_area_to_bbox_surface_area": 0.7359840834790348,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6077.step",
+    "diagonal_mm": 155.88753591724978,
+    "bbox_surface_area_mm2": 26382.849214543963,
+    "body_surface_area_mm2": 8282.53171621643,
+    "volume_mm3": 37839.97389766745,
+    "normalized_volume": 0.009988876674913391,
+    "surface_area_to_bbox_surface_area": 0.3139362109400433,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6078.step",
+    "diagonal_mm": 160.91936581220946,
+    "bbox_surface_area_mm2": 18366.6010396539,
+    "body_surface_area_mm2": 18819.74415729429,
+    "volume_mm3": 11620.14430695946,
+    "normalized_volume": 0.0027886023206532646,
+    "surface_area_to_bbox_surface_area": 1.024672127230403,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6081.step",
+    "diagonal_mm": 23.266856811030006,
+    "bbox_surface_area_mm2": 1000.0067526513963,
+    "body_surface_area_mm2": 849.7497318479465,
+    "volume_mm3": 830.0193275003157,
+    "normalized_volume": 0.065898427892284,
+    "surface_area_to_bbox_surface_area": 0.8497439938229802,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6082.step",
+    "diagonal_mm": 35.313932575581234,
+    "bbox_surface_area_mm2": 2120.4187541231872,
+    "body_surface_area_mm2": 1804.2872955982364,
+    "volume_mm3": 1837.4405120148704,
+    "normalized_volume": 0.04172295284631146,
+    "surface_area_to_bbox_surface_area": 0.8509108364042582,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6083.step",
+    "diagonal_mm": 35.31393257558121,
+    "bbox_surface_area_mm2": 2120.4187541231854,
+    "body_surface_area_mm2": 1804.287295598236,
+    "volume_mm3": 1837.4405120148697,
+    "normalized_volume": 0.041722952846311515,
+    "surface_area_to_bbox_surface_area": 0.8509108364042587,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6084.step",
+    "diagonal_mm": 35.30520049467402,
+    "bbox_surface_area_mm2": 2117.546017451404,
+    "body_surface_area_mm2": 1660.5023794845515,
+    "volume_mm3": 2246.029307808011,
+    "normalized_volume": 0.05103867279343541,
+    "surface_area_to_bbox_surface_area": 0.784163539209914,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6085.step",
+    "diagonal_mm": 23.26685681103002,
+    "bbox_surface_area_mm2": 1000.0067526513973,
+    "body_surface_area_mm2": 849.7497318479466,
+    "volume_mm3": 830.0193275003157,
+    "normalized_volume": 0.06589842789228388,
+    "surface_area_to_bbox_surface_area": 0.8497439938229794,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6086.step",
+    "diagonal_mm": 35.30520049467401,
+    "bbox_surface_area_mm2": 2117.5460174514046,
+    "body_surface_area_mm2": 1660.502379484551,
+    "volume_mm3": 2246.029307808011,
+    "normalized_volume": 0.05103867279343544,
+    "surface_area_to_bbox_surface_area": 0.7841635392099137,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6089.step",
+    "diagonal_mm": 500.529247904826,
+    "bbox_surface_area_mm2": 27482.47619863164,
+    "body_surface_area_mm2": 25385.476174213058,
+    "volume_mm3": 26288.793962115546,
+    "normalized_volume": 0.00020964392513589486,
+    "surface_area_to_bbox_surface_area": 0.9236968310547289,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6091.step",
+    "diagonal_mm": 72.4195274990627,
+    "bbox_surface_area_mm2": 6438.122472079939,
+    "body_surface_area_mm2": 6834.301625004911,
+    "volume_mm3": 12930.376958070106,
+    "normalized_volume": 0.03404427776194966,
+    "surface_area_to_bbox_surface_area": 1.061536442440024,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6092.step",
+    "diagonal_mm": 102.06846864557414,
+    "bbox_surface_area_mm2": 10740.8507027144,
+    "body_surface_area_mm2": 6582.434558350385,
+    "volume_mm3": 10791.435875410336,
+    "normalized_volume": 0.0101485603203084,
+    "surface_area_to_bbox_surface_area": 0.6128410812643442,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6093.step",
+    "diagonal_mm": 85.09758672967907,
+    "bbox_surface_area_mm2": 8193.31329916632,
+    "body_surface_area_mm2": 6553.931264768649,
+    "volume_mm3": 10791.435875407851,
+    "normalized_volume": 0.017511667475349154,
+    "surface_area_to_bbox_surface_area": 0.7999121997977936,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6094.step",
+    "diagonal_mm": 92.99773729671034,
+    "bbox_surface_area_mm2": 9432.71689942939,
+    "body_surface_area_mm2": 9316.81272134214,
+    "volume_mm3": 10530.477983286337,
+    "normalized_volume": 0.013092751905922028,
+    "surface_area_to_bbox_surface_area": 0.9877125350709655,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6101.step",
+    "diagonal_mm": 3.3413396684558165,
+    "bbox_surface_area_mm2": 15.793114296420576,
+    "body_surface_area_mm2": 9.999999999999998,
+    "volume_mm3": 1.5624999999999996,
+    "normalized_volume": 0.04188496394850994,
+    "surface_area_to_bbox_surface_area": 0.6331873379949162,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6108.step",
+    "diagonal_mm": 31.369199047750097,
+    "bbox_surface_area_mm2": 1886.6778983285294,
+    "body_surface_area_mm2": 1418.31146554655,
+    "volume_mm3": 1075.8817832000368,
+    "normalized_volume": 0.03485413140567205,
+    "surface_area_to_bbox_surface_area": 0.751750718447001,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6114.step",
+    "diagonal_mm": 87.60332712933558,
+    "bbox_surface_area_mm2": 7698.993863359497,
+    "body_surface_area_mm2": 4261.0647769368015,
+    "volume_mm3": 7863.440288054533,
+    "normalized_volume": 0.011696361726261057,
+    "surface_area_to_bbox_surface_area": 0.5534573546312016,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6115.step",
+    "diagonal_mm": 90.50867880890421,
+    "bbox_surface_area_mm2": 8038.3654682880015,
+    "body_surface_area_mm2": 3926.9879852285767,
+    "volume_mm3": 6805.770645084323,
+    "normalized_volume": 0.009179238057348939,
+    "surface_area_to_bbox_surface_area": 0.48853065971196014,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6116.step",
+    "diagonal_mm": 166.39430424973654,
+    "bbox_surface_area_mm2": 47864.593613187855,
+    "body_surface_area_mm2": 27060.235202693304,
+    "volume_mm3": 178355.5297585093,
+    "normalized_volume": 0.03871428211229008,
+    "surface_area_to_bbox_surface_area": 0.5653497326516015,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6118.step",
+    "diagonal_mm": 164.39779654190477,
+    "bbox_surface_area_mm2": 5193.096228511593,
+    "body_surface_area_mm2": 4846.803068278982,
+    "volume_mm3": 6950.845371523985,
+    "normalized_volume": 0.0015644066392146248,
+    "surface_area_to_bbox_surface_area": 0.9333166294259364,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6121.step",
+    "diagonal_mm": 178.02631544958538,
+    "bbox_surface_area_mm2": 4591.08025085855,
+    "body_surface_area_mm2": 3610.290788569672,
+    "volume_mm3": 5630.786861470944,
+    "normalized_volume": 0.0009979676836499285,
+    "surface_area_to_bbox_surface_area": 0.7863706559898475,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6130.step",
+    "diagonal_mm": 180.07509025871656,
+    "bbox_surface_area_mm2": 34995.36092826539,
+    "body_surface_area_mm2": 18691.15038378976,
+    "volume_mm3": 27022.567516099785,
+    "normalized_volume": 0.004627705221712427,
+    "surface_area_to_bbox_surface_area": 0.5341036608281732,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6131.step",
+    "diagonal_mm": 101.84331351946274,
+    "bbox_surface_area_mm2": 16812.357919594917,
+    "body_surface_area_mm2": 13205.439627511796,
+    "volume_mm3": 97031.47698666532,
+    "normalized_volume": 0.09185759690213031,
+    "surface_area_to_bbox_surface_area": 0.7854602959719746,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6133.step",
+    "diagonal_mm": 77.64344876098741,
+    "bbox_surface_area_mm2": 10626.36164996141,
+    "body_surface_area_mm2": 9539.758471990128,
+    "volume_mm3": 44134.255162114576,
+    "normalized_volume": 0.09428906925117234,
+    "surface_area_to_bbox_surface_area": 0.8977445701770155,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6134.step",
+    "diagonal_mm": 25.337170857383292,
+    "bbox_surface_area_mm2": 1121.9141869717253,
+    "body_surface_area_mm2": 600.4663420349914,
+    "volume_mm3": 602.1263930122408,
+    "normalized_volume": 0.03701803007761727,
+    "surface_area_to_bbox_surface_area": 0.5352159273926042,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b6135.step",
+    "diagonal_mm": 265.79507640410293,
+    "bbox_surface_area_mm2": 101333.19359064734,
+    "body_surface_area_mm2": 72005.41115848288,
+    "volume_mm3": 577420.5260976062,
+    "normalized_volume": 0.030750446254237795,
+    "surface_area_to_bbox_surface_area": 0.7105806952987288,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6136.step",
+    "diagonal_mm": 89.51568961136942,
+    "bbox_surface_area_mm2": 13490.089626207277,
+    "body_surface_area_mm2": 9186.986399991649,
+    "volume_mm3": 9743.27603133955,
+    "normalized_volume": 0.013583369705776144,
+    "surface_area_to_bbox_surface_area": 0.6810174472187372,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6137.step",
+    "diagonal_mm": 43.98022308084621,
+    "bbox_surface_area_mm2": 909.8252565929492,
+    "body_surface_area_mm2": 829.6663365809312,
+    "volume_mm3": 789.0525948994554,
+    "normalized_volume": 0.009275421808758458,
+    "surface_area_to_bbox_surface_area": 0.9118963565463201,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6139.step",
+    "diagonal_mm": 43.521270515176774,
+    "bbox_surface_area_mm2": 903.7542855353545,
+    "body_surface_area_mm2": 530.0784375819021,
+    "volume_mm3": 371.957261977501,
+    "normalized_volume": 0.004512200055093172,
+    "surface_area_to_bbox_surface_area": 0.5865293764752673,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6144.step",
+    "diagonal_mm": 480.04228680030474,
+    "bbox_surface_area_mm2": 455597.74703320384,
+    "body_surface_area_mm2": 277409.3621103103,
+    "volume_mm3": 2252780.7748323674,
+    "normalized_volume": 0.02036481378992174,
+    "surface_area_to_bbox_surface_area": 0.608890987536189,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6146.step",
+    "diagonal_mm": 279.79326519337053,
+    "bbox_surface_area_mm2": 154852.81374264133,
+    "body_surface_area_mm2": 60000.0,
+    "volume_mm3": 999999.9999999998,
+    "normalized_volume": 0.04565498773132615,
+    "surface_area_to_bbox_surface_area": 0.38746470632246566,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6147.step",
+    "diagonal_mm": 173.46610891547087,
+    "bbox_surface_area_mm2": 37197.479550697026,
+    "body_surface_area_mm2": 34188.18897103366,
+    "volume_mm3": 12495.630531795292,
+    "normalized_volume": 0.0023939455338680984,
+    "surface_area_to_bbox_surface_area": 0.9190996106184572,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6148.step",
+    "diagonal_mm": 173.46664336637616,
+    "bbox_surface_area_mm2": 37197.68616695968,
+    "body_surface_area_mm2": 34490.18897103366,
+    "volume_mm3": 12600.6305317953,
+    "normalized_volume": 0.002414039395000278,
+    "surface_area_to_bbox_surface_area": 0.9272132899940719,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6149.step",
+    "diagonal_mm": 40.36285849998026,
+    "bbox_surface_area_mm2": 2210.9564907415966,
+    "body_surface_area_mm2": 1066.379117195162,
+    "volume_mm3": 1516.4083394487118,
+    "normalized_volume": 0.023060590184876915,
+    "surface_area_to_bbox_surface_area": 0.482315740567775,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6150.step",
+    "diagonal_mm": 53.52981954510388,
+    "bbox_surface_area_mm2": 4530.261529803103,
+    "body_surface_area_mm2": 4650.33505540517,
+    "volume_mm3": 6788.816725341612,
+    "normalized_volume": 0.04425952476378594,
+    "surface_area_to_bbox_surface_area": 1.0265047668467135,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6151.step",
+    "diagonal_mm": 264.7940174147596,
+    "bbox_surface_area_mm2": 135804.59531968826,
+    "body_surface_area_mm2": 73010.569505985,
+    "volume_mm3": 1276944.5943612566,
+    "normalized_volume": 0.068777684066305,
+    "surface_area_to_bbox_surface_area": 0.5376148674064809,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6154.step",
+    "diagonal_mm": 358.04071115060174,
+    "bbox_surface_area_mm2": 175597.50769575746,
+    "body_surface_area_mm2": 127463.29321335294,
+    "volume_mm3": 2515577.217893104,
+    "normalized_volume": 0.05480755391192121,
+    "surface_area_to_bbox_surface_area": 0.7258832707022101,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6157.step",
+    "diagonal_mm": 187.3910711423227,
+    "bbox_surface_area_mm2": 21593.06218974069,
+    "body_surface_area_mm2": 5752.587134065651,
+    "volume_mm3": 6806.754624225792,
+    "normalized_volume": 0.0010344116760511147,
+    "surface_area_to_bbox_surface_area": 0.26640904766155976,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6162.step",
+    "diagonal_mm": 1360.3914218943269,
+    "bbox_surface_area_mm2": 3652901.139997911,
+    "body_surface_area_mm2": 1554280.0,
+    "volume_mm3": 13395599.999999996,
+    "normalized_volume": 0.005320721365401493,
+    "surface_area_to_bbox_surface_area": 0.4254919420022653,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6163.step",
+    "diagonal_mm": 70.34661985253712,
+    "bbox_surface_area_mm2": 5516.830677221513,
+    "body_surface_area_mm2": 4261.536085141342,
+    "volume_mm3": 17410.991066747225,
+    "normalized_volume": 0.05001425329969001,
+    "surface_area_to_bbox_surface_area": 0.7724609172322132,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6165.step",
+    "diagonal_mm": 22.387370377954117,
+    "bbox_surface_area_mm2": 950.3573447291521,
+    "body_surface_area_mm2": 944.6891372142009,
+    "volume_mm3": 599.8017538984947,
+    "normalized_volume": 0.05345624865091791,
+    "surface_area_to_bbox_surface_area": 0.9940357092556941,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6166.step",
+    "diagonal_mm": 225.61489976258437,
+    "bbox_surface_area_mm2": 56596.7211425729,
+    "body_surface_area_mm2": 47291.58945828833,
+    "volume_mm3": 130752.20230569408,
+    "normalized_volume": 0.01138533150665435,
+    "surface_area_to_bbox_surface_area": 0.8355888557422965,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6167.step",
+    "diagonal_mm": 77.13476159189841,
+    "bbox_surface_area_mm2": 11525.311869788375,
+    "body_surface_area_mm2": 5189.657052385797,
+    "volume_mm3": 20010.86314446794,
+    "normalized_volume": 0.04360290224004923,
+    "surface_area_to_bbox_surface_area": 0.45028343796835485,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6168.step",
+    "diagonal_mm": 155.22618735405285,
+    "bbox_surface_area_mm2": 22601.13507641323,
+    "body_surface_area_mm2": 22481.32101553089,
+    "volume_mm3": 26955.96802424993,
+    "normalized_volume": 0.0072070902573218385,
+    "surface_area_to_bbox_surface_area": 0.9946987591341208,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6170.step",
+    "diagonal_mm": 143.6837274651867,
+    "bbox_surface_area_mm2": 34875.65476925267,
+    "body_surface_area_mm2": 24268.06274847936,
+    "volume_mm3": 156968.24165416908,
+    "normalized_volume": 0.05291624704760284,
+    "surface_area_to_bbox_surface_area": 0.695845365744208,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b6171.step",
+    "diagonal_mm": 12771.64730103089,
+    "bbox_surface_area_mm2": 95824729.23681282,
+    "body_surface_area_mm2": 63085376.34524524,
+    "volume_mm3": 21517372097.15074,
+    "normalized_volume": 0.010328766990517876,
+    "surface_area_to_bbox_surface_area": 0.658341295067389,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6173.step",
+    "diagonal_mm": 263.9656763084436,
+    "bbox_surface_area_mm2": 56774.98415005584,
+    "body_surface_area_mm2": 81160.27867654452,
+    "volume_mm3": 102521.87433039704,
+    "normalized_volume": 0.005574092365759863,
+    "surface_area_to_bbox_surface_area": 1.4295077293555651,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6175.step",
+    "diagonal_mm": 728.6199958135791,
+    "bbox_surface_area_mm2": 1017868.3227181719,
+    "body_surface_area_mm2": 611778.6962287019,
+    "volume_mm3": 33303388.4245776,
+    "normalized_volume": 0.08609643439269901,
+    "surface_area_to_bbox_surface_area": 0.6010391349983013,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6176.step",
+    "diagonal_mm": 14.328434261742078,
+    "bbox_surface_area_mm2": 390.1514342863521,
+    "body_surface_area_mm2": 246.4622657492096,
+    "volume_mm3": 160.6242817662285,
+    "normalized_volume": 0.05460280987859365,
+    "surface_area_to_bbox_surface_area": 0.6317092392599493,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6178.step",
+    "diagonal_mm": 181.39049501653386,
+    "bbox_surface_area_mm2": 45160.49828084192,
+    "body_surface_area_mm2": 29308.89009750986,
+    "volume_mm3": 195133.3347260813,
+    "normalized_volume": 0.032695492865353705,
+    "surface_area_to_bbox_surface_area": 0.6489939485442598,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6181.step",
+    "diagonal_mm": 99.57221329990234,
+    "bbox_surface_area_mm2": 10527.407419529809,
+    "body_surface_area_mm2": 11112.971942810816,
+    "volume_mm3": 10535.835288285223,
+    "normalized_volume": 0.010672213139842391,
+    "surface_area_to_bbox_surface_area": 1.0556228613509062,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6183.step",
+    "diagonal_mm": 6.697139965352716,
+    "bbox_surface_area_mm2": 85.21107229013995,
+    "body_surface_area_mm2": 66.92592383919748,
+    "volume_mm3": 41.109248718227065,
+    "normalized_volume": 0.1368583858866365,
+    "surface_area_to_bbox_surface_area": 0.7854134684670749,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6184.step",
+    "diagonal_mm": 7.679764309302491,
+    "bbox_surface_area_mm2": 91.62666111984312,
+    "body_surface_area_mm2": 52.243241391269166,
+    "volume_mm3": 24.461430976543067,
+    "normalized_volume": 0.05400552395865785,
+    "surface_area_to_bbox_surface_area": 0.5701751079081404,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6186.step",
+    "diagonal_mm": 43.77374545828366,
+    "bbox_surface_area_mm2": 929.1063750511904,
+    "body_surface_area_mm2": 729.6587699003969,
+    "volume_mm3": 875.1851578971979,
+    "normalized_volume": 0.010434191890154803,
+    "surface_area_to_bbox_surface_area": 0.7853339396796145,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6187.step",
+    "diagonal_mm": 153.74104405976502,
+    "bbox_surface_area_mm2": 11275.507111523706,
+    "body_surface_area_mm2": 4584.436443104229,
+    "volume_mm3": 5055.952865889618,
+    "normalized_volume": 0.0013913408569200586,
+    "surface_area_to_bbox_surface_area": 0.4065836150658695,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6189.step",
+    "diagonal_mm": 50.0065764591796,
+    "bbox_surface_area_mm2": 2497.5145350185203,
+    "body_surface_area_mm2": 1509.0003383501546,
+    "volume_mm3": 1284.59834653578,
+    "normalized_volume": 0.010272732746656034,
+    "surface_area_to_bbox_surface_area": 0.6042008233353343,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6190.step",
+    "diagonal_mm": 42.49394218239651,
+    "bbox_surface_area_mm2": 2048.3993605129235,
+    "body_surface_area_mm2": 1508.59913726985,
+    "volume_mm3": 2341.393784132119,
+    "normalized_volume": 0.030513596086078336,
+    "surface_area_to_bbox_surface_area": 0.7364770592840322,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6192.step",
+    "diagonal_mm": 56.551761638335954,
+    "bbox_surface_area_mm2": 6348.283902455252,
+    "body_surface_area_mm2": 2924.063616901437,
+    "volume_mm3": 2914.977843014712,
+    "normalized_volume": 0.016117469000689097,
+    "surface_area_to_bbox_surface_area": 0.4606069391084622,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6193.step",
+    "diagonal_mm": 171.26379284968715,
+    "bbox_surface_area_mm2": 31534.611216774367,
+    "body_surface_area_mm2": 17876.360008587944,
+    "volume_mm3": 121783.4593946324,
+    "normalized_volume": 0.024243294274963707,
+    "surface_area_to_bbox_surface_area": 0.5668806216034425,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6194.step",
+    "diagonal_mm": 201.09326520849658,
+    "bbox_surface_area_mm2": 43101.58961451271,
+    "body_surface_area_mm2": 27964.45285074673,
+    "volume_mm3": 141162.19546800252,
+    "normalized_volume": 0.017359044898212436,
+    "surface_area_to_bbox_surface_area": 0.6488032831469128,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6195.step",
+    "diagonal_mm": 107.40778364831627,
+    "bbox_surface_area_mm2": 3735.1417734502475,
+    "body_surface_area_mm2": 2226.2790202932106,
+    "volume_mm3": 2665.5640172887493,
+    "normalized_volume": 0.002151205264605167,
+    "surface_area_to_bbox_surface_area": 0.5960360155852233,
+    "correction_count": 4
+  },
+  {
+    "geometry_key": "b6198.step",
+    "diagonal_mm": 2175.767987149569,
+    "bbox_surface_area_mm2": 2591809.138625815,
+    "body_surface_area_mm2": 2152571.981754552,
+    "volume_mm3": 18801362.0364909,
+    "normalized_volume": 0.0018253727571875703,
+    "surface_area_to_bbox_surface_area": 0.8305287413624339,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6199.step",
+    "diagonal_mm": 2072.510278773234,
+    "bbox_surface_area_mm2": 603058.4528192219,
+    "body_surface_area_mm2": 466560.8597437535,
+    "volume_mm3": 5680546.226036963,
+    "normalized_volume": 0.0006381165652429765,
+    "surface_area_to_bbox_surface_area": 0.7736577732434403,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6201.step",
+    "diagonal_mm": 147.0201479187604,
+    "bbox_surface_area_mm2": 19097.106123133424,
+    "body_surface_area_mm2": 18382.40167931351,
+    "volume_mm3": 16771.447839154815,
+    "normalized_volume": 0.005277642759511099,
+    "surface_area_to_bbox_surface_area": 0.9625752488774122,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6202.step",
+    "diagonal_mm": 79.69795817849734,
+    "bbox_surface_area_mm2": 12493.878065433202,
+    "body_surface_area_mm2": 6427.748032232277,
+    "volume_mm3": 33586.81184770263,
+    "normalized_volume": 0.06634790222443099,
+    "surface_area_to_bbox_surface_area": 0.5144718075979884,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6203.step",
+    "diagonal_mm": 633.5795177174668,
+    "bbox_surface_area_mm2": 656419.502766806,
+    "body_surface_area_mm2": 438708.79999999993,
+    "volume_mm3": 17206417.2,
+    "normalized_volume": 0.06765300035497311,
+    "surface_area_to_bbox_surface_area": 0.6683360231541625,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6204.step",
+    "diagonal_mm": 142.8384435466473,
+    "bbox_surface_area_mm2": 26970.127367396086,
+    "body_surface_area_mm2": 21802.47750755964,
+    "volume_mm3": 147108.08559295183,
+    "normalized_volume": 0.05047789270146422,
+    "surface_area_to_bbox_surface_area": 0.8083935685790062,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6205.step",
+    "diagonal_mm": 347.3396740603627,
+    "bbox_surface_area_mm2": 220646.2227910792,
+    "body_surface_area_mm2": 136653.40324793465,
+    "volume_mm3": 695558.430081462,
+    "normalized_volume": 0.016598561095750773,
+    "surface_area_to_bbox_surface_area": 0.6193326199711386,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6206.step",
+    "diagonal_mm": 114.94421137992654,
+    "bbox_surface_area_mm2": 12964.686578780333,
+    "body_surface_area_mm2": 6415.60710768417,
+    "volume_mm3": 6323.424571425434,
+    "normalized_volume": 0.00416381118571762,
+    "surface_area_to_bbox_surface_area": 0.4948524647086166,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6207.step",
+    "diagonal_mm": 105.72224668671153,
+    "bbox_surface_area_mm2": 10834.260256001478,
+    "body_surface_area_mm2": 6781.950759304301,
+    "volume_mm3": 6675.6359234257625,
+    "normalized_volume": 0.005649285091810538,
+    "surface_area_to_bbox_surface_area": 0.6259726644048023,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6208.step",
+    "diagonal_mm": 182.29918758240711,
+    "bbox_surface_area_mm2": 43201.687491989185,
+    "body_surface_area_mm2": 21390.34797868329,
+    "volume_mm3": 102868.5851179738,
+    "normalized_volume": 0.016979643465995446,
+    "surface_area_to_bbox_surface_area": 0.49512760312081944,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6210.step",
+    "diagonal_mm": 925.8972486731242,
+    "bbox_surface_area_mm2": 1308175.8806536584,
+    "body_surface_area_mm2": 1193752.394753833,
+    "volume_mm3": 6551851.376853353,
+    "normalized_volume": 0.008254212712274478,
+    "surface_area_to_bbox_surface_area": 0.9125320321280873,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6212.step",
+    "diagonal_mm": 1176.7395309637623,
+    "bbox_surface_area_mm2": 1614133.9140799434,
+    "body_surface_area_mm2": 798346.7735430901,
+    "volume_mm3": 7045603.520718984,
+    "normalized_volume": 0.004323915226050775,
+    "surface_area_to_bbox_surface_area": 0.49459760840112693,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6213.step",
+    "diagonal_mm": 1062.424227373848,
+    "bbox_surface_area_mm2": 1186209.06417043,
+    "body_surface_area_mm2": 308519.22193563246,
+    "volume_mm3": 2139354.763291266,
+    "normalized_volume": 0.00178397560459055,
+    "surface_area_to_bbox_surface_area": 0.26008840368404534,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6214.step",
+    "diagonal_mm": 114.29910294059611,
+    "bbox_surface_area_mm2": 23225.566459745307,
+    "body_surface_area_mm2": 16377.18925921373,
+    "volume_mm3": 97279.94411973456,
+    "normalized_volume": 0.0651470638039026,
+    "surface_area_to_bbox_surface_area": 0.7051362681551288,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6215.step",
+    "diagonal_mm": 127.58084460285825,
+    "bbox_surface_area_mm2": 30398.46079566255,
+    "body_surface_area_mm2": 26731.891516135584,
+    "volume_mm3": 211118.81558542125,
+    "normalized_volume": 0.10166477925604925,
+    "surface_area_to_bbox_surface_area": 0.8793830613933539,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6216.step",
+    "diagonal_mm": 167.95032145234921,
+    "bbox_surface_area_mm2": 28985.163176458445,
+    "body_surface_area_mm2": 22061.48330255499,
+    "volume_mm3": 95903.8067580167,
+    "normalized_volume": 0.020243860128483383,
+    "surface_area_to_bbox_surface_area": 0.7611302088674518,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6217.step",
+    "diagonal_mm": 284.19120551867644,
+    "bbox_surface_area_mm2": 47597.09174985138,
+    "body_surface_area_mm2": 31686.103504106657,
+    "volume_mm3": 259220.66382932785,
+    "normalized_volume": 0.011293738186653824,
+    "surface_area_to_bbox_surface_area": 0.6657151170208965,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6218.step",
+    "diagonal_mm": 992.6193591253217,
+    "bbox_surface_area_mm2": 995617.3114627979,
+    "body_surface_area_mm2": 504250.0,
+    "volume_mm3": 1235250.0,
+    "normalized_volume": 0.0012630095648359463,
+    "surface_area_to_bbox_surface_area": 0.5064696989440021,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6219.step",
+    "diagonal_mm": 273.1800838155915,
+    "bbox_surface_area_mm2": 96767.34326048137,
+    "body_surface_area_mm2": 73497.87290794062,
+    "volume_mm3": 607839.5211315416,
+    "normalized_volume": 0.029815481839356738,
+    "surface_area_to_bbox_surface_area": 0.759531784499826,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6220.step",
+    "diagonal_mm": 579.9031519782848,
+    "bbox_surface_area_mm2": 90707.39216593497,
+    "body_surface_area_mm2": 58995.356978286094,
+    "volume_mm3": 433895.4273743127,
+    "normalized_volume": 0.0022249418524151725,
+    "surface_area_to_bbox_surface_area": 0.6503919423718336,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6221.step",
+    "diagonal_mm": 431.0899865503451,
+    "bbox_surface_area_mm2": 193117.7133337774,
+    "body_surface_area_mm2": 147102.1700311375,
+    "volume_mm3": 420660.59149255103,
+    "normalized_volume": 0.005250830786249572,
+    "surface_area_to_bbox_surface_area": 0.7617228243423306,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6222.step",
+    "diagonal_mm": 675.0051404820473,
+    "bbox_surface_area_mm2": 863687.2593661549,
+    "body_surface_area_mm2": 906790.8152493372,
+    "volume_mm3": 12842040.236260165,
+    "normalized_volume": 0.041755413199828215,
+    "surface_area_to_bbox_surface_area": 1.0499064394151365,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6223.step",
+    "diagonal_mm": 615.5868416706053,
+    "bbox_surface_area_mm2": 145868.97771329654,
+    "body_surface_area_mm2": 177378.40716389182,
+    "volume_mm3": 454578.5575700478,
+    "normalized_volume": 0.0019486819477165136,
+    "surface_area_to_bbox_surface_area": 1.2160118617717788,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6224.step",
+    "diagonal_mm": 615.5868416706053,
+    "bbox_surface_area_mm2": 145868.97771329654,
+    "body_surface_area_mm2": 177378.40716389182,
+    "volume_mm3": 454578.5575700478,
+    "normalized_volume": 0.0019486819477165136,
+    "surface_area_to_bbox_surface_area": 1.2160118617717788,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6225.step",
+    "diagonal_mm": 459.5085419225653,
+    "bbox_surface_area_mm2": 122195.88957708662,
+    "body_surface_area_mm2": 119818.52438590398,
+    "volume_mm3": 304252.08877021394,
+    "normalized_volume": 0.003135832099765892,
+    "surface_area_to_bbox_surface_area": 0.9805446386174643,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6226.step",
+    "diagonal_mm": 485.73657984040295,
+    "bbox_surface_area_mm2": 118916.30611270588,
+    "body_surface_area_mm2": 117976.73689184614,
+    "volume_mm3": 299653.3173144744,
+    "normalized_volume": 0.00261466864144893,
+    "surface_area_to_bbox_surface_area": 0.992098903408846,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6227.step",
+    "diagonal_mm": 459.4735131332234,
+    "bbox_surface_area_mm2": 122054.58904718386,
+    "body_surface_area_mm2": 120058.05762672948,
+    "volume_mm3": 305571.05834620795,
+    "normalized_volume": 0.003150146672353858,
+    "surface_area_to_bbox_surface_area": 0.9836423076261183,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6228.step",
+    "diagonal_mm": 1222.222809355879,
+    "bbox_surface_area_mm2": 286586.98725062783,
+    "body_surface_area_mm2": 353149.9157373799,
+    "volume_mm3": 910208.3265995056,
+    "normalized_volume": 0.00049852810956505,
+    "surface_area_to_bbox_surface_area": 1.2322608193949192,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6229.step",
+    "diagonal_mm": 744.2958650201999,
+    "bbox_surface_area_mm2": 185618.74210549603,
+    "body_surface_area_mm2": 275865.5392478086,
+    "volume_mm3": 137746.47317954618,
+    "normalized_volume": 0.00033407476329665447,
+    "surface_area_to_bbox_surface_area": 1.486194422603193,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6230.step",
+    "diagonal_mm": 341.8113411114857,
+    "bbox_surface_area_mm2": 121888.68894967067,
+    "body_surface_area_mm2": 66340.66311701549,
+    "volume_mm3": 177936.88903937527,
+    "normalized_volume": 0.004455604034103902,
+    "surface_area_to_bbox_surface_area": 0.5442725136243639,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6231.step",
+    "diagonal_mm": 307.26927114140574,
+    "bbox_surface_area_mm2": 98497.16448921706,
+    "body_surface_area_mm2": 73012.28584492955,
+    "volume_mm3": 196671.3713303608,
+    "normalized_volume": 0.006779282865963316,
+    "surface_area_to_bbox_surface_area": 0.7412628193263628,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6232.step",
+    "diagonal_mm": 113.83317075110875,
+    "bbox_surface_area_mm2": 23848.72000708973,
+    "body_surface_area_mm2": 17795.15587082029,
+    "volume_mm3": 64865.2033846307,
+    "normalized_volume": 0.04397494299014032,
+    "surface_area_to_bbox_surface_area": 0.746168174456749,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6233.step",
+    "diagonal_mm": 731.3416062652551,
+    "bbox_surface_area_mm2": 929261.4536584744,
+    "body_surface_area_mm2": 626574.7506484588,
+    "volume_mm3": 37054743.05691901,
+    "normalized_volume": 0.09472900208748518,
+    "surface_area_to_bbox_surface_area": 0.674271754393398,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6234.step",
+    "diagonal_mm": 291.9921922271741,
+    "bbox_surface_area_mm2": 165383.80490919494,
+    "body_surface_area_mm2": 80762.5947780041,
+    "volume_mm3": 1729533.7670002938,
+    "normalized_volume": 0.06947288422487735,
+    "surface_area_to_bbox_surface_area": 0.48833436153163445,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6235.step",
+    "diagonal_mm": 294.4465407103398,
+    "bbox_surface_area_mm2": 89487.97309468249,
+    "body_surface_area_mm2": 51381.22725321863,
+    "volume_mm3": 132983.87229349778,
+    "normalized_volume": 0.005209302839654986,
+    "surface_area_to_bbox_surface_area": 0.5741690807864748,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6236.step",
+    "diagonal_mm": 612.2806682106473,
+    "bbox_surface_area_mm2": 150305.0228483767,
+    "body_surface_area_mm2": 127433.69428228484,
+    "volume_mm3": 974399.293873032,
+    "normalized_volume": 0.004245074516383886,
+    "surface_area_to_bbox_surface_area": 0.8478339037999828,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6237.step",
+    "diagonal_mm": 1528.1810397446575,
+    "bbox_surface_area_mm2": 2186485.9458146747,
+    "body_surface_area_mm2": 1641009.2450965184,
+    "volume_mm3": 5096575.055175828,
+    "normalized_volume": 0.0014280848210145823,
+    "surface_area_to_bbox_surface_area": 0.7505235733335966,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6238.step",
+    "diagonal_mm": 1328.3260804952176,
+    "bbox_surface_area_mm2": 192931.29104168754,
+    "body_surface_area_mm2": 183840.60910382657,
+    "volume_mm3": 1248941.0505000004,
+    "normalized_volume": 0.000532878062016684,
+    "surface_area_to_bbox_surface_area": 0.9528812465371587,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6239.step",
+    "diagonal_mm": 1143.3507762321947,
+    "bbox_surface_area_mm2": 92302.10097311756,
+    "body_surface_area_mm2": 129496.44918097128,
+    "volume_mm3": 129270.25450991286,
+    "normalized_volume": 8.648885168684544e-05,
+    "surface_area_to_bbox_surface_area": 1.4029631808563745,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6242.step",
+    "diagonal_mm": 1222.222809355879,
+    "bbox_surface_area_mm2": 286586.98725062783,
+    "body_surface_area_mm2": 353149.9157373799,
+    "volume_mm3": 910208.3265995056,
+    "normalized_volume": 0.00049852810956505,
+    "surface_area_to_bbox_surface_area": 1.2322608193949192,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6243.step",
+    "diagonal_mm": 627.7712192568747,
+    "bbox_surface_area_mm2": 710770.2374554977,
+    "body_surface_area_mm2": 598810.6096521044,
+    "volume_mm3": 31923350.935701896,
+    "normalized_volume": 0.12903403213414352,
+    "surface_area_to_bbox_surface_area": 0.8424812662328124,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6244.step",
+    "diagonal_mm": 273.62885333134614,
+    "bbox_surface_area_mm2": 14046.147083448506,
+    "body_surface_area_mm2": 11147.564540144953,
+    "volume_mm3": 34589.11929189294,
+    "normalized_volume": 0.001688316374776892,
+    "surface_area_to_bbox_surface_area": 0.7936386023809232,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6245.step",
+    "diagonal_mm": 277.2069875559323,
+    "bbox_surface_area_mm2": 77440.55148839911,
+    "body_surface_area_mm2": 40462.2,
+    "volume_mm3": 58064.4,
+    "normalized_volume": 0.0027258215624070253,
+    "surface_area_to_bbox_surface_area": 0.5224936964202972,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6246.step",
+    "diagonal_mm": 131.98498504145155,
+    "bbox_surface_area_mm2": 34840.072542857946,
+    "body_surface_area_mm2": 27362.203871264886,
+    "volume_mm3": 347499.98916506395,
+    "normalized_volume": 0.15114062464864922,
+    "surface_area_to_bbox_surface_area": 0.7853658696492586,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6247.step",
+    "diagonal_mm": 258.2606328251496,
+    "bbox_surface_area_mm2": 83694.18175479,
+    "body_surface_area_mm2": 67041.72281798667,
+    "volume_mm3": 170315.00820721703,
+    "normalized_volume": 0.00988731310267867,
+    "surface_area_to_bbox_surface_area": 0.8010320599633525,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6248.step",
+    "diagonal_mm": 214.3111504864575,
+    "bbox_surface_area_mm2": 45707.12022754491,
+    "body_surface_area_mm2": 27542.54412484493,
+    "volume_mm3": 75690.38159135892,
+    "normalized_volume": 0.007689646787005169,
+    "surface_area_to_bbox_surface_area": 0.6025876053387128,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6249.step",
+    "diagonal_mm": 243.46303282531656,
+    "bbox_surface_area_mm2": 58597.81018626797,
+    "body_surface_area_mm2": 48762.83587082027,
+    "volume_mm3": 198522.19413463067,
+    "normalized_volume": 0.01375656432752366,
+    "surface_area_to_bbox_surface_area": 0.8321614018649376,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6250.step",
+    "diagonal_mm": 178.31737981815638,
+    "bbox_surface_area_mm2": 40625.19310015808,
+    "body_surface_area_mm2": 35610.97064132391,
+    "volume_mm3": 306322.2061935841,
+    "normalized_volume": 0.054025333831113555,
+    "surface_area_to_bbox_surface_area": 0.8765735723034714,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6252.step",
+    "diagonal_mm": 413.57153803743853,
+    "bbox_surface_area_mm2": 188243.44641944894,
+    "body_surface_area_mm2": 101249.3687754452,
+    "volume_mm3": 587648.2744425429,
+    "normalized_volume": 0.008307407920293696,
+    "surface_area_to_bbox_surface_area": 0.5378639772129901,
+    "correction_count": 6
+  },
+  {
+    "geometry_key": "b6253.step",
+    "diagonal_mm": 267.5123282224541,
+    "bbox_surface_area_mm2": 140137.76874753696,
+    "body_surface_area_mm2": 169957.74551926655,
+    "volume_mm3": 214170.0693580638,
+    "normalized_volume": 0.011187353826540366,
+    "surface_area_to_bbox_surface_area": 1.2127904350000842,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6255.step",
+    "diagonal_mm": 278.95820123877706,
+    "bbox_surface_area_mm2": 127299.8313580763,
+    "body_surface_area_mm2": 50952.17438230191,
+    "volume_mm3": 577628.7120010048,
+    "normalized_volume": 0.026609172593884924,
+    "surface_area_to_bbox_surface_area": 0.4002532747979901,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6265.step",
+    "diagonal_mm": 86.85901862828338,
+    "bbox_surface_area_mm2": 15088.83003788575,
+    "body_surface_area_mm2": 11680.672110012028,
+    "volume_mm3": 33731.47327834266,
+    "normalized_volume": 0.051474312585017536,
+    "surface_area_to_bbox_surface_area": 0.7741270914102447,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6266.step",
+    "diagonal_mm": 1596.5726108018212,
+    "bbox_surface_area_mm2": 761327.072161367,
+    "body_surface_area_mm2": 272228.4878000005,
+    "volume_mm3": 333423.49444202683,
+    "normalized_volume": 8.192758906275957e-05,
+    "surface_area_to_bbox_surface_area": 0.3575710069355058,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6270.step",
+    "diagonal_mm": 124.42399006370388,
+    "bbox_surface_area_mm2": 25798.62514753172,
+    "body_surface_area_mm2": 34496.645176957645,
+    "volume_mm3": 43295.92457597314,
+    "normalized_volume": 0.022476808498606133,
+    "surface_area_to_bbox_surface_area": 1.3371505256456702,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6273.step",
+    "diagonal_mm": 92.88237797702742,
+    "bbox_surface_area_mm2": 14880.575585038318,
+    "body_surface_area_mm2": 11593.027432126524,
+    "volume_mm3": 17265.450342292836,
+    "normalized_volume": 0.021546559532809414,
+    "surface_area_to_bbox_surface_area": 0.7790711700549231,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6274.step",
+    "diagonal_mm": 388.311250865912,
+    "bbox_surface_area_mm2": 163672.15141815986,
+    "body_surface_area_mm2": 147363.6266581636,
+    "volume_mm3": 434739.5639691705,
+    "normalized_volume": 0.007424876661193452,
+    "surface_area_to_bbox_surface_area": 0.9003585850207942,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6275.step",
+    "diagonal_mm": 112.01959152830615,
+    "bbox_surface_area_mm2": 20501.61590409926,
+    "body_surface_area_mm2": 9814.815023521256,
+    "volume_mm3": 82298.55116896966,
+    "normalized_volume": 0.05854775348609241,
+    "surface_area_to_bbox_surface_area": 0.4787337285720391,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6276.step",
+    "diagonal_mm": 66.2565542200253,
+    "bbox_surface_area_mm2": 5359.34646652656,
+    "body_surface_area_mm2": 4590.677484046803,
+    "volume_mm3": 6511.025802446679,
+    "normalized_volume": 0.02238529791569,
+    "surface_area_to_bbox_surface_area": 0.8565741201318642,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6278.step",
+    "diagonal_mm": 173.68975412079288,
+    "bbox_surface_area_mm2": 57108.82015705508,
+    "body_surface_area_mm2": 56798.42007157045,
+    "volume_mm3": 387606.0104184797,
+    "normalized_volume": 0.07397209209977006,
+    "surface_area_to_bbox_surface_area": 0.9945647610188584,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6279.step",
+    "diagonal_mm": 73.36075848251907,
+    "bbox_surface_area_mm2": 4152.145725584158,
+    "body_surface_area_mm2": 3645.7789944934448,
+    "volume_mm3": 3420.4406484350625,
+    "normalized_volume": 0.008663444953217962,
+    "surface_area_to_bbox_surface_area": 0.878046975092746,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6280.step",
+    "diagonal_mm": 11032.681894376321,
+    "bbox_surface_area_mm2": 27120463.447752766,
+    "body_surface_area_mm2": 14170694.65976292,
+    "volume_mm3": 1567257514.2611914,
+    "normalized_volume": 0.0011670704467878924,
+    "surface_area_to_bbox_surface_area": 0.5225093106193627,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6281.step",
+    "diagonal_mm": 177.90878066543425,
+    "bbox_surface_area_mm2": 53615.23327775958,
+    "body_surface_area_mm2": 39066.64027151629,
+    "volume_mm3": 505309.0970626776,
+    "normalized_volume": 0.0897356405861989,
+    "surface_area_to_bbox_surface_area": 0.7286481449987784,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6282.step",
+    "diagonal_mm": 676.2975952467589,
+    "bbox_surface_area_mm2": 379445.9138844297,
+    "body_surface_area_mm2": 341560.30030465894,
+    "volume_mm3": 2007342.455845229,
+    "normalized_volume": 0.006489450746818495,
+    "surface_area_to_bbox_surface_area": 0.9001554313975039,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6283.step",
+    "diagonal_mm": 88.30622459041435,
+    "bbox_surface_area_mm2": 9999.691363406062,
+    "body_surface_area_mm2": 7871.841534521493,
+    "volume_mm3": 17347.281702844673,
+    "normalized_volume": 0.025191700159849464,
+    "surface_area_to_bbox_surface_area": 0.7872084495856092,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6286.step",
+    "diagonal_mm": 108.53881844403703,
+    "bbox_surface_area_mm2": 15561.25402989993,
+    "body_surface_area_mm2": 14453.23648230953,
+    "volume_mm3": 40186.72482802136,
+    "normalized_volume": 0.03142876709022226,
+    "surface_area_to_bbox_surface_area": 0.9287963845676308,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6289.step",
+    "diagonal_mm": 73.32388485794368,
+    "bbox_surface_area_mm2": 10324.111086717123,
+    "body_surface_area_mm2": 8153.057680037035,
+    "volume_mm3": 17319.738159423792,
+    "normalized_volume": 0.043934422461045605,
+    "surface_area_to_bbox_surface_area": 0.7897103790879063,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6290.step",
+    "diagonal_mm": 264.78756644322164,
+    "bbox_surface_area_mm2": 55162.78308312727,
+    "body_surface_area_mm2": 46159.58000000008,
+    "volume_mm3": 118301.470000001,
+    "normalized_volume": 0.006372317062910162,
+    "surface_area_to_bbox_surface_area": 0.8367884544628602,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6292.step",
+    "diagonal_mm": 191.14758923681453,
+    "bbox_surface_area_mm2": 69586.68173671099,
+    "body_surface_area_mm2": 36674.64862782384,
+    "volume_mm3": 448982.7884643061,
+    "normalized_volume": 0.06428700860860212,
+    "surface_area_to_bbox_surface_area": 0.5270354572529623,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6294.step",
+    "diagonal_mm": 355.94678761364526,
+    "bbox_surface_area_mm2": 213670.6612904272,
+    "body_surface_area_mm2": 253050.03503039823,
+    "volume_mm3": 4493884.800228312,
+    "normalized_volume": 0.09964756752742294,
+    "surface_area_to_bbox_surface_area": 1.1842993956313237,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6295.step",
+    "diagonal_mm": 57.11702103478677,
+    "bbox_surface_area_mm2": 6494.891787065544,
+    "body_surface_area_mm2": 4832.938036292006,
+    "volume_mm3": 10352.285111262834,
+    "normalized_volume": 0.05555710136375283,
+    "surface_area_to_bbox_surface_area": 0.7441137119353877,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6296.step",
+    "diagonal_mm": 13.96731087985115,
+    "bbox_surface_area_mm2": 314.8614790667861,
+    "body_surface_area_mm2": 237.1999999999999,
+    "volume_mm3": 158.00000000000003,
+    "normalized_volume": 0.057985404091024616,
+    "surface_area_to_bbox_surface_area": 0.7533471566703998,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6302.step",
+    "diagonal_mm": 70.45159350518949,
+    "bbox_surface_area_mm2": 9912.111480602563,
+    "body_surface_area_mm2": 4329.334481364796,
+    "volume_mm3": 16641.019407625543,
+    "normalized_volume": 0.047589097116893256,
+    "surface_area_to_bbox_surface_area": 0.4367721741060981,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6303.step",
+    "diagonal_mm": 92.19021615479504,
+    "bbox_surface_area_mm2": 5915.880872812357,
+    "body_surface_area_mm2": 3427.0724824927856,
+    "volume_mm3": 3866.2525423655175,
+    "normalized_volume": 0.004934415529524273,
+    "surface_area_to_bbox_surface_area": 0.5793004551938494,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6304.step",
+    "diagonal_mm": 359.78418441039065,
+    "bbox_surface_area_mm2": 178003.14406504447,
+    "body_surface_area_mm2": 220494.28443541224,
+    "volume_mm3": 277623.12670410424,
+    "normalized_volume": 0.0059611415666807385,
+    "surface_area_to_bbox_surface_area": 1.2387100553394776,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6305.step",
+    "diagonal_mm": 135.1848418580217,
+    "bbox_surface_area_mm2": 34307.287952751634,
+    "body_surface_area_mm2": 37918.76248068549,
+    "volume_mm3": 93626.48705453274,
+    "normalized_volume": 0.03789786431989953,
+    "surface_area_to_bbox_surface_area": 1.1052684354679279,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6306.step",
+    "diagonal_mm": 70.79056440618461,
+    "bbox_surface_area_mm2": 5742.9674847661245,
+    "body_surface_area_mm2": 3848.622828676873,
+    "volume_mm3": 10192.087390903218,
+    "normalized_volume": 0.02873009182321444,
+    "surface_area_to_bbox_surface_area": 0.6701453279834482,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6308.step",
+    "diagonal_mm": 77.07805256537708,
+    "bbox_surface_area_mm2": 2494.486475919553,
+    "body_surface_area_mm2": 2016.1249999999995,
+    "volume_mm3": 3072.5745,
+    "normalized_volume": 0.006709809989897935,
+    "surface_area_to_bbox_surface_area": 0.8082324837046018,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6311.step",
+    "diagonal_mm": 301.4606244861921,
+    "bbox_surface_area_mm2": 131059.49507963512,
+    "body_surface_area_mm2": 120140.73412770322,
+    "volume_mm3": 1379819.2421345103,
+    "normalized_volume": 0.05036518269549428,
+    "surface_area_to_bbox_surface_area": 0.9166885165756409,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6314.step",
+    "diagonal_mm": 196.78680848704664,
+    "bbox_surface_area_mm2": 76662.83869997834,
+    "body_surface_area_mm2": 75586.68453456694,
+    "volume_mm3": 98116.15320792096,
+    "normalized_volume": 0.012875157952547641,
+    "surface_area_to_bbox_surface_area": 0.9859625056460152,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6318.step",
+    "diagonal_mm": 70.68437250108984,
+    "bbox_surface_area_mm2": 7104.869274315376,
+    "body_surface_area_mm2": 2186.3392059301864,
+    "volume_mm3": 2685.727833574397,
+    "normalized_volume": 0.007604869733500177,
+    "surface_area_to_bbox_surface_area": 0.307724058179925,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6319.step",
+    "diagonal_mm": 171.12857697877052,
+    "bbox_surface_area_mm2": 43320.62393345159,
+    "body_surface_area_mm2": 37072.04304759994,
+    "volume_mm3": 103568.92289422578,
+    "normalized_volume": 0.020666257801458993,
+    "surface_area_to_bbox_surface_area": 0.8557596747579024,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6320.step",
+    "diagonal_mm": 75.19399383207389,
+    "bbox_surface_area_mm2": 4187.011938416506,
+    "body_surface_area_mm2": 2782.359163395316,
+    "volume_mm3": 5507.535528566343,
+    "normalized_volume": 0.012954118041070984,
+    "surface_area_to_bbox_surface_area": 0.6645214306333174,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6321.step",
+    "diagonal_mm": 154.96628571337465,
+    "bbox_surface_area_mm2": 48023.985353650976,
+    "body_surface_area_mm2": 36774.256289332,
+    "volume_mm3": 124231.53259249398,
+    "normalized_volume": 0.03338260098459575,
+    "surface_area_to_bbox_surface_area": 0.7657476991658351,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6324.step",
+    "diagonal_mm": 260.5493345895335,
+    "bbox_surface_area_mm2": 111777.81507192244,
+    "body_surface_area_mm2": 113929.65941421196,
+    "volume_mm3": 492496.8539980051,
+    "normalized_volume": 0.027844123766248917,
+    "surface_area_to_bbox_surface_area": 1.019251086102416,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6327.step",
+    "diagonal_mm": 267.9122543726649,
+    "bbox_surface_area_mm2": 140512.8954878582,
+    "body_surface_area_mm2": 57419.23999999999,
+    "volume_mm3": 780433.923,
+    "normalized_volume": 0.040584332007183865,
+    "surface_area_to_bbox_surface_area": 0.40864035859941145,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6328.step",
+    "diagonal_mm": 127.06003305561335,
+    "bbox_surface_area_mm2": 12378.860148548862,
+    "body_surface_area_mm2": 8585.959970927544,
+    "volume_mm3": 32849.611889307314,
+    "normalized_volume": 0.016014130043081477,
+    "surface_area_to_bbox_surface_area": 0.6935985921073721,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6329.step",
+    "diagonal_mm": 224.5321812553247,
+    "bbox_surface_area_mm2": 29849.93669196986,
+    "body_surface_area_mm2": 20942.969311917328,
+    "volume_mm3": 123986.12931855764,
+    "normalized_volume": 0.010953106637419874,
+    "surface_area_to_bbox_surface_area": 0.7016085001463787,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6332.step",
+    "diagonal_mm": 304.7934131276254,
+    "bbox_surface_area_mm2": 44975.00862517642,
+    "body_surface_area_mm2": 39762.78509977195,
+    "volume_mm3": 76153.33500789705,
+    "normalized_volume": 0.002689504006132214,
+    "surface_area_to_bbox_surface_area": 0.884108448564327,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6333.step",
+    "diagonal_mm": 60.27770214040591,
+    "bbox_surface_area_mm2": 5606.5105760398565,
+    "body_surface_area_mm2": 4013.1511650107896,
+    "volume_mm3": 11722.090394946954,
+    "normalized_volume": 0.053522328809697955,
+    "surface_area_to_bbox_surface_area": 0.7158019432196395,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6334.step",
+    "diagonal_mm": 210.72405304253616,
+    "bbox_surface_area_mm2": 24212.60980513567,
+    "body_surface_area_mm2": 13005.10160725599,
+    "volume_mm3": 6283.500604331441,
+    "normalized_volume": 0.0006715205824848462,
+    "surface_area_to_bbox_surface_area": 0.537121017185744,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6335.step",
+    "diagonal_mm": 206.70919747410744,
+    "bbox_surface_area_mm2": 28882.216166164508,
+    "body_surface_area_mm2": 20947.23096590968,
+    "volume_mm3": 44785.6595932285,
+    "normalized_volume": 0.005070602569260744,
+    "surface_area_to_bbox_surface_area": 0.7252639771614666,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6339.step",
+    "diagonal_mm": 118.54609268894485,
+    "bbox_surface_area_mm2": 24128.08387173729,
+    "body_surface_area_mm2": 17001.482627138026,
+    "volume_mm3": 51079.07327330747,
+    "normalized_volume": 0.030660644311640336,
+    "surface_area_to_bbox_surface_area": 0.704634595830998,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6340.step",
+    "diagonal_mm": 137.99853219456097,
+    "bbox_surface_area_mm2": 30507.664353420252,
+    "body_surface_area_mm2": 28100.23112800074,
+    "volume_mm3": 94357.30163682386,
+    "normalized_volume": 0.03590476689011955,
+    "surface_area_to_bbox_surface_area": 0.921087593021535,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6341.step",
+    "diagonal_mm": 240.11992531903576,
+    "bbox_surface_area_mm2": 99957.83560977606,
+    "body_surface_area_mm2": 63225.67999999998,
+    "volume_mm3": 983223.84,
+    "normalized_volume": 0.07101789596832439,
+    "surface_area_to_bbox_surface_area": 0.6325234996766615,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6347.step",
+    "diagonal_mm": 261.8767103691017,
+    "bbox_surface_area_mm2": 70988.31631855953,
+    "body_surface_area_mm2": 38486.13279721165,
+    "volume_mm3": 71923.86640805396,
+    "normalized_volume": 0.004004814413861324,
+    "surface_area_to_bbox_surface_area": 0.5421474235915869,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6348.step",
+    "diagonal_mm": 94.45438508998835,
+    "bbox_surface_area_mm2": 11649.576028163605,
+    "body_surface_area_mm2": 12652.350072634425,
+    "volume_mm3": 6180.098241449255,
+    "normalized_volume": 0.007333799013186091,
+    "surface_area_to_bbox_surface_area": 1.0860781578699987,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6349.step",
+    "diagonal_mm": 1066.4028852206036,
+    "bbox_surface_area_mm2": 1002769.0730293993,
+    "body_surface_area_mm2": 775207.02943105,
+    "volume_mm3": 7195876.3780144295,
+    "normalized_volume": 0.005933620405021072,
+    "surface_area_to_bbox_surface_area": 0.7730663522451119,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6350.step",
+    "diagonal_mm": 243.9716069919914,
+    "bbox_surface_area_mm2": 44911.66199863412,
+    "body_surface_area_mm2": 34841.4058862102,
+    "volume_mm3": 229175.2755745946,
+    "normalized_volume": 0.015781558946135962,
+    "surface_area_to_bbox_surface_area": 0.7757763648842437,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6351.step",
+    "diagonal_mm": 243.60618910252924,
+    "bbox_surface_area_mm2": 44014.34883160311,
+    "body_surface_area_mm2": 35001.75735776274,
+    "volume_mm3": 228969.0944743275,
+    "normalized_volume": 0.015838422103872672,
+    "surface_area_to_bbox_surface_area": 0.7952351514202305,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6352.step",
+    "diagonal_mm": 239.26214251638768,
+    "bbox_surface_area_mm2": 38475.473506786926,
+    "body_surface_area_mm2": 35001.75735776275,
+    "volume_mm3": 228969.09447518448,
+    "normalized_volume": 0.016716867663272777,
+    "surface_area_to_bbox_surface_area": 0.9097160909946586,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6353.step",
+    "diagonal_mm": 773.3472606249485,
+    "bbox_surface_area_mm2": 154738.27467703645,
+    "body_surface_area_mm2": 110922.46030086756,
+    "volume_mm3": 768556.7322054316,
+    "normalized_volume": 0.001661698686783055,
+    "surface_area_to_bbox_surface_area": 0.7168391952952848,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6354.step",
+    "diagonal_mm": 774.0576535003881,
+    "bbox_surface_area_mm2": 168862.7648324806,
+    "body_surface_area_mm2": 110601.75735776252,
+    "volume_mm3": 768969.0944033217,
+    "normalized_volume": 0.001658016919959686,
+    "surface_area_to_bbox_surface_area": 0.6549801400414378,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6355.step",
+    "diagonal_mm": 1113.7332585501947,
+    "bbox_surface_area_mm2": 1201430.7703357316,
+    "body_surface_area_mm2": 670565.6235448398,
+    "volume_mm3": 6188701.102131421,
+    "normalized_volume": 0.004479772313774605,
+    "surface_area_to_bbox_surface_area": 0.5581392120974684,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6358.step",
+    "diagonal_mm": 100.63089995478302,
+    "bbox_surface_area_mm2": 18177.714307497823,
+    "body_surface_area_mm2": 11362.091605266734,
+    "volume_mm3": 59671.38408654431,
+    "normalized_volume": 0.05855608621046754,
+    "surface_area_to_bbox_surface_area": 0.6250561216368207,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6359.step",
+    "diagonal_mm": 151.06397647839177,
+    "bbox_surface_area_mm2": 18104.747673728667,
+    "body_surface_area_mm2": 8965.720643250628,
+    "volume_mm3": 11504.272600992015,
+    "normalized_volume": 0.0033371553675488256,
+    "surface_area_to_bbox_surface_area": 0.4952137861750238,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6360.step",
+    "diagonal_mm": 224.786578589242,
+    "bbox_surface_area_mm2": 48097.30398038286,
+    "body_surface_area_mm2": 41680.0,
+    "volume_mm3": 78399.99999999999,
+    "normalized_volume": 0.0069024764151669965,
+    "surface_area_to_bbox_surface_area": 0.8665766384119941,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6361.step",
+    "diagonal_mm": 113.23703267882773,
+    "bbox_surface_area_mm2": 20652.896448599757,
+    "body_surface_area_mm2": 7696.403175576555,
+    "volume_mm3": 10925.95832171683,
+    "normalized_volume": 0.007524785047483795,
+    "surface_area_to_bbox_surface_area": 0.3726549055591843,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6362.step",
+    "diagonal_mm": 114.07002559117251,
+    "bbox_surface_area_mm2": 21400.63784332712,
+    "body_surface_area_mm2": 7696.418088348283,
+    "volume_mm3": 10925.967388599856,
+    "normalized_volume": 0.007361143481618854,
+    "surface_area_to_bbox_surface_area": 0.35963498586786674,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6363.step",
+    "diagonal_mm": 75.13324418681218,
+    "bbox_surface_area_mm2": 7967.4088049645,
+    "body_surface_area_mm2": 5987.405605519643,
+    "volume_mm3": 7652.631725209096,
+    "normalized_volume": 0.01804323430441712,
+    "surface_area_to_bbox_surface_area": 0.7514871838619459,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6364.step",
+    "diagonal_mm": 117.5369017296676,
+    "bbox_surface_area_mm2": 22843.48558364528,
+    "body_surface_area_mm2": 13675.306594895128,
+    "volume_mm3": 17147.155175896783,
+    "normalized_volume": 0.010560132380200527,
+    "surface_area_to_bbox_surface_area": 0.5986523617344071,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6365.step",
+    "diagonal_mm": 60.81916329177344,
+    "bbox_surface_area_mm2": 6285.283181874547,
+    "body_surface_area_mm2": 5600.0934741065375,
+    "volume_mm3": 5077.485427967529,
+    "normalized_volume": 0.022569781897798413,
+    "surface_area_to_bbox_surface_area": 0.8909850697349716,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6366.step",
+    "diagonal_mm": 72.53752852323483,
+    "bbox_surface_area_mm2": 8781.002457085133,
+    "body_surface_area_mm2": 6770.42830434978,
+    "volume_mm3": 30136.1427991232,
+    "normalized_volume": 0.07895859322134595,
+    "surface_area_to_bbox_surface_area": 0.7710313642933695,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6367.step",
+    "diagonal_mm": 38.22093916077568,
+    "bbox_surface_area_mm2": 2706.9429974585846,
+    "body_surface_area_mm2": 1539.3606030398437,
+    "volume_mm3": 3986.9219956464094,
+    "normalized_volume": 0.0714058307003703,
+    "surface_area_to_bbox_surface_area": 0.5686712296805191,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6368.step",
+    "diagonal_mm": 37.67083029384119,
+    "bbox_surface_area_mm2": 2550.200835151026,
+    "body_surface_area_mm2": 2124.909059660756,
+    "volume_mm3": 974.5942929872588,
+    "normalized_volume": 0.018230907453751333,
+    "surface_area_to_bbox_surface_area": 0.8332320460301773,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6369.step",
+    "diagonal_mm": 72.01327990644081,
+    "bbox_surface_area_mm2": 7228.366707180507,
+    "body_surface_area_mm2": 5902.648833093664,
+    "volume_mm3": 8033.963189644176,
+    "normalized_volume": 0.021512558408042275,
+    "surface_area_to_bbox_surface_area": 0.8165950998626145,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6370.step",
+    "diagonal_mm": 66.68669312599351,
+    "bbox_surface_area_mm2": 4127.2435949797,
+    "body_surface_area_mm2": 3276.475059372905,
+    "volume_mm3": 2609.075952156222,
+    "normalized_volume": 0.008797700550968948,
+    "surface_area_to_bbox_surface_area": 0.7938651993689799,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6371.step",
+    "diagonal_mm": 49.51592363735453,
+    "bbox_surface_area_mm2": 4496.3437038887205,
+    "body_surface_area_mm2": 2878.3687431839103,
+    "volume_mm3": 6902.078083008635,
+    "normalized_volume": 0.056851930261785304,
+    "surface_area_to_bbox_surface_area": 0.6401576331218888,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6373.step",
+    "diagonal_mm": 244.6141217504038,
+    "bbox_surface_area_mm2": 105689.66365476747,
+    "body_surface_area_mm2": 49507.09224791583,
+    "volume_mm3": 473832.409775588,
+    "normalized_volume": 0.032372794182342526,
+    "surface_area_to_bbox_surface_area": 0.46841943228837835,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6375.step",
+    "diagonal_mm": 198.30788269118617,
+    "bbox_surface_area_mm2": 60412.29072486726,
+    "body_surface_area_mm2": 70627.75470796197,
+    "volume_mm3": 87563.98009383678,
+    "normalized_volume": 0.011228081610669701,
+    "surface_area_to_bbox_surface_area": 1.1690957892925877,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6376.step",
+    "diagonal_mm": 54.06860032517858,
+    "bbox_surface_area_mm2": 1580.8003064065956,
+    "body_surface_area_mm2": 1049.9930755460396,
+    "volume_mm3": 534.5176874270899,
+    "normalized_volume": 0.003381634763141446,
+    "surface_area_to_bbox_surface_area": 0.6642161386803098,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6377.step",
+    "diagonal_mm": 32.334034824545164,
+    "bbox_surface_area_mm2": 1729.5990847587939,
+    "body_surface_area_mm2": 969.9949493661168,
+    "volume_mm3": 1755.0,
+    "normalized_volume": 0.05191554477360834,
+    "surface_area_to_bbox_surface_area": 0.5608206883975023,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6378.step",
+    "diagonal_mm": 70.6967722245238,
+    "bbox_surface_area_mm2": 8964.662568243268,
+    "body_surface_area_mm2": 9071.590554363727,
+    "volume_mm3": 26280.98315658121,
+    "normalized_volume": 0.0743777181481293,
+    "surface_area_to_bbox_surface_area": 1.0119277201240395,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6379.step",
+    "diagonal_mm": 128.88153798650126,
+    "bbox_surface_area_mm2": 33129.77669672229,
+    "body_surface_area_mm2": 13160.612675224662,
+    "volume_mm3": 118685.909670382,
+    "normalized_volume": 0.05544048651255443,
+    "surface_area_to_bbox_surface_area": 0.39724423124550406,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6380.step",
+    "diagonal_mm": 104.46200114997423,
+    "bbox_surface_area_mm2": 11798.844799196155,
+    "body_surface_area_mm2": 6495.357278418765,
+    "volume_mm3": 5246.593758580856,
+    "normalized_volume": 0.0046025913247803,
+    "surface_area_to_bbox_surface_area": 0.5505079004735521,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6382.step",
+    "diagonal_mm": 83.40754801865948,
+    "bbox_surface_area_mm2": 8823.980643372934,
+    "body_surface_area_mm2": 10370.67976805464,
+    "volume_mm3": 41763.46977772856,
+    "normalized_volume": 0.07197480731345854,
+    "surface_area_to_bbox_surface_area": 1.175283603533664,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6383.step",
+    "diagonal_mm": 40.31006589552766,
+    "bbox_surface_area_mm2": 2346.3631521086704,
+    "body_surface_area_mm2": 2741.9038600883464,
+    "volume_mm3": 4515.379471076749,
+    "normalized_volume": 0.06893721428893804,
+    "surface_area_to_bbox_surface_area": 1.1685760823614215,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6384.step",
+    "diagonal_mm": 82.11815939408281,
+    "bbox_surface_area_mm2": 11502.92622649354,
+    "body_surface_area_mm2": 15332.25833703482,
+    "volume_mm3": 31930.48859920962,
+    "normalized_volume": 0.05766176671236966,
+    "surface_area_to_bbox_surface_area": 1.3329006928447096,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6387.step",
+    "diagonal_mm": 43.74324987546666,
+    "bbox_surface_area_mm2": 1942.8294989000003,
+    "body_surface_area_mm2": 1740.0,
+    "volume_mm3": 2700.0,
+    "normalized_volume": 0.03225749418117405,
+    "surface_area_to_bbox_surface_area": 0.8956009783592234,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6388.step",
+    "diagonal_mm": 107.28936470253478,
+    "bbox_surface_area_mm2": 8905.992156177186,
+    "body_surface_area_mm2": 8007.453193373271,
+    "volume_mm3": 15544.277583221196,
+    "normalized_volume": 0.012586370798040985,
+    "surface_area_to_bbox_surface_area": 0.8991084938042877,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6389.step",
+    "diagonal_mm": 67.0989009379731,
+    "bbox_surface_area_mm2": 8057.391217200913,
+    "body_surface_area_mm2": 2928.2460413881668,
+    "volume_mm3": 5621.059845536465,
+    "normalized_volume": 0.018606812843562068,
+    "surface_area_to_bbox_surface_area": 0.3634235899005312,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6395.step",
+    "diagonal_mm": 38.08229753986834,
+    "bbox_surface_area_mm2": 2840.0204122732716,
+    "body_surface_area_mm2": 2528.1656344959533,
+    "volume_mm3": 6434.898052407317,
+    "normalized_volume": 0.1165124259973914,
+    "surface_area_to_bbox_surface_area": 0.8901927688865812,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6396.step",
+    "diagonal_mm": 23.17325843085778,
+    "bbox_surface_area_mm2": 832.0043343921748,
+    "body_surface_area_mm2": 686.1800708298031,
+    "volume_mm3": 879.3968786634451,
+    "normalized_volume": 0.07066813091527717,
+    "surface_area_to_bbox_surface_area": 0.8247313655295986,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6399.step",
+    "diagonal_mm": 151.070743518463,
+    "bbox_surface_area_mm2": 31360.69975638982,
+    "body_surface_area_mm2": 25983.819,
+    "volume_mm3": 60324.87934999997,
+    "normalized_volume": 0.017496668437354507,
+    "surface_area_to_bbox_surface_area": 0.8285471689676099,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6400.step",
+    "diagonal_mm": 158.30783983864268,
+    "bbox_surface_area_mm2": 29198.74419286287,
+    "body_surface_area_mm2": 17483.836,
+    "volume_mm3": 64421.64534999997,
+    "normalized_volume": 0.016237701150639345,
+    "surface_area_to_bbox_surface_area": 0.5987872589490895,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6401.step",
+    "diagonal_mm": 31.639109636559315,
+    "bbox_surface_area_mm2": 1954.1724367089769,
+    "body_surface_area_mm2": 1472.625750348301,
+    "volume_mm3": 1556.5297365987144,
+    "normalized_volume": 0.04914560228795597,
+    "surface_area_to_bbox_surface_area": 0.753580248439258,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6402.step",
+    "diagonal_mm": 69.22855191048878,
+    "bbox_surface_area_mm2": 8864.707581512976,
+    "body_surface_area_mm2": 7286.185576498107,
+    "volume_mm3": 10538.92637412383,
+    "normalized_volume": 0.031764397962463733,
+    "surface_area_to_bbox_surface_area": 0.8219318583833698,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6403.step",
+    "diagonal_mm": 69.08062859295914,
+    "bbox_surface_area_mm2": 9152.365365403013,
+    "body_surface_area_mm2": 11178.02588666234,
+    "volume_mm3": 13484.822870744692,
+    "normalized_volume": 0.04090500065587981,
+    "surface_area_to_bbox_surface_area": 1.221326448451955,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6405.step",
+    "diagonal_mm": 94.5989867710698,
+    "bbox_surface_area_mm2": 16439.463810678946,
+    "body_surface_area_mm2": 21582.25118775024,
+    "volume_mm3": 30458.354049647885,
+    "normalized_volume": 0.0359788250199782,
+    "surface_area_to_bbox_surface_area": 1.3128318195956354,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6406.step",
+    "diagonal_mm": 91.10846348268547,
+    "bbox_surface_area_mm2": 14865.587852265791,
+    "body_surface_area_mm2": 15663.859049154751,
+    "volume_mm3": 65339.37816294106,
+    "normalized_volume": 0.0863970332346423,
+    "surface_area_to_bbox_surface_area": 1.0536992687287028,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6407.step",
+    "diagonal_mm": 41.16939444449138,
+    "bbox_surface_area_mm2": 2278.603286602201,
+    "body_surface_area_mm2": 2087.526796054225,
+    "volume_mm3": 2174.789999999999,
+    "normalized_volume": 0.031166920284896333,
+    "surface_area_to_bbox_surface_area": 0.9161431515211651,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6408.step",
+    "diagonal_mm": 71.34562072992497,
+    "bbox_surface_area_mm2": 5132.711226302371,
+    "body_surface_area_mm2": 2748.28,
+    "volume_mm3": 1419.3519999999996,
+    "normalized_volume": 0.003908302330609312,
+    "surface_area_to_bbox_surface_area": 0.5354441110804268,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6409.step",
+    "diagonal_mm": 195.9816344846692,
+    "bbox_surface_area_mm2": 71083.72249708918,
+    "body_surface_area_mm2": 55402.92615808385,
+    "volume_mm3": 922057.2149008724,
+    "normalized_volume": 0.12249313347008323,
+    "surface_area_to_bbox_surface_area": 0.7794038383450241,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6410.step",
+    "diagonal_mm": 97.36760226559319,
+    "bbox_surface_area_mm2": 13497.864102314568,
+    "body_surface_area_mm2": 17673.93931597306,
+    "volume_mm3": 15014.541511397105,
+    "normalized_volume": 0.016265546098692414,
+    "surface_area_to_bbox_surface_area": 1.3093878544044901,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6411.step",
+    "diagonal_mm": 93.95312972564622,
+    "bbox_surface_area_mm2": 9210.406124259633,
+    "body_surface_area_mm2": 7845.385051440181,
+    "volume_mm3": 12656.831365103091,
+    "normalized_volume": 0.015261289775481888,
+    "surface_area_to_bbox_surface_area": 0.8517957781227398,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6412.step",
+    "diagonal_mm": 189.0204451312583,
+    "bbox_surface_area_mm2": 60143.10291986724,
+    "body_surface_area_mm2": 79073.85227052534,
+    "volume_mm3": 98811.90968224964,
+    "normalized_volume": 0.014631301107316419,
+    "surface_area_to_bbox_surface_area": 1.3147617670455218,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6414.step",
+    "diagonal_mm": 45.78002887537629,
+    "bbox_surface_area_mm2": 1440.6034817859866,
+    "body_surface_area_mm2": 690.9564414886624,
+    "volume_mm3": 586.5468343953356,
+    "normalized_volume": 0.006113283106207328,
+    "surface_area_to_bbox_surface_area": 0.4796298566709349,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6415.step",
+    "diagonal_mm": 24.0790114275174,
+    "bbox_surface_area_mm2": 1155.9116936969533,
+    "body_surface_area_mm2": 631.2359440971666,
+    "volume_mm3": 936.8183551436456,
+    "normalized_volume": 0.06710261311112455,
+    "surface_area_to_bbox_surface_area": 0.5460935705895353,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6417.step",
+    "diagonal_mm": 2.5466425480842916,
+    "bbox_surface_area_mm2": 9.432170087718026,
+    "body_surface_area_mm2": 8.191119076815188,
+    "volume_mm3": 1.2005122039830365,
+    "normalized_volume": 0.07268798116573442,
+    "surface_area_to_bbox_surface_area": 0.8684235971827039,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6419.step",
+    "diagonal_mm": 4.780138450693008,
+    "bbox_surface_area_mm2": 37.75101887393827,
+    "body_surface_area_mm2": 38.007711902143214,
+    "volume_mm3": 2.275579880686541,
+    "normalized_volume": 0.020833903996327934,
+    "surface_area_to_bbox_surface_area": 1.006799631794366,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6424.step",
+    "diagonal_mm": 50.792931126806266,
+    "bbox_surface_area_mm2": 4984.145494860722,
+    "body_surface_area_mm2": 3474.6729164485537,
+    "volume_mm3": 12729.77893746728,
+    "normalized_volume": 0.09714289349618968,
+    "surface_area_to_bbox_surface_area": 0.6971451615991903,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6426.step",
+    "diagonal_mm": 9.558176939276338,
+    "bbox_surface_area_mm2": 177.59879692946524,
+    "body_surface_area_mm2": 154.3621550341345,
+    "volume_mm3": 73.1001486600541,
+    "normalized_volume": 0.08371303021179342,
+    "surface_area_to_bbox_surface_area": 0.869162166089676,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6428.step",
+    "diagonal_mm": 83.18532589782278,
+    "bbox_surface_area_mm2": 6079.146778053308,
+    "body_surface_area_mm2": 4487.176496624187,
+    "volume_mm3": 4053.219387914242,
+    "normalized_volume": 0.007041415049703697,
+    "surface_area_to_bbox_surface_area": 0.738126033216308,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6430.step",
+    "diagonal_mm": 15.020961671059222,
+    "bbox_surface_area_mm2": 311.0699277383013,
+    "body_surface_area_mm2": 138.23937642461573,
+    "volume_mm3": 27.19147648238928,
+    "normalized_volume": 0.008023051434162877,
+    "surface_area_to_bbox_surface_area": 0.44439968025747106,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6431.step",
+    "diagonal_mm": 81.76716235602979,
+    "bbox_surface_area_mm2": 4121.576934718584,
+    "body_surface_area_mm2": 2385.1705810815083,
+    "volume_mm3": 1412.4932079613686,
+    "normalized_volume": 0.002583744643873664,
+    "surface_area_to_bbox_surface_area": 0.5787033989320315,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6432.step",
+    "diagonal_mm": 269.74710536473845,
+    "bbox_surface_area_mm2": 144173.07681354848,
+    "body_surface_area_mm2": 87096.59999999999,
+    "volume_mm3": 1622319.3360000004,
+    "normalized_volume": 0.08265439768405397,
+    "surface_area_to_bbox_surface_area": 0.6041114050207688,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6433.step",
+    "diagonal_mm": 103.83407400725936,
+    "bbox_surface_area_mm2": 9151.483111456444,
+    "body_surface_area_mm2": 8653.15409854328,
+    "volume_mm3": 20795.57367223929,
+    "normalized_volume": 0.018575958099281083,
+    "surface_area_to_bbox_surface_area": 0.9455466390699753,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6434.step",
+    "diagonal_mm": 73.531971382009,
+    "bbox_surface_area_mm2": 10119.08940606335,
+    "body_surface_area_mm2": 7098.370192779079,
+    "volume_mm3": 12857.132910056644,
+    "normalized_volume": 0.032338174851079184,
+    "surface_area_to_bbox_surface_area": 0.7014830987189165,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6436.step",
+    "diagonal_mm": 62.83243293398761,
+    "bbox_surface_area_mm2": 4152.938655389781,
+    "body_surface_area_mm2": 3664.2723318606368,
+    "volume_mm3": 9325.260654778662,
+    "normalized_volume": 0.037593204808901035,
+    "surface_area_to_bbox_surface_area": 0.8823324002402632,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6438.step",
+    "diagonal_mm": 170.57009985037774,
+    "bbox_surface_area_mm2": 41699.028424999735,
+    "body_surface_area_mm2": 37954.74390444917,
+    "volume_mm3": 36738.07992454298,
+    "normalized_volume": 0.007402999900931053,
+    "surface_area_to_bbox_surface_area": 0.9102069121997634,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6440.step",
+    "diagonal_mm": 117.39722898573835,
+    "bbox_surface_area_mm2": 17009.364605770534,
+    "body_surface_area_mm2": 7056.639848527339,
+    "volume_mm3": 6480.296210841047,
+    "normalized_volume": 0.004005173366306377,
+    "surface_area_to_bbox_surface_area": 0.41486792787858345,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6443.step",
+    "diagonal_mm": 83.25793267079543,
+    "bbox_surface_area_mm2": 10684.743856185702,
+    "body_surface_area_mm2": 9216.823218245669,
+    "volume_mm3": 53132.1141887488,
+    "normalized_volume": 0.09206196246592165,
+    "surface_area_to_bbox_surface_area": 0.862615271110106,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6444.step",
+    "diagonal_mm": 146.27066084551868,
+    "bbox_surface_area_mm2": 25431.71517509017,
+    "body_surface_area_mm2": 30329.051862608776,
+    "volume_mm3": 29155.59701113992,
+    "normalized_volume": 0.00931644593901613,
+    "surface_area_to_bbox_surface_area": 1.1925680849208096,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6446.step",
+    "diagonal_mm": 86.36750221618902,
+    "bbox_surface_area_mm2": 7350.8247052908555,
+    "body_surface_area_mm2": 7276.690266447075,
+    "volume_mm3": 4166.07079934123,
+    "normalized_volume": 0.006466593580331645,
+    "surface_area_to_bbox_surface_area": 0.9899148133963226,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6447.step",
+    "diagonal_mm": 50.335265248019,
+    "bbox_surface_area_mm2": 3212.0168403742227,
+    "body_surface_area_mm2": 2094.05825380274,
+    "volume_mm3": 4225.903557632616,
+    "normalized_volume": 0.0331361842892438,
+    "surface_area_to_bbox_surface_area": 0.6519449797027738,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6450.step",
+    "diagonal_mm": 173.33300875151247,
+    "bbox_surface_area_mm2": 45401.43583031476,
+    "body_surface_area_mm2": 45119.53493554692,
+    "volume_mm3": 273245.0874207045,
+    "normalized_volume": 0.05246969451393091,
+    "surface_area_to_bbox_surface_area": 0.99379092555968,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6451.step",
+    "diagonal_mm": 102.11200524129188,
+    "bbox_surface_area_mm2": 11451.87393093217,
+    "body_surface_area_mm2": 8666.321290376869,
+    "volume_mm3": 12218.60656336296,
+    "normalized_volume": 0.011476019206571314,
+    "surface_area_to_bbox_surface_area": 0.7567601025513071,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6452.step",
+    "diagonal_mm": 113.09743454452156,
+    "bbox_surface_area_mm2": 24125.248068277317,
+    "body_surface_area_mm2": 26229.995439868235,
+    "volume_mm3": 36182.013829348296,
+    "normalized_volume": 0.02501119684498391,
+    "surface_area_to_bbox_surface_area": 1.0872425172845575,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6456.step",
+    "diagonal_mm": 29.943111457311172,
+    "bbox_surface_area_mm2": 1720.633450261154,
+    "body_surface_area_mm2": 966.2275307319524,
+    "volume_mm3": 2320.3740556904177,
+    "normalized_volume": 0.08643053878360889,
+    "surface_area_to_bbox_surface_area": 0.5615533805792864,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6457.step",
+    "diagonal_mm": 32.98344767036187,
+    "bbox_surface_area_mm2": 2118.5721866528106,
+    "body_surface_area_mm2": 1270.6685141660023,
+    "volume_mm3": 2980.06658392341,
+    "normalized_volume": 0.08304965252950537,
+    "surface_area_to_bbox_surface_area": 0.5997758878226216,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6460.step",
+    "diagonal_mm": 46.77219992192643,
+    "bbox_surface_area_mm2": 3672.299237475515,
+    "body_surface_area_mm2": 2653.8418742409863,
+    "volume_mm3": 7270.460012672181,
+    "normalized_volume": 0.07105563061222082,
+    "surface_area_to_bbox_surface_area": 0.7226649307765407,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6465.step",
+    "diagonal_mm": 28.913665863510538,
+    "bbox_surface_area_mm2": 1280.0004374805314,
+    "body_surface_area_mm2": 1032.5586341542105,
+    "volume_mm3": 871.6386271252485,
+    "normalized_volume": 0.036060105619258015,
+    "surface_area_to_bbox_surface_area": 0.8066861572224389,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6466.step",
+    "diagonal_mm": 102.53646607715598,
+    "bbox_surface_area_mm2": 11242.60812047948,
+    "body_surface_area_mm2": 8498.436881522703,
+    "volume_mm3": 11889.369048760063,
+    "normalized_volume": 0.011028685992125743,
+    "surface_area_to_bbox_surface_area": 0.7559132890207204,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6467.step",
+    "diagonal_mm": 113.09743454452156,
+    "bbox_surface_area_mm2": 24125.248068277317,
+    "body_surface_area_mm2": 26229.995439868235,
+    "volume_mm3": 36182.013829348296,
+    "normalized_volume": 0.02501119684498391,
+    "surface_area_to_bbox_surface_area": 1.0872425172845575,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6471.step",
+    "diagonal_mm": 29.943111457311172,
+    "bbox_surface_area_mm2": 1720.633450261154,
+    "body_surface_area_mm2": 966.2275307319524,
+    "volume_mm3": 2320.3740556904177,
+    "normalized_volume": 0.08643053878360889,
+    "surface_area_to_bbox_surface_area": 0.5615533805792864,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6472.step",
+    "diagonal_mm": 32.98344767036187,
+    "bbox_surface_area_mm2": 2118.5721866528106,
+    "body_surface_area_mm2": 1270.6685141660023,
+    "volume_mm3": 2980.06658392341,
+    "normalized_volume": 0.08304965252950537,
+    "surface_area_to_bbox_surface_area": 0.5997758878226216,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6475.step",
+    "diagonal_mm": 46.77219992192643,
+    "bbox_surface_area_mm2": 3672.299237475515,
+    "body_surface_area_mm2": 2653.8418742409863,
+    "volume_mm3": 7270.460012672181,
+    "normalized_volume": 0.07105563061222082,
+    "surface_area_to_bbox_surface_area": 0.7226649307765407,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6478.step",
+    "diagonal_mm": 113.09743454452156,
+    "bbox_surface_area_mm2": 24125.248068277317,
+    "body_surface_area_mm2": 26229.995439868235,
+    "volume_mm3": 36182.013829348296,
+    "normalized_volume": 0.02501119684498391,
+    "surface_area_to_bbox_surface_area": 1.0872425172845575,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6482.step",
+    "diagonal_mm": 29.943111457311172,
+    "bbox_surface_area_mm2": 1720.633450261154,
+    "body_surface_area_mm2": 966.2275436226828,
+    "volume_mm3": 2320.3740606283745,
+    "normalized_volume": 0.08643053896754055,
+    "surface_area_to_bbox_surface_area": 0.561553388071138,
+    "correction_count": 11
+  },
+  {
+    "geometry_key": "b6483.step",
+    "diagonal_mm": 32.98344767036187,
+    "bbox_surface_area_mm2": 2118.5721866528106,
+    "body_surface_area_mm2": 1270.6685141660023,
+    "volume_mm3": 2980.06658392341,
+    "normalized_volume": 0.08304965252950537,
+    "surface_area_to_bbox_surface_area": 0.5997758878226216,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6486.step",
+    "diagonal_mm": 46.77219992192643,
+    "bbox_surface_area_mm2": 3672.299237475515,
+    "body_surface_area_mm2": 2653.8418742409867,
+    "volume_mm3": 7270.460012672182,
+    "normalized_volume": 0.07105563061222082,
+    "surface_area_to_bbox_surface_area": 0.7226649307765408,
+    "correction_count": 7
+  },
+  {
+    "geometry_key": "b6487.step",
+    "diagonal_mm": 150.01604395684632,
+    "bbox_surface_area_mm2": 40788.46143811045,
+    "body_surface_area_mm2": 15765.441923298416,
+    "volume_mm3": 85270.79691593343,
+    "normalized_volume": 0.02525731589580821,
+    "surface_area_to_bbox_surface_area": 0.3865172003906005,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6488.step",
+    "diagonal_mm": 148.95432215948603,
+    "bbox_surface_area_mm2": 23384.538416303763,
+    "body_surface_area_mm2": 19139.94640914112,
+    "volume_mm3": 142648.06663505358,
+    "normalized_volume": 0.04316249701473289,
+    "surface_area_to_bbox_surface_area": 0.8184872443664186,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6489.step",
+    "diagonal_mm": 56.95849030542996,
+    "bbox_surface_area_mm2": 4966.034981547194,
+    "body_surface_area_mm2": 3930.129864945136,
+    "volume_mm3": 4842.053426944229,
+    "normalized_volume": 0.02620319011933929,
+    "surface_area_to_bbox_surface_area": 0.7914019694884799,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6490.step",
+    "diagonal_mm": 45.11552565386855,
+    "bbox_surface_area_mm2": 3449.1435909766014,
+    "body_surface_area_mm2": 3344.571669411541,
+    "volume_mm3": 6359.916003293849,
+    "normalized_volume": 0.069258537162945,
+    "surface_area_to_bbox_surface_area": 0.9696817720669461,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6492.step",
+    "diagonal_mm": 282.013430510553,
+    "bbox_surface_area_mm2": 95749.85939725814,
+    "body_surface_area_mm2": 75840.35052145399,
+    "volume_mm3": 116019.49465976606,
+    "normalized_volume": 0.005172751257914829,
+    "surface_area_to_bbox_surface_area": 0.7920674870842236,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6493.step",
+    "diagonal_mm": 98.16550710005801,
+    "bbox_surface_area_mm2": 16938.94341685327,
+    "body_surface_area_mm2": 9741.564358801172,
+    "volume_mm3": 34349.68753873983,
+    "normalized_volume": 0.03631165535168618,
+    "surface_area_to_bbox_surface_area": 0.5750987012040478,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6498.step",
+    "diagonal_mm": 56.398264873111046,
+    "bbox_surface_area_mm2": 3514.7876148014293,
+    "body_surface_area_mm2": 3220.799285452649,
+    "volume_mm3": 7543.984571741884,
+    "normalized_volume": 0.04205363713169157,
+    "surface_area_to_bbox_surface_area": 0.9163567300309299,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6499.step",
+    "diagonal_mm": 128.7485483464662,
+    "bbox_surface_area_mm2": 24353.92412467138,
+    "body_surface_area_mm2": 19460.38765100542,
+    "volume_mm3": 76171.7296031371,
+    "normalized_volume": 0.03569166384336401,
+    "surface_area_to_bbox_surface_area": 0.7990657912615966,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6502.step",
+    "diagonal_mm": 141.45299717881278,
+    "bbox_surface_area_mm2": 21199.952077960694,
+    "body_surface_area_mm2": 9613.273519984768,
+    "volume_mm3": 12016.591899980962,
+    "normalized_volume": 0.004245656463044693,
+    "surface_area_to_bbox_surface_area": 0.4534573231407751,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6503.step",
+    "diagonal_mm": 87.20927894133938,
+    "bbox_surface_area_mm2": 13031.441609229649,
+    "body_surface_area_mm2": 5013.0936972842,
+    "volume_mm3": 6254.627130913849,
+    "normalized_volume": 0.00943003570866382,
+    "surface_area_to_bbox_surface_area": 0.38469218123447113,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6504.step",
+    "diagonal_mm": 83.16944386922502,
+    "bbox_surface_area_mm2": 7590.52518472397,
+    "body_surface_area_mm2": 3599.377003168798,
+    "volume_mm3": 4212.5919060804845,
+    "normalized_volume": 0.0073224766676452235,
+    "surface_area_to_bbox_surface_area": 0.47419340764623125,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6505.step",
+    "diagonal_mm": 26.94459931238723,
+    "bbox_surface_area_mm2": 570.0297309321592,
+    "body_surface_area_mm2": 447.6769531365455,
+    "volume_mm3": 510.5088062083413,
+    "normalized_volume": 0.026096847575820738,
+    "surface_area_to_bbox_surface_area": 0.7853571995349569,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6511.step",
+    "diagonal_mm": 90.34912587759207,
+    "bbox_surface_area_mm2": 11717.999672879925,
+    "body_surface_area_mm2": 9163.231758252714,
+    "volume_mm3": 33154.274470878634,
+    "normalized_volume": 0.04495392980176308,
+    "surface_area_to_bbox_surface_area": 0.7819791785333505,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6513.step",
+    "diagonal_mm": 28.155323896553778,
+    "bbox_surface_area_mm2": 920.4013063180922,
+    "body_surface_area_mm2": 760.2195975518482,
+    "volume_mm3": 612.7471871513812,
+    "normalized_volume": 0.027453627889471883,
+    "surface_area_to_bbox_surface_area": 0.8259653613411051,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6514.step",
+    "diagonal_mm": 49.62813896936852,
+    "bbox_surface_area_mm2": 2953.993551976465,
+    "body_surface_area_mm2": 2124.9066475317154,
+    "volume_mm3": 2496.622489137747,
+    "normalized_volume": 0.02042532187858227,
+    "surface_area_to_bbox_surface_area": 0.7193335429286831,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6515.step",
+    "diagonal_mm": 109.07796443914897,
+    "bbox_surface_area_mm2": 22883.202304689694,
+    "body_surface_area_mm2": 10236.562939790028,
+    "volume_mm3": 59183.42734984403,
+    "normalized_volume": 0.04560254048505059,
+    "surface_area_to_bbox_surface_area": 0.4473396163478458,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6516.step",
+    "diagonal_mm": 141.22149931835648,
+    "bbox_surface_area_mm2": 29930.21227648004,
+    "body_surface_area_mm2": 28409.44840853661,
+    "volume_mm3": 179932.92676670977,
+    "normalized_volume": 0.06388636673861807,
+    "surface_area_to_bbox_surface_area": 0.9491896731671867,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6517.step",
+    "diagonal_mm": 214.01356938218456,
+    "bbox_surface_area_mm2": 80536.18882611362,
+    "body_surface_area_mm2": 88172.43930813578,
+    "volume_mm3": 774466.4416353221,
+    "normalized_volume": 0.07900938349204409,
+    "surface_area_to_bbox_surface_area": 1.0948176291096872,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6518.step",
+    "diagonal_mm": 76.10606669669225,
+    "bbox_surface_area_mm2": 10142.256866674321,
+    "body_surface_area_mm2": 7838.187472245626,
+    "volume_mm3": 19830.34856804727,
+    "normalized_volume": 0.0449854962786393,
+    "surface_area_to_bbox_surface_area": 0.772824783998573,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6519.step",
+    "diagonal_mm": 61.281709336073035,
+    "bbox_surface_area_mm2": 6261.864062154904,
+    "body_surface_area_mm2": 11068.796864044149,
+    "volume_mm3": 13302.998951250707,
+    "normalized_volume": 0.05780387391043504,
+    "surface_area_to_bbox_surface_area": 1.7676520528353705,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6522.step",
+    "diagonal_mm": 127.66661040179171,
+    "bbox_surface_area_mm2": 16468.253068208218,
+    "body_surface_area_mm2": 9787.179903275077,
+    "volume_mm3": 16806.612851871065,
+    "normalized_volume": 0.008076965214159796,
+    "surface_area_to_bbox_surface_area": 0.5943058964869273,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6524.step",
+    "diagonal_mm": 52.37012230034419,
+    "bbox_surface_area_mm2": 3455.2809377191525,
+    "body_surface_area_mm2": 3063.0562853195515,
+    "volume_mm3": 3962.320148610657,
+    "normalized_volume": 0.027586639432018525,
+    "surface_area_to_bbox_surface_area": 0.8864854524221378,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6525.step",
+    "diagonal_mm": 137.4123128181249,
+    "bbox_surface_area_mm2": 20353.067748753743,
+    "body_surface_area_mm2": 18138.44143095841,
+    "volume_mm3": 16971.889576669513,
+    "normalized_volume": 0.00654113706125265,
+    "surface_area_to_bbox_surface_area": 0.8911895570174703,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6526.step",
+    "diagonal_mm": 114.39920990724889,
+    "bbox_surface_area_mm2": 16854.53960780382,
+    "body_surface_area_mm2": 13090.11290997328,
+    "volume_mm3": 30130.63921673068,
+    "normalized_volume": 0.020125156680138652,
+    "surface_area_to_bbox_surface_area": 0.7766520601910969,
+    "correction_count": 8
+  },
+  {
+    "geometry_key": "b6527.step",
+    "diagonal_mm": 202.5736143837489,
+    "bbox_surface_area_mm2": 78599.49383399304,
+    "body_surface_area_mm2": 59821.441320129496,
+    "volume_mm3": 64922.80400333843,
+    "normalized_volume": 0.007809956909038804,
+    "surface_area_to_bbox_surface_area": 0.7610919409541753,
+    "correction_count": 10
+  },
+  {
+    "geometry_key": "b6534.step",
+    "diagonal_mm": 16.7540747690682,
+    "bbox_surface_area_mm2": 461.855894825599,
+    "body_surface_area_mm2": 357.8,
+    "volume_mm3": 253.5,
+    "normalized_volume": 0.0539034566453784,
+    "surface_area_to_bbox_surface_area": 0.774700515915486,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6541.step",
+    "diagonal_mm": 188.40784873331722,
+    "bbox_surface_area_mm2": 67921.48774737492,
+    "body_surface_area_mm2": 79877.28093512768,
+    "volume_mm3": 100229.39291199265,
+    "normalized_volume": 0.014986427862972723,
+    "surface_area_to_bbox_surface_area": 1.1760237236295643,
+    "correction_count": 9
+  },
+  {
+    "geometry_key": "b6543.step",
+    "diagonal_mm": 646.9879679374791,
+    "bbox_surface_area_mm2": 528363.3910155391,
+    "body_surface_area_mm2": 281069.3372974966,
+    "volume_mm3": 4672979.718641281,
+    "normalized_volume": 0.017254615409231344,
+    "surface_area_to_bbox_surface_area": 0.5319621723928833,
+    "correction_count": 12
+  },
+  {
+    "geometry_key": "b6544.step",
+    "diagonal_mm": 222.75089933666294,
+    "bbox_surface_area_mm2": 52277.06443019294,
+    "body_surface_area_mm2": 9383.644601073272,
+    "volume_mm3": 10042.241704128855,
+    "normalized_volume": 0.0009085990359387507,
+    "surface_area_to_bbox_surface_area": 0.1794983077828236,
+    "correction_count": 8
+  }
+]

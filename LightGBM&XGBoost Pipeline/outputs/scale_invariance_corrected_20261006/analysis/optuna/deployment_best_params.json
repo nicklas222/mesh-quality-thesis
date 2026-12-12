@@ -1,0 +1,32 @@
+{
+  "min_quality": {
+    "cv_rmse_for_selection_only": 0.04239114653114765,
+    "n_estimators": 403,
+    "learning_rate": 0.016759222580606883,
+    "num_leaves": 37,
+    "max_depth": -1,
+    "min_child_samples": 18,
+    "min_split_gain": 0.0005,
+    "reg_alpha": 5.396879677898399e-07,
+    "reg_lambda": 0.00012344919018655775,
+    "colsample_bytree": 0.8770012520586019,
+    "subsample": 0.7674850365360907,
+    "subsample_freq": 1,
+    "max_bin": 127
+  },
+  "avg_quality": {
+    "cv_rmse_for_selection_only": 0.03207156818743282,
+    "n_estimators": 1034,
+    "learning_rate": 0.02180805997293983,
+    "num_leaves": 46,
+    "max_depth": 12,
+    "min_child_samples": 26,
+    "min_split_gain": 1e-05,
+    "reg_alpha": 0.00018729837552315697,
+    "reg_lambda": 0.07476052004598827,
+    "colsample_bytree": 0.8231805472373103,
+    "subsample": 0.89255358201622,
+    "subsample_freq": 1,
+    "max_bin": 255
+  }
+}

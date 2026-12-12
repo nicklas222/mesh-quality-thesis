@@ -1,0 +1,13 @@
+target,model,smallest_anchor,gain_450_900
+min_quality,Power,50,0.07648422328130222
+min_quality,Power,75,0.07083099422275463
+min_quality,Power,150,0.026075524974551678
+min_quality,Exponential,50,0.02117546535617454
+min_quality,Exponential,75,0.02003884340791806
+min_quality,Exponential,150,0.0077170171778215835
+avg_quality,Power,50,0.06974311883841613
+avg_quality,Power,75,0.07215970534750302
+avg_quality,Power,150,0.04720412376697655
+avg_quality,Exponential,50,0.01883908722566882
+avg_quality,Exponential,75,0.017707410936819296
+avg_quality,Exponential,150,0.01782009368866841

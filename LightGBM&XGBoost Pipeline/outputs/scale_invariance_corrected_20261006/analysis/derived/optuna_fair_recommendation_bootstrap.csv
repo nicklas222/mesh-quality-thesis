@@ -1,0 +1,10 @@
+model,metric,point_estimate,ci_low,ci_high,iterations
+fixed,top_1_hit,0.29,0.252,0.33,5000
+fixed_cv_rounds,top_1_hit,0.31,0.27,0.35,5000
+optuna,top_1_hit,0.29,0.25,0.33,5000
+fixed,near_optimal_top_1_hit,0.564,0.52,0.608,5000
+fixed_cv_rounds,near_optimal_top_1_hit,0.572,0.528,0.616,5000
+optuna,near_optimal_top_1_hit,0.56,0.516,0.604,5000
+fixed,min_quality_regret,0.023339246354377483,0.020951245661505403,0.025797941418197787,5000
+fixed_cv_rounds,min_quality_regret,0.022527766577070514,0.020097866116390778,0.025052978619751896,5000
+optuna,min_quality_regret,0.02456035154494039,0.022000531638588013,0.027290337745537484,5000

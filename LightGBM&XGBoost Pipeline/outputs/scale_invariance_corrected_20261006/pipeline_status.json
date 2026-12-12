@@ -1,0 +1,70 @@
+{
+  "started_at": "2026-10-06T11:48:45.122951+00:00",
+  "stages": {
+    "training": {
+      "status": "complete",
+      "started_at": "2026-10-06T11:48:45.135586+00:00",
+      "pid": 1736,
+      "command": [
+        "analysis/run_optuna_nested_evaluation.py",
+        "--nested-trials",
+        "50",
+        "--final-trials",
+        "100"
+      ],
+      "log": "logs\\training.log",
+      "exit_code": 0,
+      "finished_at": "2026-10-06T12:20:42.492107+00:00"
+    },
+    "learning_curves": {
+      "status": "complete",
+      "started_at": "2026-10-06T11:48:45.152276+00:00",
+      "pid": 24128,
+      "command": [
+        "learning_curves/code/analyse_learning_curves.py"
+      ],
+      "log": "logs\\learning_curves.log",
+      "exit_code": 0,
+      "finished_at": "2026-10-06T11:57:21.282109+00:00"
+    },
+    "pruning": {
+      "status": "complete",
+      "started_at": "2026-10-06T11:48:45.168914+00:00",
+      "pid": 3388,
+      "command": [
+        "retrain_pruning.py"
+      ],
+      "log": "logs\\pruning.log",
+      "exit_code": 0,
+      "finished_at": "2026-10-06T11:51:09.200941+00:00"
+    },
+    "figures_and_shap": {
+      "status": "complete",
+      "started_at": "2026-10-06T12:20:45.510808+00:00",
+      "pid": 17048,
+      "command": [
+        "create_additional_thesis_figures.py"
+      ],
+      "log": "logs\\figures_and_shap.log",
+      "exit_code": 0,
+      "finished_at": "2026-10-06T12:21:30.536351+00:00"
+    },
+    "validation": {
+      "status": "complete",
+      "started_at": "2026-10-06T12:21:30.552897+00:00",
+      "pid": 20768,
+      "command": [
+        "validate_corrected_run.py"
+      ],
+      "log": "logs\\validation.log",
+      "exit_code": 0,
+      "finished_at": "2026-10-06T12:21:36.559236+00:00"
+    }
+  },
+  "status": "complete",
+  "supervisor_pid": 2540,
+  "python": "C:\\Users\\nickl\\Desktop\\Projektarbeit\\.venv\\Scripts\\python.exe",
+  "updated_at": "2026-10-06T12:21:36.559236+00:00",
+  "finished_at": "2026-10-06T12:21:36.559236+00:00",
+  "visual_review": "passed"
+}

@@ -1,0 +1,1828 @@
+ERKLAERUNG ZU analyze_step_features.py
+=======================================
+
+Ziel dieser Datei
+-----------------
+Diese Textdatei erklaert das Skript "analyze_step_features.py" Schritt fuer Schritt.
+Sie ist bewusst fuer Nichtprogrammierer geschrieben.
+
+Kurz gesagt:
+Das Skript liest STEP-Dateien ein, oeffnet sie mit FreeCAD, misst geometrische
+Eigenschaften und schreibt diese Werte in eine CSV-Datei. Diese CSV wird spaeter
+mit Dr.Q-Mesh-Ergebnissen zusammengefuehrt, damit ein Modell lernen kann:
+"Welche Geometrie braucht welche Mesh-Parameter?"
+
+
+1. Was ist der Zweck des Skripts?
+---------------------------------
+Input:
+- Eine einzelne STEP/STP-Datei oder ein Ordner mit vielen STEP/STP-Dateien.
+
+Verarbeitung:
+- FreeCAD liest jede Datei als CAD-Geometrie.
+- Das Skript zaehlt und misst geometrische Eigenschaften:
+  - Groesse der Geometrie
+  - Anzahl Flaechen, Kanten, Koerper
+  - Kantenlaengen
+  - Flaechengroessen
+  - sehr kleine Features
+  - Rundungen, Kreise, Zylinder, B-Splines
+  - Hinweise auf schlanke oder problematische Geometrien
+
+Output:
+- step_geometry_features.csv
+- step_geometry_features.json
+
+Die CSV ist die wichtigste Datei fuer die weitere ML-Datengenerierung.
+
+
+2. Typischer Befehl
+-------------------
+Der typische lokale Aufruf sieht so aus:
+
+& "C:\Program Files\FreeCAD 1.1\bin\python.exe" ^
+  "C:\Users\Lenovo\Desktop\LightGBM&XGBoost Pipeline\Datengenerierung_Skripte\02_step_feature_analysis\analyze_step_features.py" ^
+  --input "C:\Users\Lenovo\Desktop\DrQ_upload_ready\step_feature_subset_NEU" ^
+  --output "C:\Users\Lenovo\Desktop\DrQ_upload_ready\step_feature_analysis_NEU" ^
+  --verbose
+
+In PowerShell wird statt ^ meistens der Backtick ` verwendet:
+
+& "C:\Program Files\FreeCAD 1.1\bin\python.exe" `
+  "C:\Users\Lenovo\Desktop\LightGBM&XGBoost Pipeline\Datengenerierung_Skripte\02_step_feature_analysis\analyze_step_features.py" `
+  --input "C:\Users\Lenovo\Desktop\DrQ_upload_ready\step_feature_subset_NEU" `
+  --output "C:\Users\Lenovo\Desktop\DrQ_upload_ready\step_feature_analysis_NEU" `
+  --verbose
+
+Wichtig:
+Dieses Skript sollte mit FreeCADs Python gestartet werden, nicht mit normalem
+Python. Der Grund: Nur FreeCADs Python kennt die CAD-Bibliothek "Part", mit der
+STEP-Dateien wirklich geometrisch gelesen werden koennen.
+
+
+3. Bedeutung der Befehlsoptionen
+--------------------------------
+--input
+  Gibt an, welche STEP-Datei oder welcher Ordner analysiert werden soll.
+  Beispiel:
+  --input "C:\...\step_feature_subset_B5680_B5719_complete_ok"
+
+--output
+  Gibt an, in welchen Ordner die Ergebnisdateien geschrieben werden.
+  Beispiel:
+  --output "C:\...\step_feature_analysis_B5680_B5719_complete_ok"
+
+--recursive
+  Wenn gesetzt, sucht das Skript auch in Unterordnern nach STEP-Dateien.
+  Ohne diese Option sucht es nur direkt im angegebenen Ordner.
+
+--freecad-lib
+  Optionaler Pfad zur FreeCAD-Bibliothek. Braucht man meist nicht, wenn man
+  direkt "C:\Program Files\FreeCAD 1.1\bin\python.exe" verwendet.
+
+--json-per-file
+  Schreibt zusaetzlich fuer jede STEP-Datei eine eigene JSON-Datei.
+  Normalerweise reicht die gemeinsame CSV und JSON.
+
+--verbose
+  Gibt bei Fehlern mehr technische Details aus.
+  Praktisch, wenn eine STEP-Datei nicht gelesen werden kann.
+
+
+4. Gesamtprozess im Skript
+--------------------------
+Der Ablauf ist:
+
+1. Eingaben aus der Kommandozeile lesen.
+2. STEP-Dateien im Eingabeordner finden.
+3. Jede STEP-Datei nacheinander mit FreeCAD oeffnen.
+4. Messwerte aus der Geometrie sammeln.
+5. Zusaetzliche abgeleitete Kennzahlen berechnen.
+6. Ergebniszeile pro Datei bauen.
+7. Alle Ergebniszeilen als CSV und JSON speichern.
+
+Eine STEP-Datei wird also zu einer Tabellenzeile.
+Eine Spalte ist ein einzelnes Feature, zum Beispiel:
+- bbox_diag
+- face_count
+- edge_length_p05
+- small_feature_ratio_to_bbox
+- curved_entity_ratio
+
+
+5. Wichtige Ergebnisgruppen
+---------------------------
+file
+  Dateiname, zum Beispiel B5680.step.
+
+status
+  "ok", wenn FreeCAD die Datei lesen konnte.
+  "error", wenn die Analyse fehlgeschlagen ist.
+
+backend
+  Hier normalerweise "freecad".
+
+file_size_bytes
+  Dateigroesse der STEP-Datei.
+
+bbox_*
+  Bounding Box. Das ist ein unsichtbarer Quader um das komplette Bauteil.
+  bbox_dx, bbox_dy, bbox_dz sind die Ausdehnungen in X/Y/Z.
+  bbox_diag ist die Diagonale dieses Quaders.
+  bbox_aspect_ratio beschreibt, ob das Teil eher kompakt oder sehr langgezogen ist.
+
+solid_count, shell_count, face_count, edge_count, vertex_count
+  Anzahl von Koerpern, Schalen, Flaechen, Kanten und Punkten.
+  Viele Flaechen/Kanten koennen auf komplexe Geometrie hinweisen.
+
+edge_length_*
+  Statistik ueber Kantenlaengen.
+  Beispiel:
+  edge_length_min = kleinste Kante
+  edge_length_p05 = Wert, unter dem 5 Prozent der Kanten liegen
+  edge_length_median = mittlere Kante
+  edge_length_max = groesste Kante
+
+face_area_*
+  Statistik ueber Flaechengroessen.
+
+face_aspect_proxy_*
+  Grobe Schaetzung, ob Flaechen lang und schmal sind.
+  Hohe Werte koennen fuer Meshing schwierig sein.
+
+circle_radius_* und cylinder_radius_*
+  Radien von Kreisen und Zylindern.
+  Kleine Radien koennen kleine Bohrungen oder Rundungen bedeuten.
+
+small_feature_*
+  Schaetzung, ob die Geometrie sehr kleine Details im Vergleich zur Gesamtgroesse hat.
+
+curved_entity_*
+  Anzahl und Anteil gekruemmter Elemente wie Kreise, Zylinder, B-Splines.
+
+suggested_*
+  Grobe Start-Hinweise fuer moegliche Mesh-Parameter.
+  Diese Werte sind keine Wahrheit, sondern Orientierung fuer spaetere Parametertests.
+
+
+6. Was bedeuten p01, p05, p10, p90, p95, p99?
+------------------------------------------------
+Diese Werte sind Perzentile.
+
+Beispiel edge_length_p05:
+  5 Prozent aller Kanten sind kleiner oder gleich diesem Wert.
+
+Warum ist das nuetzlich?
+  Der kleinste Wert allein kann ein Ausreisser sein.
+  p05 ist robuster und beschreibt kleine Features besser als ein einzelner Extremwert.
+
+Typische Bedeutung:
+- p01: sehr kleine Randgruppe
+- p05: kleine Features
+- median: typischer Wert
+- p95: sehr grosse Randgruppe
+- max: groesster Wert
+
+
+7. PRIORITY_COLUMNS
+-------------------
+PRIORITY_COLUMNS ist keine Funktion, sondern eine Liste wichtiger Spalten.
+
+Input:
+- Keine direkte Eingabe.
+
+Was es macht:
+- Legt fest, welche Spalten in der CSV vorne stehen sollen.
+- Dadurch sind die wichtigsten Werte beim Oeffnen der CSV sofort sichtbar.
+
+Output:
+- Keine eigene Datei.
+- Beeinflusst nur die Reihenfolge der CSV-Spalten.
+
+
+8. Funktion: parse_args()
+-------------------------
+Input:
+- Die Befehlsoptionen aus der Kommandozeile.
+  Zum Beispiel --input, --output, --verbose.
+
+Was sie macht:
+- Definiert, welche Optionen das Skript versteht.
+- Setzt Standardwerte, wenn man nichts angibt.
+  Standard-Input ist der Ordner ueber dem Skriptordner.
+  Standard-Output ist "step_feature_analysis/results".
+
+Output:
+- Ein Objekt mit allen Einstellungen.
+
+Einfach gesagt:
+Diese Funktion liest den Startbefehl.
+
+
+9. Funktion: finite_number(value)
+---------------------------------
+Input:
+- Ein einzelner Wert, der eine Zahl sein soll.
+
+Was sie macht:
+- Versucht, den Wert in eine Zahl umzuwandeln.
+- Wenn der Wert leer, ungueltig, NaN oder unendlich ist, wird er verworfen.
+
+Output:
+- Eine echte Zahl oder None.
+
+Einfach gesagt:
+Diese Funktion prueft: "Ist das eine brauchbare Zahl?"
+
+
+10. Funktion: clean_values(values, positive=False)
+--------------------------------------------------
+Input:
+- Eine Liste von Werten.
+- Optional positive=True.
+
+Was sie macht:
+- Geht alle Werte durch.
+- Behaelt nur brauchbare Zahlen.
+- Wenn positive=True gesetzt ist, werden 0 und negative Werte entfernt.
+
+Output:
+- Eine bereinigte Zahlenliste.
+
+Beispiel:
+Aus [1.2, "", NaN, -3, 5] wird bei positive=True:
+[1.2, 5]
+
+
+11. Funktion: percentile(values, p)
+-----------------------------------
+Input:
+- Eine Zahlenliste.
+- Ein Perzentil p, zum Beispiel 5, 50 oder 95.
+
+Was sie macht:
+- Sortiert die Zahlen.
+- Berechnet den Wert an der gewuenschten Stelle.
+
+Output:
+- Der Perzentilwert oder None, wenn keine Werte vorhanden sind.
+
+Einfach gesagt:
+Diese Funktion berechnet typische kleine, mittlere oder grosse Werte.
+
+
+12. Funktion: add_distribution(row, prefix, values, positive=False)
+-------------------------------------------------------------------
+Input:
+- row: die Ergebniszeile fuer eine STEP-Datei.
+- prefix: Name der Messwertgruppe, zum Beispiel "edge_length".
+- values: viele Einzelwerte, zum Beispiel alle Kantenlaengen.
+- positive: ob nur positive Werte erlaubt sind.
+
+Was sie macht:
+- Berechnet Count, Min, p01, p05, p10, Median, p90, p95, p99, Max und Mean.
+- Schreibt diese Werte in row.
+
+Output:
+- Kein Rueckgabewert.
+- Die Ergebniszeile row wird erweitert.
+
+Beispiel:
+Aus prefix "edge_length" entstehen Spalten:
+- edge_length_count
+- edge_length_min
+- edge_length_p05
+- edge_length_median
+- edge_length_max
+- edge_length_mean
+
+
+13. Funktion: maybe_add_freecad_path(path)
+------------------------------------------
+Input:
+- Optionaler Pfad zu FreeCADs Bibliotheken.
+
+Was sie macht:
+- Fuegt den Pfad in die Python-Suchpfade ein.
+- Fuegt den Pfad auch in PATH ein.
+
+Output:
+- Kein Rueckgabewert.
+
+Einfach gesagt:
+Falls Python FreeCAD nicht findet, hilft diese Funktion beim Finden.
+
+
+14. Funktion: import_freecad(freecad_lib=None)
+----------------------------------------------
+Input:
+- Optionaler FreeCAD-Bibliothekspfad.
+
+Was sie macht:
+- Ruft maybe_add_freecad_path auf.
+- Importiert FreeCAD und das FreeCAD-Modul Part.
+
+Output:
+- Das Modul Part.
+
+Warum Part wichtig ist:
+Part ist der FreeCAD-Baustein, der STEP-Geometrien lesen und deren Kanten,
+Flaechen, Volumen usw. ausgeben kann.
+
+
+15. Funktion: face_bbox_aspect(face)
+------------------------------------
+Input:
+- Eine einzelne Flaeche aus der CAD-Geometrie.
+
+Was sie macht:
+- Baut um diese Flaeche eine kleine Bounding Box.
+- Vergleicht groesste und kleinste relevante Ausdehnung.
+
+Output:
+- Eine Zahl fuer das grobe Seitenverhaeltnis der Flaeche.
+- None, wenn die Flaeche nicht sinnvoll auswertbar ist.
+
+Einfach gesagt:
+Diese Funktion erkennt grob, ob eine Flaeche eher quadratisch oder sehr lang/schmal ist.
+
+
+16. Funktion: curve_radius(curve)
+---------------------------------
+Input:
+- Eine Kurve oder Oberflaeche aus FreeCAD.
+
+Was sie macht:
+- Sucht nach Radius-Werten:
+  - Radius
+  - MajorRadius
+  - MinorRadius
+- Nimmt den ersten positiven Radius, den sie findet.
+
+Output:
+- Radius als Zahl oder None.
+
+Einfach gesagt:
+Diese Funktion findet Radien von Kreisen, Zylindern, Torus-artigen Formen usw.
+
+
+17. Funktion: safe_attr_float(obj, attr)
+----------------------------------------
+Input:
+- obj: ein FreeCAD-Objekt, zum Beispiel die komplette Form.
+- attr: Name eines Attributs, zum Beispiel "Volume" oder "Area".
+
+Was sie macht:
+- Versucht, obj.attr zu lesen.
+- Wandelt den Wert in eine sichere Zahl um.
+- Faengt Fehler ab.
+
+Output:
+- Eine Zahl oder None.
+
+Einfach gesagt:
+Diese Funktion liest Messwerte aus FreeCAD, ohne dass das Skript sofort abstuerzt.
+
+
+18. Funktion: analyze_with_freecad(step_path, freecad_lib=None)
+--------------------------------------------------------------
+Input:
+- step_path: Pfad zu einer STEP/STP-Datei.
+- Optional freecad_lib.
+
+Was sie macht:
+1. Importiert FreeCAD Part.
+2. Erstellt eine leere FreeCAD-Form.
+3. Liest die STEP-Datei in diese Form ein.
+4. Erstellt eine Ergebniszeile row.
+5. Misst die Bounding Box:
+   - minimale und maximale X/Y/Z-Werte
+   - Groesse in X/Y/Z
+   - Diagonale
+   - Seitenverhaeltnis
+6. Zaehlt:
+   - Solids
+   - Shells
+   - Faces
+   - Edges
+   - Vertexes
+7. Liest Volumen und Oberflaeche, wenn FreeCAD diese Werte liefert.
+8. Geht alle Kanten durch:
+   - sammelt Kantenlaengen
+   - erkennt Kurventypen
+   - sammelt Kreisradien
+9. Geht alle Flaechen durch:
+   - sammelt Flaechengroessen
+   - berechnet grobe Flaechen-Aspekte
+   - erkennt Oberflaechentypen
+   - sammelt Zylinder-/Oberflaechenradien
+10. Berechnet Statistikgruppen mit add_distribution.
+11. Speichert FreeCAD-Typzaehlungen.
+12. Ruft add_common_derived_features auf.
+
+Output:
+- Eine Ergebniszeile als Dictionary.
+  Das ist praktisch eine Tabellenzeile fuer die CSV.
+
+Einfach gesagt:
+Das ist die Haupt-Messfunktion fuer genau eine STEP-Datei.
+
+
+19. Funktion: get_num(row, key)
+-------------------------------
+Input:
+- row: eine Ergebniszeile.
+- key: Name einer Spalte.
+
+Was sie macht:
+- Holt row[key].
+- Wandelt den Wert mit finite_number in eine sichere Zahl um.
+
+Output:
+- Zahl oder None.
+
+Einfach gesagt:
+Diese Funktion liest eine Zahl aus der Ergebniszeile.
+
+
+20. Funktion: get_count(row, key)
+---------------------------------
+Input:
+- row: Ergebniszeile.
+- key: Spaltenname.
+
+Was sie macht:
+- Holt eine Zahl aus row.
+- Wandelt sie in eine ganze Zahl um.
+- Wenn nichts da ist, wird 0 genommen.
+
+Output:
+- Ganze Zahl.
+
+Einfach gesagt:
+Diese Funktion liest Zaehlerwerte robust.
+
+
+21. Funktion: sum_counts(row, keys)
+-----------------------------------
+Input:
+- row: Ergebniszeile.
+- keys: Liste von Spaltennamen.
+
+Was sie macht:
+- Holt fuer jede Spalte den Count.
+- Addiert alles.
+
+Output:
+- Summe als ganze Zahl.
+
+Beispiel:
+Mehrere Typen gekruemmter Geometrie werden zu einer Gesamtanzahl addiert.
+
+
+22. Funktion: sum_freecad_type_counts(row, tokens)
+--------------------------------------------------
+Input:
+- row: Ergebniszeile.
+- tokens: Suchwoerter, zum Beispiel "circle", "cylinder", "bspline".
+
+Was sie macht:
+- Durchsucht alle Spaltennamen, die mit freecad_curve_ oder freecad_surface_ beginnen.
+- Wenn ein Suchwort im Spaltennamen steckt, wird der Wert addiert.
+
+Output:
+- Summe passender FreeCAD-Typen.
+
+Einfach gesagt:
+Diese Funktion zaehlt bestimmte Geometrietypen, auch wenn FreeCAD sie in leicht
+unterschiedlichen Spaltennamen abgelegt hat.
+
+
+23. Funktion: add_common_derived_features(row, edge_lengths=None, face_areas=None)
+--------------------------------------------------------------------------------
+Input:
+- row: bisherige Ergebniszeile.
+- edge_lengths: Liste aller Kantenlaengen.
+- face_areas: Liste aller Flaechengroessen.
+
+Was sie macht:
+Diese Funktion berechnet abgeleitete Features. Das sind Werte, die nicht direkt
+aus FreeCAD kommen, sondern aus vorhandenen Messwerten berechnet werden.
+
+Schritt fuer Schritt:
+
+1. Liest bbox_diag.
+   Das ist die Gesamtgroesse der Geometrie.
+
+2. Legt eine "noise_floor" fest.
+   Das ist eine sehr kleine Grenze, unterhalb der Kanten oft nur numerischer
+   Import-Rest sind.
+
+3. Teilt Kanten in roh und effektiv:
+   - roh: alle positiven Kanten
+   - effektiv: Kanten oberhalb der noise_floor
+
+4. Zaehlt degenerierte Kanten:
+   Das sind extrem kleine Kanten unterhalb der noise_floor.
+
+5. Berechnet Statistik fuer effektive Kanten:
+   - effective_edge_length_min
+   - effective_edge_length_p05
+   - usw.
+
+6. Macht etwas Aehnliches fuer Flaechen:
+   Sehr kleine Flaechen unterhalb einer Flaechen-noise-floor werden ignoriert.
+
+7. Schaetzt die kleinste relevante Feature-Groesse:
+   Moegliche Quellen:
+   - kleine Kanten
+   - kleine Flaechen
+   - kleine Kreisradien
+   - kleine Zylinderradien
+
+8. Berechnet small_feature_ratio_to_bbox:
+   kleine Feature-Groesse geteilt durch Gesamtgroesse.
+   Kleine Werte bedeuten: sehr feine Details im grossen Bauteil.
+
+9. Zaehlt kleine Kanten relativ zur Bauteilgroesse:
+   - kleiner als 0.1 Prozent der Bounding-Box-Diagonale
+   - kleiner als 0.5 Prozent der Bounding-Box-Diagonale
+
+10. Zaehlt kleine Flaechen relativ zur Bauteilgroesse.
+
+11. Zaehlt gekruemmte Elemente:
+   - Kreise
+   - Ellipsen
+   - B-Splines
+   - Zylinder
+   - Kegel
+   - Kugeln
+   - Torus/Toroid
+
+12. Berechnet curved_entity_ratio:
+   Anteil gekruemmter Elemente an allen relevanten Geometrieelementen.
+
+13. Ruft add_parameter_hints auf.
+
+Output:
+- Kein separater Rueckgabewert.
+- row wird um viele abgeleitete Spalten erweitert.
+
+Einfach gesagt:
+Diese Funktion macht aus Rohmessungen interpretierbare Geometrie-Indikatoren.
+
+
+24. Funktion: add_parameter_hints(row)
+--------------------------------------
+Input:
+- row: Ergebniszeile mit Rohfeatures und abgeleiteten Features.
+
+Was sie macht:
+Diese Funktion erzeugt grobe Start-Hinweise fuer spaetere Mesh-Parameter.
+
+Schritt fuer Schritt:
+
+1. Liest:
+   - Gesamtgroesse der Geometrie
+   - kleine Feature-Groesse
+   - Anteil kleiner Features
+   - Anteil kleiner Kanten
+   - Anteil kleiner Flaechen
+   - Anzahl gekruemmter Elemente
+   - Flaechen-Aspektwerte
+
+2. Berechnet suggested_small_feature_tolerance_start:
+   Das ist ein vorsichtiger Startwert fuer eine moegliche Toleranz.
+   Kleine Features sollen nicht sofort weggefiltert werden.
+
+3. Erstellt Notizen:
+   Zum Beispiel:
+   - small_feature_ratio=...
+   - short_edge_ratio_0.5pct_bbox=...
+   - aspect_driver=...
+
+4. Waehlt suggested_detection_mode_hint:
+   Moegliche Werte:
+   - small_features_plus_curvature
+   - small_features
+   - curvature_or_nurbs
+   - holes_cylinders
+   - standard
+
+5. Berechnet suggested_min_aspect_ratio_start:
+   Wenn Flaechen/Bauteil sehr schlank sind, wird ein kleinerer Startwert
+   vorgeschlagen.
+
+Output:
+- Kein separater Rueckgabewert.
+- row bekommt neue suggested_*-Spalten.
+
+Wichtig:
+Diese Hinweise sind keine finalen Mesh-Parameter. Sie sind nur Startpunkte fuer
+spaetere Tests.
+
+
+25. Funktion: analyze_file(step_path, freecad_lib=None, verbose=False)
+---------------------------------------------------------------------
+Input:
+- step_path: Pfad zu einer STEP/STP-Datei.
+- Optional freecad_lib.
+- verbose: ob bei Fehlern technische Details ausgegeben werden.
+
+Was sie macht:
+- Ruft analyze_with_freecad auf.
+- Wenn alles klappt, gibt sie die Messwerte zurueck.
+- Wenn ein Fehler passiert, faengt sie ihn ab und erzeugt trotzdem eine Ergebniszeile.
+
+Output:
+- Bei Erfolg: row mit status="ok".
+- Bei Fehler: row mit status="error" und Fehlermeldung.
+
+Einfach gesagt:
+Diese Funktion verhindert, dass eine einzelne kaputte STEP-Datei den ganzen Lauf stoppt.
+
+
+26. Funktion: natural_key(path)
+-------------------------------
+Input:
+- Ein Dateipfad.
+
+Was sie macht:
+- Zerlegt den Dateinamen in Text- und Zahlenbestandteile.
+
+Output:
+- Sortierschluessel.
+
+Warum?
+Damit B9.step vor B10.step kommt.
+Eine rein alphabetische Sortierung wuerde oft B10 vor B9 setzen.
+
+
+27. Funktion: find_step_files(input_path, recursive=False)
+----------------------------------------------------------
+Input:
+- input_path: Datei oder Ordner.
+- recursive: ob Unterordner durchsucht werden.
+
+Was sie macht:
+- Wenn input_path eine einzelne STEP/STP-Datei ist, wird genau diese genommen.
+- Wenn input_path ein Ordner ist, sucht das Skript nach .step und .stp Dateien.
+- Sortiert die Dateien natuerlich mit natural_key.
+
+Output:
+- Liste gefundener STEP/STP-Dateien.
+
+Einfach gesagt:
+Diese Funktion baut die Arbeitsliste fuer das Skript.
+
+
+28. Funktion: write_csv(rows, csv_path)
+---------------------------------------
+Input:
+- rows: Liste aller Ergebniszeilen.
+- csv_path: Zielpfad fuer die CSV.
+
+Was sie macht:
+- Bestimmt alle Spalten, die geschrieben werden muessen.
+- Schreibt zuerst die PRIORITY_COLUMNS.
+- Haengt weitere Spalten alphabetisch sortiert dahinter.
+- Schreibt alles als CSV.
+
+Output:
+- Die Datei step_geometry_features.csv.
+
+Einfach gesagt:
+Diese Funktion macht aus den Analyseergebnissen eine Excel-lesbare Tabelle.
+
+
+29. Funktion: main()
+--------------------
+Input:
+- Alles, was ueber den Startbefehl kommt.
+
+Was sie macht:
+1. Ruft parse_args auf.
+2. Erstellt den Output-Ordner.
+3. Findet alle STEP-Dateien.
+4. Bricht ab, wenn keine STEP-Dateien gefunden werden.
+5. Analysiert jede STEP-Datei nacheinander.
+6. Optional: schreibt JSON pro Datei.
+7. Schreibt die gemeinsame CSV.
+8. Schreibt die gemeinsame JSON.
+9. Zaehlt erfolgreiche Analysen.
+10. Gibt am Ende eine Zusammenfassung aus.
+
+Output:
+- step_geometry_features.csv
+- step_geometry_features.json
+- Optional einzelne *.features.json Dateien
+- Konsolenausgabe wie:
+  Done. Analysed 32 files, 32 ok.
+
+Rueckgabewert:
+- 0, wenn alle Dateien ok waren.
+- 1, wenn mindestens eine Datei einen Fehler hatte.
+- 2, wenn keine STEP-Dateien gefunden wurden.
+
+Einfach gesagt:
+main ist der Dirigent des kompletten Skripts.
+
+
+30. Block: if __name__ == "__main__"
+------------------------------------
+Input:
+- Kein fachlicher Input.
+
+Was er macht:
+- Sorgt dafuer, dass main() gestartet wird, wenn man die Datei direkt ausfuehrt.
+
+Output:
+- Startet das gesamte Skript.
+
+Einfach gesagt:
+Das ist der Einschaltknopf.
+
+
+31. Was passiert bei einer kaputten STEP-Datei?
+-----------------------------------------------
+Wenn FreeCAD eine Datei nicht lesen kann oder ein Fehler in der Analyse passiert:
+
+- Das Skript stoppt nicht komplett.
+- Es schreibt fuer diese Datei eine Zeile mit:
+  - file
+  - file_size_bytes
+  - backend="freecad"
+  - status="error"
+  - error="..."
+- Wenn --verbose gesetzt ist, wird zusaetzlich ein traceback gespeichert.
+
+Das ist wichtig, weil bei vielen Geometrien einzelne Fehler normal sind.
+
+
+32. Warum ist die CSV fuer das Training wichtig?
+------------------------------------------------
+Die CSV enthaelt pro Geometrie eine Beschreibung der Form.
+
+Dr.Q liefert pro Geometrie und Parameterkombination:
+- min_quality
+- avg_quality
+- num_nodes
+- runtime_seconds
+- status
+
+Dieses Skript liefert pro Geometrie:
+- geometrische Features
+
+Beim Merge wird daraus:
+- Geometriefeatures + Parameterkombination -> beobachtete Meshqualitaet
+
+Damit kann das ML-Modell lernen:
+"Bei dieser Art von Geometrie funktionieren diese Parameter besser."
+
+
+33. Welche Werte sind besonders wichtig?
+----------------------------------------
+Fuer dein aktuelles Projekt sind besonders interessant:
+
+- bbox_diag
+  Gesamtgroesse der Geometrie.
+
+- bbox_aspect_ratio
+  Wie langgezogen/unausgewogen die Geometrie ist.
+
+- face_count, edge_count
+  Komplexitaet.
+
+- edge_length_p05, effective_edge_length_p05
+  Kleine, aber nicht extreme Kanten.
+
+- face_area_p05, effective_face_area_p05
+  Kleine Flaechen.
+
+- face_aspect_proxy_p95
+  Schlanke/problematische Flaechen.
+
+- small_feature_ratio_to_bbox
+  Kleine Details relativ zur Bauteilgroesse.
+
+- small_edge_ratio_lt_0_005_bbox
+  Anteil kurzer Kanten.
+
+- curved_entity_ratio
+  Anteil gekruemmter Geometrie.
+
+- freecad_surface_*_count und freecad_curve_*_count
+  Art der Geometrie, zum Beispiel Zylinder, Kreise, B-Splines.
+
+
+34. Was macht das Skript nicht?
+-------------------------------
+Das Skript:
+- mesht nicht.
+- veraendert keine STEP-Dateien.
+- repariert keine Geometrien.
+- entscheidet nicht final ueber beste Dr.Q-Parameter.
+- trainiert kein Modell.
+
+Es misst nur geometrische Eigenschaften.
+
+
+35. Mini-Beispiel
+-----------------
+Angenommen, die Datei B5680.step hat:
+- viele kleine Kanten
+- mehrere Zylinder
+- hohe Flaechen-Aspekte
+
+Dann koennte die CSV etwa enthalten:
+- edge_count = hoch
+- small_edge_ratio_lt_0_005_bbox = hoch
+- curved_entity_ratio = hoch
+- face_aspect_proxy_p95 = hoch
+- suggested_detection_mode_hint = small_features_plus_curvature
+
+Das bedeutet nicht automatisch "schlecht".
+Es bedeutet nur:
+Diese Geometrie hat Eigenschaften, die fuer Meshing relevant sein koennen.
+
+
+36. Merksatz
+------------
+analyze_step_features.py ist der Geometrie-Vermesser.
+
+Dr.Q sagt spaeter:
+"Wie gut war das Mesh?"
+
+Dieses Skript sagt:
+"Wie sieht die Geometrie aus?"
+
+Das ML-Modell lernt aus der Verbindung beider Informationen.
+
+
+37. Wie ist eine Funktion grundsaetzlich aufgebaut?
+---------------------------------------------------
+Eine Funktion ist ein wiederverwendbarer Arbeitsblock.
+
+Im Skript sieht eine Funktion meistens so aus:
+
+def funktionsname(eingabe_1, eingabe_2=None):
+    vorbereiten
+    berechnen
+    ergebnis_zurueckgeben
+
+Die Bestandteile:
+
+def
+  Bedeutet: Hier wird eine Funktion definiert.
+
+funktionsname
+  Name der Funktion. Der Name sagt idealerweise, was die Funktion tut.
+
+(...)
+  Das sind die Inputs der Funktion.
+  Beispiel:
+  analyze_file(step_path, freecad_lib=None, verbose=False)
+
+:
+  Start des Funktionsblocks.
+
+Eingerueckte Zeilen
+  Alles, was eingerueckt ist, gehoert zur Funktion.
+
+return
+  Gibt ein Ergebnis an den Aufrufer zurueck.
+
+None
+  Bedeutet oft: Es gibt keinen sinnvollen Wert zurueck.
+  Manche Funktionen veraendern stattdessen ein bestehendes Objekt, zum Beispiel row.
+
+
+38. Die wichtigste Datenstruktur: row
+-------------------------------------
+Viele Funktionen arbeiten mit row.
+
+row ist ein Dictionary.
+Man kann es sich wie eine einzelne Tabellenzeile vorstellen:
+
+row = {
+    "file": "B5680.step",
+    "status": "ok",
+    "bbox_diag": 123.4,
+    "face_count": 57
+}
+
+In der CSV wird daraus spaeter:
+
+file        status  bbox_diag  face_count
+B5680.step  ok      123.4      57
+
+Warum ist row so wichtig?
+- analyze_with_freecad erstellt row fuer eine STEP-Datei.
+- add_distribution fuegt Statistikspalten in row ein.
+- add_common_derived_features fuegt abgeleitete Geometriefeatures ein.
+- add_parameter_hints fuegt Vorschlagswerte ein.
+- write_csv schreibt alle rows als Tabelle.
+
+Merke:
+Eine STEP-Datei = eine row = eine Zeile in step_geometry_features.csv.
+
+
+39. Gesamtaufrufbaum: Welche Funktion ruft welche auf?
+------------------------------------------------------
+Das Skript startet unten bei:
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+Danach ist der Ablauf:
+
+main()
+  ruft parse_args()
+  ruft find_step_files()
+    ruft natural_key()
+  fuer jede STEP-Datei:
+    ruft analyze_file()
+      ruft analyze_with_freecad()
+        ruft import_freecad()
+          ruft maybe_add_freecad_path()
+        ruft safe_attr_float()
+          ruft finite_number()
+        ruft face_bbox_aspect()
+        ruft curve_radius()
+        ruft add_distribution()
+          ruft clean_values()
+            ruft finite_number()
+          ruft percentile()
+            ruft clean_values()
+        ruft add_common_derived_features()
+          ruft get_num()
+            ruft finite_number()
+          ruft get_count()
+            ruft get_num()
+          ruft sum_counts()
+            ruft get_count()
+          ruft sum_freecad_type_counts()
+          ruft add_parameter_hints()
+  ruft write_csv()
+  schreibt JSON
+
+Das ist die innere Landkarte des Skripts.
+
+
+40. Funktionen im Kontext: Eingabe, Rolle, Aufrufer, Ergebnis
+-------------------------------------------------------------
+
+parse_args()
+  Kontext:
+  Wird ganz am Anfang von main() aufgerufen.
+
+  Warum existiert sie?
+  Damit das Skript nicht fest auf einen Ordner verdrahtet ist.
+  Du kannst beim Start sagen, welche Dateien rein sollen und wohin Ergebnisse
+  geschrieben werden sollen.
+
+  Aufbau:
+  1. script_dir bestimmen.
+  2. default_input und default_output festlegen.
+  3. argparse.ArgumentParser erstellen.
+  4. Jede erlaubte Option mit parser.add_argument(...) definieren.
+  5. parser.parse_args() zurueckgeben.
+
+  Input:
+  Kommandozeile.
+
+  Output:
+  args, zum Beispiel:
+  args.input
+  args.output
+  args.verbose
+
+
+finite_number(value)
+  Kontext:
+  Kleine Schutzfunktion. Wird von vielen anderen Funktionen genutzt.
+
+  Warum existiert sie?
+  CAD-Daten koennen leere, unendliche oder ungueltige Werte enthalten.
+  Diese Funktion sorgt dafuer, dass nur echte Zahlen weiterverwendet werden.
+
+  Aufbau:
+  1. Versuche value in float umzuwandeln.
+  2. Wenn das nicht geht: None.
+  3. Wenn die Zahl NaN oder unendlich ist: None.
+  4. Sonst: Zahl zurueckgeben.
+
+  Input:
+  Ein einzelner Wert.
+
+  Output:
+  Eine Zahl oder None.
+
+
+clean_values(values, positive=False)
+  Kontext:
+  Vorbereitung fuer Statistikfunktionen.
+
+  Warum existiert sie?
+  Bevor Min, Max oder Perzentile berechnet werden, muessen unbrauchbare Werte
+  entfernt werden.
+
+  Aufbau:
+  1. Leere Liste cleaned anlegen.
+  2. Jeden Wert pruefen mit finite_number().
+  3. Ungueltige Werte ueberspringen.
+  4. Wenn positive=True: Werte <= 0 ueberspringen.
+  5. Gute Werte in cleaned sammeln.
+  6. cleaned zurueckgeben.
+
+  Input:
+  Eine Liste, zum Beispiel alle Kantenlaengen.
+
+  Output:
+  Bereinigte Zahlenliste.
+
+
+percentile(values, p)
+  Kontext:
+  Wird von add_distribution() verwendet.
+
+  Warum existiert sie?
+  Perzentile beschreiben Verteilungen besser als nur Min/Max.
+  Gerade bei CAD-Daten koennen einzelne Mini-Kanten Ausreisser sein.
+
+  Aufbau:
+  1. Werte bereinigen und sortieren.
+  2. Wenn keine Werte da sind: None.
+  3. Wenn nur ein Wert da ist: diesen Wert zurueckgeben.
+  4. Position im sortierten Zahlenband berechnen.
+  5. Wenn die Position zwischen zwei Werten liegt, wird interpoliert.
+
+  Input:
+  values = Zahlenliste.
+  p = gewuenschtes Perzentil.
+
+  Output:
+  Perzentilwert.
+
+
+add_distribution(row, prefix, values, positive=False)
+  Kontext:
+  Wird in analyze_with_freecad() benutzt, nachdem Kantenlaengen, Flaechen,
+  Radien usw. gesammelt wurden.
+
+  Warum existiert sie?
+  Fuer jede Werteliste sollen gleichartige Statistikspalten entstehen.
+  Statt denselben Code fuer Kanten, Flaechen und Radien mehrfach zu schreiben,
+  wird eine allgemeine Funktion verwendet.
+
+  Aufbau:
+  1. Werte bereinigen.
+  2. Anzahl schreiben: prefix_count.
+  3. Fuer jedes Perzentil eine Spalte schreiben:
+     prefix_min, prefix_p01, prefix_p05, ...
+  4. Mittelwert schreiben: prefix_mean.
+
+  Input:
+  row = Ergebniszeile.
+  prefix = Spaltennamens-Anfang, z.B. "edge_length".
+  values = Messwerte.
+
+  Output:
+  Kein return. row wird erweitert.
+
+  Beispiel im Skript:
+  add_distribution(row, "edge_length", edge_lengths, positive=True)
+
+  Daraus werden Spalten wie:
+  edge_length_count
+  edge_length_min
+  edge_length_p05
+  edge_length_median
+  edge_length_max
+
+
+maybe_add_freecad_path(path)
+  Kontext:
+  Wird von import_freecad() verwendet.
+
+  Warum existiert sie?
+  Manchmal kennt Python FreeCAD nicht automatisch.
+  Diese Funktion kann Python zeigen, wo FreeCAD liegt.
+
+  Aufbau:
+  1. Wenn kein Pfad angegeben ist: nichts tun.
+  2. Pfad absolut machen.
+  3. Pfad in sys.path einfuegen.
+  4. Pfad in PATH einfuegen.
+
+  Input:
+  Ein FreeCAD-Bibliothekspfad.
+
+  Output:
+  Kein return. Die Python-Umgebung wird vorbereitet.
+
+
+import_freecad(freecad_lib=None)
+  Kontext:
+  Wird ganz am Anfang von analyze_with_freecad() aufgerufen.
+
+  Warum existiert sie?
+  Alles, was echte STEP-Geometrie liest, braucht FreeCADs Part-Modul.
+
+  Aufbau:
+  1. Optional FreeCAD-Pfad setzen.
+  2. FreeCAD importieren.
+  3. Part importieren.
+  4. Part zurueckgeben.
+
+  Input:
+  Optional freecad_lib.
+
+  Output:
+  Part-Modul.
+
+
+face_bbox_aspect(face)
+  Kontext:
+  Wird in analyze_with_freecad() fuer jede Flaeche aufgerufen.
+
+  Warum existiert sie?
+  Schlanke Flaechen koennen beim Meshing problematisch sein.
+  Die Funktion liefert eine grobe Kennzahl fuer "wie langgezogen ist diese Flaeche?"
+
+  Aufbau:
+  1. Bounding Box der Flaeche holen.
+  2. X/Y/Z-Ausdehnungen lesen.
+  3. Sehr kleine Dimensionen ignorieren.
+  4. Groesste relevante Dimension durch kleinste relevante Dimension teilen.
+
+  Input:
+  Eine FreeCAD-Flaeche.
+
+  Output:
+  Seitenverhaeltnis oder None.
+
+
+curve_radius(curve)
+  Kontext:
+  Wird in analyze_with_freecad() bei Kanten und Flaechen benutzt.
+
+  Warum existiert sie?
+  Kreise, Zylinder oder torusartige Formen besitzen Radien.
+  Radien sind wichtig, weil kleine Radien feine Geometriedetails anzeigen.
+
+  Aufbau:
+  1. Nacheinander nach Radius, MajorRadius, MinorRadius suchen.
+  2. Wenn ein positiver Radius gefunden wird: zurueckgeben.
+  3. Wenn nichts gefunden wird: None.
+
+  Input:
+  FreeCAD-Kurve oder FreeCAD-Oberflaeche.
+
+  Output:
+  Radius oder None.
+
+
+safe_attr_float(obj, attr)
+  Kontext:
+  Wird in analyze_with_freecad() fuer Volume und Area verwendet.
+
+  Warum existiert sie?
+  Nicht jede STEP-Geometrie liefert jeden Wert sauber.
+  Diese Funktion liest Attribute vorsichtig.
+
+  Aufbau:
+  1. Versuche getattr(obj, attr).
+  2. Wert mit finite_number pruefen.
+  3. Bei Fehler: None.
+
+  Input:
+  FreeCAD-Objekt und Attributname.
+
+  Output:
+  Zahl oder None.
+
+
+analyze_with_freecad(step_path, freecad_lib=None)
+  Kontext:
+  Zentrale Analysefunktion fuer eine Datei.
+  Wird von analyze_file() aufgerufen.
+
+  Warum existiert sie?
+  Hier passiert die eigentliche CAD-Arbeit.
+
+  Aufbau in groben Bloecken:
+
+  Block A: FreeCAD vorbereiten
+    Part = import_freecad(...)
+
+  Block B: STEP-Datei einlesen
+    shape = Part.Shape()
+    shape.read(str(step_path))
+
+  Block C: Basis-row anlegen
+    file, file_size_bytes, backend, status, error
+
+  Block D: Bounding Box messen
+    bbox_min_x, bbox_max_x, bbox_dx, bbox_diag usw.
+
+  Block E: Topologie zaehlen
+    Solids, Shells, Faces, Edges, Vertexes.
+
+  Block F: Kanten durchlaufen
+    for edge in shape.Edges:
+      Laenge lesen.
+      Kurventyp zaehlen.
+      Radius suchen.
+
+  Block G: Flaechen durchlaufen
+    for face in shape.Faces:
+      Flaeche lesen.
+      Flaechen-Aspekt berechnen.
+      Oberflaechentyp zaehlen.
+      Radius suchen.
+
+  Block H: Statistikspalten bauen
+    add_distribution(...) fuer Kanten, Flaechen, Radien.
+
+  Block I: FreeCAD-Typen als Spalten speichern
+    freecad_curve_*_count
+    freecad_surface_*_count
+
+  Block J: Abgeleitete Features berechnen
+    add_common_derived_features(...)
+
+  Block K: row zurueckgeben
+
+  Input:
+  step_path = eine STEP-Datei.
+
+  Output:
+  row = eine vollstaendige Ergebniszeile.
+
+  Das ist die Funktion, die du fachlich am ehesten als "Geometrie wird vermessen"
+  verstehen kannst.
+
+
+get_num(row, key)
+  Kontext:
+  Wird in den abgeleiteten Featurefunktionen genutzt.
+
+  Warum existiert sie?
+  Wenn Werte aus row gelesen werden, sollen sie wieder sicher als Zahl vorliegen.
+
+  Aufbau:
+  1. row.get(key) lesen.
+  2. finite_number anwenden.
+
+  Input:
+  row und Spaltenname.
+
+  Output:
+  Zahl oder None.
+
+
+get_count(row, key)
+  Kontext:
+  Wird genutzt, wenn ein Wert als Anzahl behandelt wird.
+
+  Aufbau:
+  1. get_num(row, key) lesen.
+  2. Wenn vorhanden: in int umwandeln.
+  3. Sonst: 0.
+
+  Input:
+  row und Spaltenname.
+
+  Output:
+  Ganze Zahl.
+
+
+sum_counts(row, keys)
+  Kontext:
+  Wird verwendet, um mehrere verwandte Zaehler zusammenzufassen.
+
+  Aufbau:
+  1. Gehe alle keys durch.
+  2. Lies jeden Count mit get_count().
+  3. Addiere alles.
+
+  Input:
+  row und Liste von Spaltennamen.
+
+  Output:
+  Summe.
+
+
+sum_freecad_type_counts(row, tokens)
+  Kontext:
+  Wird fuer gekruemmte Geometriearten verwendet.
+
+  Warum existiert sie?
+  FreeCAD kann viele konkrete Typnamen erzeugen.
+  Statt jeden Namen hart einzeln zu kennen, sucht diese Funktion nach Wortteilen.
+
+  Aufbau:
+  1. Alle Spalten in row durchgehen.
+  2. Nur Spalten betrachten, die mit freecad_curve_ oder freecad_surface_ beginnen.
+  3. Pruefen, ob eines der Suchwoerter im Spaltennamen steckt.
+  4. Passende Werte addieren.
+
+  Input:
+  row und Suchwoerter.
+
+  Output:
+  Summe passender Typen.
+
+
+add_common_derived_features(row, edge_lengths=None, face_areas=None)
+  Kontext:
+  Wird am Ende von analyze_with_freecad() aufgerufen.
+
+  Warum existiert sie?
+  Rohdaten allein sind oft schwer interpretierbar.
+  Diese Funktion macht daraus fachlich nuetzlichere Merkmale.
+
+  Innerer Aufbau:
+
+  Block A: Gesamtgroesse lesen
+    bbox_diag wird als Massstab verwendet.
+
+  Block B: Rauschen definieren
+    geometry_noise_floor = sehr kleine Grenze.
+    Alles darunter kann Importrest sein.
+
+  Block C: Effektive Kanten bauen
+    Extrem winzige Kanten werden von den "effektiven" Kanten getrennt.
+
+  Block D: Degenerierte Kanten zaehlen
+    Wie viele Kanten liegen unterhalb der noise_floor?
+
+  Block E: Effektive Kantenstatistik schreiben
+    add_distribution(row, "effective_edge_length", ...)
+
+  Block F: Effektive Flaechen bauen
+    Flaechen unterhalb noise_floor^2 werden herausgefiltert.
+
+  Block G: Kleine Feature-Groesse schaetzen
+    Es werden mehrere Kandidaten verglichen:
+    - kleine Kanten
+    - kleine Flaechen als Wurzel der Flaeche
+    - kleine Kreisradien
+    - kleine Zylinderradien
+    Der kleinste sinnvolle Kandidat wird genommen.
+
+  Block H: Kleine Features relativ zur Gesamtgroesse berechnen
+    small_feature_ratio_to_bbox = small_feature_size / bbox_diag
+
+  Block I: Kleine Kanten zaehlen
+    Zum Beispiel:
+    Wie viele Kanten sind kleiner als 0.5 Prozent der Bauteildiagonale?
+
+  Block J: Kleine Flaechen zaehlen
+    Aehnliche Idee, aber mit Flaechen.
+
+  Block K: Gekruemmte Geometrie zaehlen
+    Kreise, Zylinder, B-Splines usw. werden zusammengefasst.
+
+  Block L: curved_entity_ratio berechnen
+    Anteil gekruemmter Elemente.
+
+  Block M: add_parameter_hints(row) aufrufen
+
+  Input:
+  row, Kantenlaengen, Flaechengroessen.
+
+  Output:
+  Kein return. row wird erweitert.
+
+  Fachlicher Kern:
+  Diese Funktion versucht, aus CAD-Rohmessungen "Meshing-relevante Hinweise"
+  zu machen.
+
+
+add_parameter_hints(row)
+  Kontext:
+  Wird von add_common_derived_features() aufgerufen.
+
+  Warum existiert sie?
+  Sie uebersetzt Geometrie-Indikatoren in grobe Start-Hinweise.
+
+  Innerer Aufbau:
+
+  Block A: Wichtige Werte lesen
+    small_feature, small_ratio, small_edge_ratio, curved_count,
+    face_aspect_p95, bbox_aspect usw.
+
+  Block B: Toleranz-Startwert bestimmen
+    Wenn kleine Features bekannt sind:
+      suggested_small_feature_tolerance_start = 25 Prozent der kleinen Feature-Groesse
+    Sonst:
+      fallback aus Bauteilgroesse.
+
+  Block C: Notizen sammeln
+    Die Funktion baut einen Text in suggestion_notes.
+
+  Block D: detection_mode_hint waehlen
+    Entscheidung nach einfachen Regeln:
+    - sehr kleine Features und Kruemmung -> small_features_plus_curvature
+    - sehr kleine Features -> small_features
+    - B-Splines -> curvature_or_nurbs
+    - Zylinder/Kreise -> holes_cylinders
+    - sonst -> standard
+
+  Block E: minimum aspect ratio Startwert bestimmen
+    Sehr schlanke Geometrien bekommen kleineren Startwert.
+
+  Input:
+  row.
+
+  Output:
+  Kein return. row bekommt suggested_*-Spalten.
+
+  Wichtig:
+  Diese Funktion entscheidet nicht final ueber Mesh-Parameter.
+  Sie erzeugt nur Start-Hinweise.
+
+
+analyze_file(step_path, freecad_lib=None, verbose=False)
+  Kontext:
+  Wird in main() fuer jede STEP-Datei aufgerufen.
+
+  Warum existiert sie?
+  Sie ist die Sicherheitsverpackung um analyze_with_freecad().
+
+  Aufbau:
+  1. try:
+       analyze_with_freecad(...) aufrufen.
+  2. except:
+       Fehlerzeile bauen.
+  3. Bei verbose zusaetzlich traceback speichern.
+
+  Input:
+  STEP-Datei und Optionen.
+
+  Output:
+  row mit status ok oder error.
+
+  Fachlicher Nutzen:
+  Eine kaputte STEP-Datei stoppt nicht den ganzen Batch.
+
+
+natural_key(path)
+  Kontext:
+  Wird von find_step_files() benutzt.
+
+  Warum existiert sie?
+  Fuer eine menschliche Sortierung von Dateinamen.
+
+  Aufbau:
+  1. Dateiname in Text- und Zahlenstuecke zerlegen.
+  2. Zahlen als echte Zahlen behandeln.
+  3. Liste als Sortierschluessel zurueckgeben.
+
+  Input:
+  Pfad.
+
+  Output:
+  Sortierschluessel.
+
+
+find_step_files(input_path, recursive=False)
+  Kontext:
+  Wird in main() direkt nach parse_args() aufgerufen.
+
+  Warum existiert sie?
+  Das Skript muss wissen, welche STEP-Dateien verarbeitet werden sollen.
+
+  Aufbau:
+  1. input_path zu einem absoluten Pfad machen.
+  2. Wenn es eine Datei ist:
+     pruefen, ob .step oder .stp.
+  3. Wenn es ein Ordner ist:
+     mit glob nach STEP/STP suchen.
+  4. Je nach recursive nur direkt oder auch in Unterordnern suchen.
+  5. Mit natural_key sortieren.
+
+  Input:
+  Datei oder Ordner.
+
+  Output:
+  Liste von STEP-Dateien.
+
+
+write_csv(rows, csv_path)
+  Kontext:
+  Wird in main() nach allen Analysen aufgerufen.
+
+  Warum existiert sie?
+  Die gesammelten row-Daten muessen als Tabelle gespeichert werden.
+
+  Aufbau:
+  1. Leere fieldnames-Liste anlegen.
+  2. PRIORITY_COLUMNS vorne eintragen, wenn sie in rows vorkommen.
+  3. Alle weiteren Spalten aus allen rows sammeln.
+  4. Weitere Spalten alphabetisch sortieren.
+  5. CSV-Datei oeffnen.
+  6. Header schreiben.
+  7. Jede row schreiben.
+
+  Input:
+  rows = alle Ergebniszeilen.
+  csv_path = Zielpfad.
+
+  Output:
+  CSV-Datei auf der Festplatte.
+
+
+main()
+  Kontext:
+  Hauptfunktion. Wird vom Einschaltblock ganz unten gestartet.
+
+  Warum existiert sie?
+  Sie verbindet alle Einzelfunktionen zum Gesamtprogramm.
+
+  Innerer Aufbau:
+
+  Block A: Argumente lesen
+    args = parse_args()
+
+  Block B: Pfade vorbereiten
+    input_path und output_path festlegen.
+
+  Block C: Output-Ordner erstellen
+    output_path.mkdir(...)
+
+  Block D: STEP-Dateien suchen
+    step_files = find_step_files(...)
+
+  Block E: Abbruch bei leerem Input
+    Wenn keine STEP-Dateien gefunden werden, Rueckgabewert 2.
+
+  Block F: Jede Datei analysieren
+    for i, step_file in enumerate(...):
+      Fortschritt ausgeben.
+      analyze_file(...) aufrufen.
+      row in rows speichern.
+
+  Block G: Optional JSON pro Datei schreiben
+    Nur wenn --json-per-file gesetzt ist.
+
+  Block H: Gemeinsame CSV schreiben
+    write_csv(rows, csv_path)
+
+  Block I: Gemeinsame JSON schreiben
+    json.dump(rows, ...)
+
+  Block J: Zusammenfassung ausgeben
+    Anzahl Dateien, Anzahl ok, Backend-Verteilung.
+
+  Block K: Rueckgabecode setzen
+    0 wenn alle ok.
+    1 wenn mindestens eine Datei Fehler hatte.
+
+  Input:
+  Kommandozeilenargumente.
+
+  Output:
+  Ergebnisdateien und Konsolentext.
+
+
+41. Wie liest man den Code am besten?
+-------------------------------------
+Wenn du das Skript verstehen willst, lies es nicht von oben nach unten wie einen Roman.
+Lies es in dieser Reihenfolge:
+
+1. main()
+   Verstehen, was der Gesamtprozess ist.
+
+2. find_step_files()
+   Verstehen, wo die Dateien herkommen.
+
+3. analyze_file()
+   Verstehen, wie Fehler abgefangen werden.
+
+4. analyze_with_freecad()
+   Verstehen, wo die echten Messwerte entstehen.
+
+5. add_common_derived_features()
+   Verstehen, wie aus Rohmessungen ML-Features werden.
+
+6. add_parameter_hints()
+   Verstehen, wie grobe Hinweise entstehen.
+
+7. write_csv()
+   Verstehen, wie die Tabelle geschrieben wird.
+
+Die kleinen Hilfsfunktionen wie finite_number, clean_values und percentile liest
+man danach. Sie sind Werkzeuge, die den Hauptfunktionen helfen.
+
+
+42. Welche Funktionen sind fachlich wichtig, welche nur technisch?
+------------------------------------------------------------------
+Fachlich besonders wichtig:
+- analyze_with_freecad
+- add_common_derived_features
+- add_parameter_hints
+
+Technisch wichtig:
+- parse_args
+- find_step_files
+- write_csv
+- analyze_file
+
+Kleine Hilfsfunktionen:
+- finite_number
+- clean_values
+- percentile
+- add_distribution
+- get_num
+- get_count
+- sum_counts
+- sum_freecad_type_counts
+- natural_key
+- maybe_add_freecad_path
+- import_freecad
+- safe_attr_float
+- curve_radius
+- face_bbox_aspect
+
+Wenn du nur die Logik verstehen willst:
+Starte bei den fachlich wichtigen Funktionen.
+
+Wenn du den Ablauf verstehen willst:
+Starte bei main().
+
+
+43. Beispiel: Was passiert konkret mit B5680.step?
+-------------------------------------------------
+Angenommen main() findet die Datei B5680.step.
+
+1. main()
+   sagt:
+   "Ich analysiere jetzt Datei 1 von N: B5680.step"
+
+2. analyze_file(B5680.step)
+   startet eine geschuetzte Analyse.
+
+3. analyze_with_freecad(B5680.step)
+   oeffnet die Datei mit FreeCAD.
+
+4. FreeCAD liefert shape.
+   shape ist die komplette CAD-Form.
+
+5. Das Skript misst:
+   - Bounding Box
+   - Anzahl Flaechen
+   - Anzahl Kanten
+   - Volumen
+   - Oberflaeche
+
+6. Das Skript geht alle Kanten durch:
+   - edge.Length lesen
+   - edge.Curve-Typ zaehlen
+   - Radius suchen
+
+7. Das Skript geht alle Flaechen durch:
+   - face.Area lesen
+   - face.BoundBox fuer Aspect-Wert nutzen
+   - face.Surface-Typ zaehlen
+   - Radius suchen
+
+8. add_distribution() erzeugt Statistikspalten.
+
+9. add_common_derived_features() berechnet:
+   - effective_edge_length_*
+   - small_feature_*
+   - small_edge_*
+   - curved_entity_*
+
+10. add_parameter_hints() erzeugt:
+    - suggested_small_feature_tolerance_start
+    - suggested_detection_mode_hint
+    - suggested_min_aspect_ratio_start
+    - suggestion_notes
+
+11. analyze_with_freecad() gibt row zurueck.
+
+12. analyze_file() gibt row an main() zurueck.
+
+13. main() speichert row in rows.
+
+14. Am Ende schreibt write_csv() alle rows in step_geometry_features.csv.
+
+
+44. Unterschied zwischen Rohfeature und abgeleitetem Feature
+------------------------------------------------------------
+Rohfeature:
+  Kommt direkt aus FreeCAD.
+
+Beispiele:
+- edge.Length
+- face.Area
+- shape.Volume
+- shape.BoundBox
+- Anzahl shape.Faces
+
+Abgeleitetes Feature:
+  Wird aus Rohfeatures berechnet.
+
+Beispiele:
+- edge_length_p05
+- bbox_aspect_ratio
+- small_feature_ratio_to_bbox
+- curved_entity_ratio
+- suggested_detection_mode_hint
+
+Warum beides?
+Rohfeatures sind die Messdaten.
+Abgeleitete Features sind interpretierbarer fuer ML und Analyse.
+
+
+45. Warum gibt es so viele kleine Funktionen?
+---------------------------------------------
+Das Skript koennte theoretisch alles in eine riesige Funktion schreiben.
+Das waere aber schwer zu lesen.
+
+Viele kleine Funktionen helfen, weil:
+- jede Funktion eine klarere Aufgabe hat
+- Fehler leichter auffindbar sind
+- derselbe Schritt wiederverwendet werden kann
+- die Hauptlogik uebersichtlicher bleibt
+
+Beispiel:
+add_distribution() wird fuer Kanten, Flaechen und Radien genutzt.
+Ohne diese Funktion muesste der gleiche Statistikcode mehrfach im Skript stehen.
+
+
+46. Begriffe aus dem Code einfach uebersetzt
+--------------------------------------------
+row
+  Eine Ergebniszeile.
+
+rows
+  Alle Ergebniszeilen.
+
+shape
+  Die komplette CAD-Geometrie, nachdem FreeCAD die STEP-Datei gelesen hat.
+
+edge
+  Eine Kante der Geometrie.
+
+face
+  Eine Flaeche der Geometrie.
+
+curve
+  Mathematische Beschreibung einer Kante.
+
+surface
+  Mathematische Beschreibung einer Flaeche.
+
+Counter
+  Ein Zaehler fuer Typen.
+  Beispiel: Wie oft kommt Cylinder vor?
+
+prefix
+  Anfang eines Spaltennamens.
+  Beispiel: prefix="edge_length" erzeugt edge_length_min, edge_length_max usw.
+
+None
+  Kein Wert vorhanden.
+
+try / except
+  Sicherheitsblock:
+  "Versuche das. Wenn es schiefgeht, stuerze nicht ab, sondern behandle den Fehler."
+
+for
+  Schleife:
+  "Mache das fuer jedes Element."
+
+if
+  Bedingung:
+  "Wenn das gilt, dann mache diesen Block."
+
+
+47. Prueffrage zum Selbstverstaendnis
+-------------------------------------
+Wenn du den Aufbau verstanden hast, solltest du diese Fragen beantworten koennen:
+
+1. Welche Funktion startet das Skript?
+   Antwort: main().
+
+2. Welche Funktion analysiert eine einzelne STEP-Datei fachlich?
+   Antwort: analyze_with_freecad().
+
+3. Welche Funktion schuetzt vor Absturz bei kaputten Dateien?
+   Antwort: analyze_file().
+
+4. Welche Funktion schreibt die CSV?
+   Antwort: write_csv().
+
+5. Welche Datenstruktur wird zu einer CSV-Zeile?
+   Antwort: row.
+
+6. Welche Funktion berechnet kleine Features und curved_entity_ratio?
+   Antwort: add_common_derived_features().
+
+7. Welche Funktion erzeugt Start-Hinweise?
+   Antwort: add_parameter_hints().

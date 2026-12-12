@@ -1,0 +1,80 @@
+{
+  "files_in_exact_duplicate_groups": 16,
+  "groups": 7,
+  "groups_crossing_folds": 6,
+  "details": [
+    {
+      "files": [
+        "b6456.step",
+        "b6471.step"
+      ],
+      "outer_folds": [
+        3,
+        10
+      ]
+    },
+    {
+      "files": [
+        "b6460.step",
+        "b6475.step"
+      ],
+      "outer_folds": [
+        7,
+        10
+      ]
+    },
+    {
+      "files": [
+        "b6457.step",
+        "b6472.step",
+        "b6483.step"
+      ],
+      "outer_folds": [
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "files": [
+        "b6223.step",
+        "b6224.step"
+      ],
+      "outer_folds": [
+        5,
+        10
+      ]
+    },
+    {
+      "files": [
+        "b6452.step",
+        "b6467.step",
+        "b6478.step"
+      ],
+      "outer_folds": [
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "files": [
+        "b6003.step",
+        "b6121.step"
+      ],
+      "outer_folds": [
+        5
+      ]
+    },
+    {
+      "files": [
+        "b6228.step",
+        "b6242.step"
+      ],
+      "outer_folds": [
+        4,
+        10
+      ]
+    }
+  ]
+}

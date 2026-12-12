@@ -1,0 +1,172 @@
+SPALTENREIHENFOLGE EINER ROW AUS analyze_step_features.py
+=========================================================
+
+Diese Datei zeigt die Spalten/Felder einer Ergebniszeile ("row") aus
+analyze_step_features.py in der Reihenfolge, in der sie in der aktuellen
+step_geometry_features.csv stehen.
+
+Quelle:
+C:\Users\Lenovo\Desktop\DrQ_upload_ready\step_geometry_features_drq_subset_B5680_B5719_complete_ok.csv
+
+Wichtig:
+Das Skript schreibt zuerst die PRIORITY_COLUMNS, sofern sie in den Daten
+vorhanden sind. Danach kommen alle weiteren Spalten alphabetisch sortiert.
+
+Hinweis zu entity_count:
+entity_count steht zwar in PRIORITY_COLUMNS an Position 6, wird in der aktuellen
+FreeCAD-only Analyse aber nicht erzeugt. Deshalb taucht entity_count in dieser
+konkreten CSV/row nicht auf.
+
+
+ALLE SPALTEN IN DER AKTUELLEN ROW-REIHENFOLGE
+---------------------------------------------
+
+001. file
+002. status
+003. backend
+004. error
+005. file_size_bytes
+006. bbox_dx
+007. bbox_dy
+008. bbox_dz
+009. bbox_diag
+010. bbox_aspect_ratio
+011. solid_count
+012. shell_count
+013. face_count
+014. edge_count
+015. vertex_count
+016. edge_length_count
+017. edge_length_min
+018. edge_length_p01
+019. edge_length_p05
+020. edge_length_p10
+021. edge_length_median
+022. edge_length_p90
+023. edge_length_max
+024. geometry_noise_floor
+025. degenerate_edge_count_lt_noise_floor
+026. degenerate_edge_ratio_lt_noise_floor
+027. effective_edge_length_count
+028. effective_edge_length_min
+029. effective_edge_length_p01
+030. effective_edge_length_p05
+031. effective_edge_length_p10
+032. effective_edge_length_median
+033. effective_edge_length_p90
+034. effective_edge_length_max
+035. face_area_count
+036. face_area_min
+037. face_area_p01
+038. face_area_p05
+039. face_area_p10
+040. face_area_median
+041. face_area_p90
+042. face_area_max
+043. face_aspect_proxy_count
+044. face_aspect_proxy_p90
+045. face_aspect_proxy_p95
+046. face_aspect_proxy_max
+047. circle_radius_count
+048. circle_radius_min
+049. circle_radius_p05
+050. circle_radius_median
+051. circle_radius_max
+052. cylinder_radius_count
+053. cylinder_radius_min
+054. cylinder_radius_p05
+055. cylinder_radius_median
+056. cylinder_radius_max
+057. small_feature_size_estimate
+058. small_feature_ratio_to_bbox
+059. small_edge_count_lt_0_001_bbox
+060. small_edge_ratio_lt_0_001_bbox
+061. small_edge_count_lt_0_005_bbox
+062. small_edge_ratio_lt_0_005_bbox
+063. small_face_count_lt_0_0001_bbox_area
+064. small_face_ratio_lt_0_0001_bbox_area
+065. curved_entity_count
+066. curved_entity_ratio
+067. suggested_small_feature_tolerance_start
+068. suggested_detection_mode_hint
+069. suggested_min_aspect_ratio_start
+070. suggestion_notes
+071. bbox_max_x
+072. bbox_max_y
+073. bbox_max_z
+074. bbox_min_x
+075. bbox_min_y
+076. bbox_min_z
+077. circle_radius_mean
+078. circle_radius_p01
+079. circle_radius_p10
+080. circle_radius_p90
+081. circle_radius_p95
+082. circle_radius_p99
+083. cylinder_radius_mean
+084. cylinder_radius_p01
+085. cylinder_radius_p10
+086. cylinder_radius_p90
+087. cylinder_radius_p95
+088. cylinder_radius_p99
+089. edge_length_mean
+090. edge_length_p95
+091. edge_length_p99
+092. effective_edge_length_mean
+093. effective_edge_length_p95
+094. effective_edge_length_p99
+095. effective_face_area_count
+096. effective_face_area_max
+097. effective_face_area_mean
+098. effective_face_area_median
+099. effective_face_area_min
+100. effective_face_area_p01
+101. effective_face_area_p05
+102. effective_face_area_p10
+103. effective_face_area_p90
+104. effective_face_area_p95
+105. effective_face_area_p99
+106. face_area_mean
+107. face_area_p95
+108. face_area_p99
+109. face_aspect_proxy_mean
+110. face_aspect_proxy_median
+111. face_aspect_proxy_min
+112. face_aspect_proxy_p01
+113. face_aspect_proxy_p05
+114. face_aspect_proxy_p10
+115. face_aspect_proxy_p99
+116. freecad_curve_bsplinecurve_count
+117. freecad_curve_circle_count
+118. freecad_curve_ellipse_count
+119. freecad_curve_line_count
+120. freecad_surface_bsplinesurface_count
+121. freecad_surface_cone_count
+122. freecad_surface_cylinder_count
+123. freecad_surface_plane_count
+124. freecad_surface_toroid_count
+125. surface_area
+126. volume
+
+
+REIHENFOLGE NACH SKRIPT-LOGIK
+-----------------------------
+
+Die Funktion write_csv(rows, csv_path) bestimmt die Reihenfolge so:
+
+1. Sie schaut in PRIORITY_COLUMNS.
+2. Jede PRIORITY_COLUMNS-Spalte, die in mindestens einer row vorkommt, kommt
+   zuerst in die CSV.
+3. Danach sammelt sie alle restlichen Keys aus allen rows.
+4. Diese restlichen Keys werden alphabetisch sortiert.
+5. Dann schreibt sie die CSV.
+
+Das bedeutet:
+Die genaue Spaltenzahl kann sich leicht aendern, wenn in einem neuen STEP-Set
+andere FreeCAD-Typen vorkommen.
+
+Beispiel:
+Wenn eine neue Geometrie eine andere Oberflaechenart hat, kann zusaetzlich eine
+Spalte wie freecad_surface_sphere_count auftauchen. Diese wuerde dann im
+alphabetisch sortierten Zusatzbereich landen.
+

@@ -1,0 +1,5 @@
+{
+  "sample_size": 1200,
+  "max_error": 6.328271240363392e-15,
+  "scope": "descriptive final full-data model, not held-out performance"
+}

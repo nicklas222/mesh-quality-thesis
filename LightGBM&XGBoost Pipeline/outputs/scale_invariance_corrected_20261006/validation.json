@@ -1,0 +1,120 @@
+{
+  "numeric_validation": "passed",
+  "visual_validation": "passed",
+  "data_sha256": "c8d1699d3cb230f92f6f55003a7eff3de262914e115162bf3021476b5096a6f3",
+  "rows": 4500,
+  "step_files": 500,
+  "inputs": 80,
+  "studies": 22,
+  "trials": 1222,
+  "figure_count": 37,
+  "new_feature_descriptive_importance": {
+    "min_quality": {
+      "gain_rank": 5,
+      "gain_share": 0.036250641899093314,
+      "mean_abs_shap_rank": 11,
+      "mean_abs_shap": 0.0025401404252251
+    },
+    "avg_quality": {
+      "gain_rank": 6,
+      "gain_share": 0.03351495619054843,
+      "mean_abs_shap_rank": 7,
+      "mean_abs_shap": 0.0024444419751479
+    }
+  },
+  "fold_grouping": "STEP filename; form identity not established",
+  "cad_reimported": false,
+  "historical_artifacts_unchanged": true,
+  "thesis_unchanged": true,
+  "duplicate_descriptor_groups": {
+    "files_in_exact_duplicate_groups": 16,
+    "groups": 7,
+    "groups_crossing_folds": 6,
+    "details": [
+      {
+        "files": [
+          "b6456.step",
+          "b6471.step"
+        ],
+        "outer_folds": [
+          3,
+          10
+        ]
+      },
+      {
+        "files": [
+          "b6460.step",
+          "b6475.step"
+        ],
+        "outer_folds": [
+          7,
+          10
+        ]
+      },
+      {
+        "files": [
+          "b6457.step",
+          "b6472.step",
+          "b6483.step"
+        ],
+        "outer_folds": [
+          2,
+          6,
+          10
+        ]
+      },
+      {
+        "files": [
+          "b6223.step",
+          "b6224.step"
+        ],
+        "outer_folds": [
+          5,
+          10
+        ]
+      },
+      {
+        "files": [
+          "b6452.step",
+          "b6467.step",
+          "b6478.step"
+        ],
+        "outer_folds": [
+          5,
+          8,
+          9
+        ]
+      },
+      {
+        "files": [
+          "b6003.step",
+          "b6121.step"
+        ],
+        "outer_folds": [
+          5
+        ]
+      },
+      {
+        "files": [
+          "b6228.step",
+          "b6242.step"
+        ],
+        "outer_folds": [
+          4,
+          10
+        ]
+      }
+    ]
+  },
+  "new_feature_interpretation": "Descriptive importance is not proof of nesting or incremental predictive benefit.",
+  "visual_review": {
+    "pdfs_rendered_with_poppler": 37,
+    "all_contact_sheets_reviewed": 7,
+    "repaired_layouts": [
+      "shap_setting_preference_min_quality",
+      "shap_setting_preference_avg_quality",
+      "optuna_fair_nested_oof_metrics"
+    ],
+    "repaired_plots_reviewed_at_full_size": true
+  }
+}

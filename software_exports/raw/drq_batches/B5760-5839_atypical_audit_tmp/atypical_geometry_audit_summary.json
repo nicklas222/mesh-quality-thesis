@@ -1,0 +1,17 @@
+{
+  "expected_rows_per_file": 9,
+  "geometries_total": 68,
+  "geometries_with_flags": 24,
+  "thresholds": {
+    "best_min_q10": 0.10489848839983906,
+    "best_avg_q10": 0.5979761380084786,
+    "runtime_max_q95": 28.938759589195232,
+    "nodes_max_q95": 40496.79999999998,
+    "face_aspect_max_q95": 3477708.7429264444,
+    "face_aspect_p95_q95": 14167.492934674083,
+    "small_feature_ratio_q05": 0.00250759145666238,
+    "edge_length_min_q05": 1.314760870977968e-14,
+    "curved_entity_ratio_q95": 0.9066361556064073
+  },
+  "audit_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\B5760-5839_atypical_audit_tmp\\atypical_geometry_audit.csv"
+}

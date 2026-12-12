@@ -1,0 +1,118 @@
+{
+  "critical_audit_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\B5920-5999critical_geometry_audit.csv",
+  "thresholds": {
+    "best_min_q10": 0.09193641063549975,
+    "best_avg_q10": 0.5934303436061875,
+    "runtime_max_q95": 110.76276357173916,
+    "nodes_max_q95": 152220.95,
+    "face_aspect_max_q95": 228.55989719295073,
+    "face_aspect_p95_q95": 188.41099890112127,
+    "small_feature_ratio_q05": 0.00455449320376729,
+    "edge_length_min_q05": 0.22117200815889215,
+    "curved_entity_ratio_q95": 0.9288177339901478
+  },
+  "geometries_total": 59,
+  "geometries_with_flags": 25,
+  "top10": [
+    {
+      "file": "B5954.step",
+      "suspicion_score": 8,
+      "suspicion_flags": "high_failure_rate=1.00; low_ok_rows=0; curved_entity_ratio_top5pct",
+      "ok_rows": 0,
+      "failed_rows": 9,
+      "failure_rate": 1.0,
+      "min_quality_max": NaN,
+      "avg_quality_max": NaN
+    },
+    {
+      "file": "B5989.step",
+      "suspicion_score": 8,
+      "suspicion_flags": "high_failure_rate=1.00; low_ok_rows=0; curved_entity_ratio_top5pct",
+      "ok_rows": 0,
+      "failed_rows": 9,
+      "failure_rate": 1.0,
+      "min_quality_max": NaN,
+      "avg_quality_max": NaN
+    },
+    {
+      "file": "B5961.step",
+      "suspicion_score": 8,
+      "suspicion_flags": "best_min_quality_bottom10pct; best_avg_quality_bottom10pct; runtime_max_top5pct; num_nodes_max_top5pct",
+      "ok_rows": 9,
+      "failed_rows": 0,
+      "failure_rate": 0.0,
+      "min_quality_max": 0.0183133270248555,
+      "avg_quality_max": 0.1404788927893065
+    },
+    {
+      "file": "B5935.step",
+      "suspicion_score": 7,
+      "suspicion_flags": "high_failure_rate=1.00; low_ok_rows=0; small_feature_ratio_bottom5pct",
+      "ok_rows": 0,
+      "failed_rows": 9,
+      "failure_rate": 1.0,
+      "min_quality_max": NaN,
+      "avg_quality_max": NaN
+    },
+    {
+      "file": "B5920.step",
+      "suspicion_score": 7,
+      "suspicion_flags": "best_min_quality_bottom10pct; face_aspect_max_top5pct; face_aspect_p95_top5pct; small_feature_ratio_bottom5pct",
+      "ok_rows": 9,
+      "failed_rows": 0,
+      "failure_rate": 0.0,
+      "min_quality_max": 0.0285935834629221,
+      "avg_quality_max": 0.6153324479076046
+    },
+    {
+      "file": "B5942.step",
+      "suspicion_score": 7,
+      "suspicion_flags": "best_min_quality_bottom10pct; runtime_max_top5pct; num_nodes_max_top5pct; small_feature_ratio_bottom5pct",
+      "ok_rows": 9,
+      "failed_rows": 0,
+      "failure_rate": 0.0,
+      "min_quality_max": 0.0900930960122423,
+      "avg_quality_max": 0.5935729806240925
+    },
+    {
+      "file": "B5926.step",
+      "suspicion_score": 6,
+      "suspicion_flags": "high_failure_rate=1.00; low_ok_rows=0",
+      "ok_rows": 0,
+      "failed_rows": 9,
+      "failure_rate": 1.0,
+      "min_quality_max": NaN,
+      "avg_quality_max": NaN
+    },
+    {
+      "file": "B5936.step",
+      "suspicion_score": 6,
+      "suspicion_flags": "high_failure_rate=1.00; low_ok_rows=0",
+      "ok_rows": 0,
+      "failed_rows": 9,
+      "failure_rate": 1.0,
+      "min_quality_max": NaN,
+      "avg_quality_max": NaN
+    },
+    {
+      "file": "B5951.step",
+      "suspicion_score": 6,
+      "suspicion_flags": "high_failure_rate=1.00; low_ok_rows=0",
+      "ok_rows": 0,
+      "failed_rows": 9,
+      "failure_rate": 1.0,
+      "min_quality_max": NaN,
+      "avg_quality_max": NaN
+    },
+    {
+      "file": "B5957.step",
+      "suspicion_score": 6,
+      "suspicion_flags": "high_failure_rate=1.00; low_ok_rows=0",
+      "ok_rows": 0,
+      "failed_rows": 9,
+      "failure_rate": 1.0,
+      "min_quality_max": NaN,
+      "avg_quality_max": NaN
+    }
+  ]
+}

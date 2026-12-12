@@ -1,0 +1,617 @@
+{
+  "definition": "L(n)=1-R2(n); x=n/50",
+  "observed_sizes": [
+    50,
+    75,
+    100,
+    150,
+    200,
+    300,
+    400,
+    450
+  ],
+  "families": {
+    "Power": "c+a*x^(-b)",
+    "Exponential": "c+a*exp(-(x-1)/tau)",
+    "Logarithmic": "a+b*log(x)",
+    "VAP3": "exp(a+b/x+c*log(x))",
+    "Constant": "c"
+  },
+  "parameter_order": {
+    "Power": [
+      "c",
+      "a",
+      "b"
+    ],
+    "Exponential": [
+      "c",
+      "a",
+      "tau"
+    ],
+    "Logarithmic": [
+      "a",
+      "b"
+    ],
+    "VAP3": [
+      "a",
+      "b",
+      "c"
+    ],
+    "Constant": [
+      "c"
+    ]
+  },
+  "validation_curves": [
+    {
+      "target": "min_quality",
+      "model": "Power",
+      "parameters": [
+        8.319215493844527e-19,
+        0.8740029815602869,
+        0.22165955923909125
+      ],
+      "anchor_r2_rmse": 0.0137386865773696,
+      "forward_r2_rmse": 0.0233286578580962,
+      "forward_gain_rmse": 0.0209180675266516,
+      "boundary": "c at lower bound"
+    },
+    {
+      "target": "min_quality",
+      "model": "Exponential",
+      "parameters": [
+        0.5167691043730517,
+        0.34450720030279586,
+        2.917071130759558
+      ],
+      "anchor_r2_rmse": 0.0099012633048395,
+      "forward_r2_rmse": 0.0238404190181501,
+      "forward_gain_rmse": 0.0217940090007943,
+      "boundary": null
+    },
+    {
+      "target": "min_quality",
+      "model": "Logarithmic",
+      "parameters": [
+        0.8619167610741753,
+        -0.15226571218094032
+      ],
+      "anchor_r2_rmse": 0.0136617655124731,
+      "forward_r2_rmse": 0.024428837666392,
+      "forward_gain_rmse": 0.0222297833311953,
+      "boundary": null
+    },
+    {
+      "target": "min_quality",
+      "model": "VAP3",
+      "parameters": [
+        -0.05180237911362885,
+        -0.09440290390395455,
+        -0.25987035358794974
+      ],
+      "anchor_r2_rmse": 0.0124067471964895,
+      "forward_r2_rmse": 0.024008686155082,
+      "forward_gain_rmse": 0.0214515253205428,
+      "boundary": null
+    },
+    {
+      "target": "min_quality",
+      "model": "Constant",
+      "parameters": [
+        0.6782092351630582
+      ],
+      "anchor_r2_rmse": 0.1148986915945055,
+      "forward_r2_rmse": 0.1724222860886767,
+      "forward_gain_rmse": 0.0470278821606646,
+      "boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "Power",
+      "parameters": [
+        2.855835669860744e-16,
+        0.725269090035804,
+        0.5264045528730976
+      ],
+      "anchor_r2_rmse": 0.0218665813918222,
+      "forward_r2_rmse": 0.0256843594988879,
+      "forward_gain_rmse": 0.0104776662548219,
+      "boundary": "c at lower bound"
+    },
+    {
+      "target": "avg_quality",
+      "model": "Exponential",
+      "parameters": [
+        0.19984449522847325,
+        0.49765577653661,
+        2.4632523966540933
+      ],
+      "anchor_r2_rmse": 0.007566787360095,
+      "forward_r2_rmse": 0.0162849807488588,
+      "forward_gain_rmse": 0.0147726949216243,
+      "boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "Logarithmic",
+      "parameters": [
+        0.6857634857895858,
+        -0.2248184562369511
+      ],
+      "anchor_r2_rmse": 0.0206765570379187,
+      "forward_r2_rmse": 0.0390313884711421,
+      "forward_gain_rmse": 0.0280572294980203,
+      "boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "VAP3",
+      "parameters": [
+        0.11648805047987558,
+        -0.4774306082208751,
+        -0.7442645873276653
+      ],
+      "anchor_r2_rmse": 0.0112357901767182,
+      "forward_r2_rmse": 0.0177642280670843,
+      "forward_gain_rmse": 0.0131494500699334,
+      "boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "Constant",
+      "parameters": [
+        0.41452157726740674
+      ],
+      "anchor_r2_rmse": 0.1697073109005669,
+      "forward_r2_rmse": 0.2421026671695883,
+      "forward_gain_rmse": 0.0504500834267507,
+      "boundary": null
+    }
+  ],
+  "convergence_diagnostics": [
+    {
+      "target": "min_quality",
+      "model": "Power",
+      "normalization": "Standard R2",
+      "validation_parameters": [
+        8.319215493844527e-19,
+        0.8740029815602869,
+        0.22165955923909125
+      ],
+      "training_parameters": [
+        0.9365629353910258,
+        -0.9085963260807495,
+        0.020000000000000035
+      ],
+      "intersection_n": null,
+      "r2_at_intersection": null,
+      "gap_450": 0.469996955814873,
+      "gap_2000": 0.2932468928914608,
+      "within_002": null,
+      "within_005": null,
+      "training_boundary": "shape parameter at lower bound 0.02"
+    },
+    {
+      "target": "min_quality",
+      "model": "Power",
+      "normalization": "Common reference variance",
+      "validation_parameters": [
+        8.319215493844527e-19,
+        0.8740029815602869,
+        0.22165955923909125
+      ],
+      "training_parameters": [
+        0.9984978559413421,
+        -0.9728456011557046,
+        0.020000000000000025
+      ],
+      "intersection_n": null,
+      "r2_at_intersection": null,
+      "gap_450": 0.469549046266462,
+      "gap_2000": 0.290991727406203,
+      "within_002": null,
+      "within_005": null,
+      "training_boundary": "shape parameter at lower bound 0.02"
+    },
+    {
+      "target": "min_quality",
+      "model": "Exponential",
+      "normalization": "Standard R2",
+      "validation_parameters": [
+        0.5167691043730517,
+        0.34450720030279586,
+        2.917071130759558
+      ],
+      "training_parameters": [
+        1.0934205211328722,
+        -1.0612184330504884,
+        199.99999999999997
+      ],
+      "intersection_n": 6149.350385699665,
+      "r2_at_intersection": 0.4832308956269483,
+      "gap_450": 0.465145966903559,
+      "gap_2000": 0.2965564278255544,
+      "within_002": 5808.399407818691,
+      "within_005": 5317.8256021679,
+      "training_boundary": "shape parameter at upper bound"
+    },
+    {
+      "target": "min_quality",
+      "model": "Exponential",
+      "normalization": "Common reference variance",
+      "validation_parameters": [
+        0.5167691043730517,
+        0.34450720030279586,
+        2.917071130759558
+      ],
+      "training_parameters": [
+        1.1481084204996943,
+        -1.1176167924975593,
+        199.99999999999997
+      ],
+      "intersection_n": 5761.103718543918,
+      "r2_at_intersection": 0.4832308956269483,
+      "gap_450": 0.4646450156789993,
+      "gap_2000": 0.2882750532692835,
+      "within_002": 5449.231039808888,
+      "within_005": 4998.933897040361,
+      "training_boundary": "shape parameter at upper bound"
+    },
+    {
+      "target": "min_quality",
+      "model": "Logarithmic",
+      "normalization": "Standard R2",
+      "validation_parameters": [
+        0.8619167610741753,
+        -0.15226571218094032
+      ],
+      "training_parameters": [
+        0.02802517058794471,
+        0.017823291220841836
+      ],
+      "intersection_n": 6732.493513256508,
+      "r2_at_intersection": 0.8845929742268697,
+      "gap_450": 0.460167851877211,
+      "gap_2000": 0.2064537604666809,
+      "within_002": 5985.620953167628,
+      "within_005": 5017.751071979307,
+      "training_boundary": null
+    },
+    {
+      "target": "min_quality",
+      "model": "Logarithmic",
+      "normalization": "Common reference variance",
+      "validation_parameters": [
+        0.8619167610741753,
+        -0.15226571218094032
+      ],
+      "training_parameters": [
+        0.025724728802312934,
+        0.019075524517006188
+      ],
+      "intersection_n": 6583.331006088477,
+      "r2_at_intersection": 0.8811815015954142,
+      "gap_450": 0.4597168558879516,
+      "gap_2000": 0.2041348645743346,
+      "within_002": 5858.037887731949,
+      "within_005": 4917.132406750474,
+      "training_boundary": null
+    },
+    {
+      "target": "min_quality",
+      "model": "VAP3",
+      "normalization": "Standard R2",
+      "validation_parameters": [
+        -0.05180237911362885,
+        -0.09440290390395455,
+        -0.25987035358794974
+      ],
+      "training_parameters": [
+        -4.8101881427507704,
+        1.6039080486085926,
+        0.9366831557808801
+      ],
+      "intersection_n": 2595.2045861330303,
+      "r2_at_intersection": 0.6603883539087241,
+      "gap_450": 0.4546053393525813,
+      "gap_2000": 0.0946695754201525,
+      "within_002": 2464.982486461473,
+      "within_005": 2273.959591762616,
+      "training_boundary": null
+    },
+    {
+      "target": "min_quality",
+      "model": "VAP3",
+      "normalization": "Common reference variance",
+      "validation_parameters": [
+        -0.05180237911362885,
+        -0.09440290390395455,
+        -0.25987035358794974
+      ],
+      "training_parameters": [
+        -4.750343207521252,
+        1.459393650131966,
+        0.9166524903035272
+      ],
+      "intersection_n": 2645.5795125646823,
+      "r2_at_intersection": 0.6620691031815815,
+      "gap_450": 0.4546224220431134,
+      "gap_2000": 0.0993698897472136,
+      "within_002": 2510.3198478706186,
+      "within_005": 2312.2470083659496,
+      "training_boundary": null
+    },
+    {
+      "target": "min_quality",
+      "model": "Constant",
+      "normalization": "Standard R2",
+      "validation_parameters": [
+        0.6782092351630582
+      ],
+      "training_parameters": [
+        0.04952884785629329
+      ],
+      "intersection_n": null,
+      "r2_at_intersection": null,
+      "gap_450": 0.6286803873067649,
+      "gap_2000": 0.6286803873067649,
+      "within_002": null,
+      "within_005": null,
+      "training_boundary": null
+    },
+    {
+      "target": "min_quality",
+      "model": "Constant",
+      "normalization": "Common reference variance",
+      "validation_parameters": [
+        0.6782092351630582
+      ],
+      "training_parameters": [
+        0.048739216859294665
+      ],
+      "intersection_n": null,
+      "r2_at_intersection": null,
+      "gap_450": 0.6294700183037636,
+      "gap_2000": 0.6294700183037636,
+      "within_002": null,
+      "within_005": null,
+      "training_boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "Power",
+      "normalization": "Standard R2",
+      "validation_parameters": [
+        2.855835669860744e-16,
+        0.725269090035804,
+        0.5264045528730976
+      ],
+      "training_parameters": [
+        0.014333080770327059,
+        0.024968096065509784,
+        2.872500203562989
+      ],
+      "intersection_n": null,
+      "r2_at_intersection": null,
+      "gap_450": 0.2137511580578803,
+      "gap_2000": 0.0896984259961992,
+      "within_002": null,
+      "within_005": 4983.741610049269,
+      "training_boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "Power",
+      "normalization": "Common reference variance",
+      "validation_parameters": [
+        2.855835669860744e-16,
+        0.725269090035804,
+        0.5264045528730976
+      ],
+      "training_parameters": [
+        0.014328333914695193,
+        0.012221608402777999,
+        2.6409107226949664
+      ],
+      "intersection_n": null,
+      "r2_at_intersection": null,
+      "gap_450": 0.2137643256523191,
+      "gap_2000": 0.089703079082738,
+      "within_002": null,
+      "within_005": 4984.437444494646,
+      "training_boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "Exponential",
+      "normalization": "Standard R2",
+      "validation_parameters": [
+        0.19984449522847325,
+        0.49765577653661,
+        2.4632523966540933
+      ],
+      "training_parameters": [
+        0.014603327804090563,
+        0.024596729312908377,
+        0.45300681336419657
+      ],
+      "intersection_n": null,
+      "r2_at_intersection": null,
+      "gap_450": 0.2045810603664871,
+      "gap_2000": 0.1852412336252319,
+      "within_002": null,
+      "within_005": null,
+      "training_boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "Exponential",
+      "normalization": "Common reference variance",
+      "validation_parameters": [
+        0.19984449522847325,
+        0.49765577653661,
+        2.4632523966540933
+      ],
+      "training_parameters": [
+        0.014495170258931775,
+        0.011988999007839054,
+        0.4967847060615041
+      ],
+      "intersection_n": null,
+      "r2_at_intersection": null,
+      "gap_450": 0.204689217221607,
+      "gap_2000": 0.1853493911703907,
+      "within_002": null,
+      "within_005": null,
+      "training_boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "Logarithmic",
+      "normalization": "Standard R2",
+      "validation_parameters": [
+        0.6857634857895858,
+        -0.2248184562369511
+      ],
+      "training_parameters": [
+        0.02904095606062912,
+        -0.008258601198348094
+      ],
+      "intersection_n": 1037.4748683677476,
+      "r2_at_intersection": 0.996003433953554,
+      "gap_450": 0.1808918937737691,
+      "gap_2000": -0.1421406701088383,
+      "within_002": 945.951981503801,
+      "within_005": 823.5810596034494,
+      "training_boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "Logarithmic",
+      "normalization": "Common reference variance",
+      "validation_parameters": [
+        0.6857634857895858,
+        -0.2248184562369511
+      ],
+      "training_parameters": [
+        0.021743841783498575,
+        -0.004120783386340736
+      ],
+      "intersection_n": 1013.0822646311516,
+      "r2_at_intersection": 0.9906544815965416,
+      "gap_450": 0.1790972930578175,
+      "gap_2000": -0.1501074669432884,
+      "within_002": 925.3120224156734,
+      "within_005": 807.7062501349308,
+      "training_boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "VAP3",
+      "normalization": "Standard R2",
+      "validation_parameters": [
+        0.11648805047987558,
+        -0.4774306082208751,
+        -0.7442645873276653
+      ],
+      "training_parameters": [
+        -5.492267618507072,
+        2.253615627846068,
+        0.48108090826170097
+      ],
+      "intersection_n": 4749.7430842258,
+      "r2_at_intersection": 0.9622883742091448,
+      "gap_450": 0.1924303068082775,
+      "gap_2000": 0.0455938502944239,
+      "within_002": 3134.05387467572,
+      "within_005": 1867.3841492019092,
+      "training_boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "VAP3",
+      "normalization": "Common reference variance",
+      "validation_parameters": [
+        0.11648805047987558,
+        -0.4774306082208751,
+        -0.7442645873276653
+      ],
+      "training_parameters": [
+        -5.014736663297365,
+        1.38293841491876,
+        0.29769733099655665
+      ],
+      "intersection_n": 6791.713785901702,
+      "r2_at_intersection": 0.9710572149810136,
+      "gap_450": 0.1927637692651252,
+      "gap_2000": 0.0506838083266938,
+      "within_002": 3792.6576345860913,
+      "within_005": 2023.9585057923991,
+      "training_boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "Constant",
+      "normalization": "Standard R2",
+      "validation_parameters": [
+        0.41452157726740674
+      ],
+      "training_parameters": [
+        0.019077010981304654
+      ],
+      "intersection_n": null,
+      "r2_at_intersection": null,
+      "gap_450": 0.3954445662861021,
+      "gap_2000": 0.3954445662861021,
+      "within_002": null,
+      "within_005": null,
+      "training_boundary": null
+    },
+    {
+      "target": "avg_quality",
+      "model": "Constant",
+      "normalization": "Common reference variance",
+      "validation_parameters": [
+        0.41452157726740674
+      ],
+      "training_parameters": [
+        0.016772145202059996
+      ],
+      "intersection_n": null,
+      "r2_at_intersection": null,
+      "gap_450": 0.3977494320653467,
+      "gap_2000": 0.3977494320653467,
+      "within_002": null,
+      "within_005": null,
+      "training_boundary": null
+    }
+  ],
+  "common_limit_hypothesis": [
+    {
+      "target": "min_quality",
+      "parameters": [
+        0.12225414422638521,
+        0.7539771904900877,
+        0.7881947890616597,
+        0.2693671321752783,
+        0.23617310446410666
+      ],
+      "r2_limit": 0.8777458557736147,
+      "anchor_rmse": 0.0116709088033274,
+      "gap_2000": 0.3194572533919971
+    },
+    {
+      "target": "avg_quality",
+      "parameters": [
+        0.015605167532963463,
+        0.7106294303841716,
+        2.4504469500405995e-17,
+        0.54572532369438,
+        0.020000000000000007
+      ],
+      "r2_limit": 0.9843948324670364,
+      "anchor_rmse": 0.0162644045189093,
+      "gap_2000": 0.0949201645194283
+    }
+  ],
+  "forecast_status": "conditional extrapolation, not additional observed performance"
+}

@@ -1,0 +1,18 @@
+{
+  "geometries": 500,
+  "rows": 4500,
+  "geometry_descriptors": 123,
+  "predictors": 125,
+  "size_factor": [
+    0.5,
+    1,
+    2
+  ],
+  "maximum_refinement": [
+    5,
+    10,
+    20
+  ],
+  "source": "data/source_results/model_metrics/quality_training_dataset_used.csv",
+  "selection": "Exactly nine distinct grid cells and both targets present; no model refit performed."
+}

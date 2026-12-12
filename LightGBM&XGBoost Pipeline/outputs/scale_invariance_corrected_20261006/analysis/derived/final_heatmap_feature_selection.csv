@@ -1,0 +1,21 @@
+display_order,feature,label,group
+1,feature_surface_area_to_bbox_surface_area,"Body surface / BBox
+surface",geometry descriptor
+2,feature_cylinder_radius_max_over_obb_diag,Cylinder radius max / d,geometry descriptor
+3,feature_face_area_max_over_obb_diag2,Face area max / d²,geometry descriptor
+4,feature_face_area_p95_over_obb_diag2,Face area p95 / d²,geometry descriptor
+5,feature_obb_extent_1_over_diag,OBB longest extent / d,geometry descriptor
+6,feature_surface_area_over_obb_diag2,Surface area / d²,geometry descriptor
+7,feature_volume_over_obb_diag3,Volume / d³,geometry descriptor
+8,feature_obb_extent_3_over_diag,OBB shortest extent / d,geometry descriptor
+9,feature_curved_entity_count,Curved entity count,geometry descriptor
+10,feature_freecad_curve_bsplinecurve_count,"Curve: bsplinecurve
+count",geometry descriptor
+11,feature_face_count,Face count,geometry descriptor
+12,feature_circle_radius_min_over_obb_diag,Circle radius min / d,geometry descriptor
+13,feature_edge_length_median_over_obb_diag,Edge length median / d,geometry descriptor
+14,feature_face_area_min_over_obb_diag2,Face area min / d²,geometry descriptor
+15,feature_face_area_median_over_obb_diag2,Face area median / d²,geometry descriptor
+16,feature_small_edge_ratio_lt_0_005_bbox,Edge fraction < 0.005 d,geometry descriptor
+17,feature_edge_length_min_over_obb_diag,Edge length min / d,geometry descriptor
+18,feature_edge_length_p10_over_obb_diag,Edge length p10 / d,geometry descriptor

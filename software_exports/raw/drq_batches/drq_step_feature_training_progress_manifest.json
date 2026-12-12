@@ -1,0 +1,19 @@
+{
+  "mesh_quality_summary_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\mesh_quality_summary.csv",
+  "feature_source_csv": "C:\\Users\\Lenovo\\Desktop\\step Dateien für Test\\step_feature_analysis\\results_step_dateien\\step_geometry_features.csv",
+  "step_dir": "C:\\Users\\Lenovo\\Desktop\\step Dateien für Test\\Step_Dateien",
+  "feature_subset_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\step_geometry_features_drq_subset.csv",
+  "all_rows_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\drq_step_feature_training_progress_all_rows.csv",
+  "training_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\drq_step_feature_training_progress.csv",
+  "requested_geometry_count": 139,
+  "feature_subset_rows": 139,
+  "all_rows": 405,
+  "training_rows": 399,
+  "drq_success_rows": 339,
+  "drq_failed_rows": 60,
+  "excluded_or_nonparameter_rows": 6,
+  "automatic_refinement_enabled": false,
+  "parameter_columns_active": [
+    "size_factor"
+  ]
+}

@@ -1,0 +1,5 @@
+target,parameter,accuracy,balanced_accuracy,cv_n_splits,class_counts
+min,size_factor,0.798,0.6108665323611737,5,"{'2.0': 337, '0.5': 106, '1.0': 57}"
+min,maximum_refinement,0.798,0.6742108405053134,5,"{'5.0': 305, '20.0': 119, '10.0': 76}"
+avg,size_factor,0.75,0.6605306242391168,5,"{'2.0': 252, '0.5': 166, '1.0': 82}"
+avg,maximum_refinement,0.744,0.6289127092155676,5,"{'5.0': 285, '20.0': 128, '10.0': 87}"

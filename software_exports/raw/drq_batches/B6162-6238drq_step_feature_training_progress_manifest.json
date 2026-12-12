@@ -1,0 +1,21 @@
+{
+  "input_drq_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\mesh_quality_summary.csv",
+  "input_feature_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\step_feature_analysis_B6162_B6238\\step_geometry_features.csv",
+  "batch_feature_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\step_geometry_features_drq_subset_B6162_B6238.csv",
+  "batch_merged_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\B6162-6238drq_step_feature_training_progress_current.csv",
+  "previous_training_csv": "C:\\Users\\Lenovo\\Desktop\\Trainingsdateien\\Inkl. max-refinment\\B6239-6545drq_step_feature_training_progress_current.csv",
+  "combined_training_csv": "C:\\Users\\Lenovo\\Desktop\\Trainingsdateien\\Inkl. max-refinment\\B6162-6545drq_step_feature_training_progress_current.csv",
+  "files_manifest_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\B6162-6238drq_step_files_found_manifest.csv",
+  "drq_rows": 586,
+  "drq_geometries": 66,
+  "drq_ok_rows": 549,
+  "drq_failed_rows": 36,
+  "drq_skipped_geometry_rows": 1,
+  "feature_rows": 66,
+  "feature_ok_rows": 66,
+  "batch_merged_rows": 586,
+  "combined_rows": 2468,
+  "combined_geometries": 276,
+  "first_step_file": "B6162.step",
+  "last_step_file": "B6238.step"
+}

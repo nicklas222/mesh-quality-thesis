@@ -1,0 +1,46 @@
+[
+  {
+    "stem": "01_observed_learning_curve",
+    "caption": "Repeated grouped learning curves for the fixed-reference LightGBM regressors. Outer predictions cover all 500 geometries at each anchor. Shading: 95% geometry-bootstrap intervals conditional on the fitted models. Training R\u00b2 is averaged over folds and repetitions."
+  },
+  {
+    "stem": "02_observed_log",
+    "caption": "Repeated grouped learning curves for the fixed-reference LightGBM regressors. Outer predictions cover all 500 geometries at each anchor. Shading: 95% geometry-bootstrap intervals conditional on the fitted models. Training R\u00b2 is averaged over folds and repetitions. The training-size axis is logarithmic."
+  },
+  {
+    "stem": "03_curve_models_linear",
+    "caption": "Direct fits of five curve families to L = 1 - R\u00b2. Points are measured anchors; grey shading is extrapolation beyond 450 training geometries. The x-axis is linear."
+  },
+  {
+    "stem": "04_curve_models_log",
+    "caption": "Direct fits of five curve families to L = 1 - R\u00b2. Points are measured anchors; grey shading is extrapolation beyond 450 training geometries. The logarithmic x-axis assigns equal distances to equal relative increases in training size."
+  },
+  {
+    "stem": "05_forward_checks",
+    "caption": "Forward checks fit through 200, 300 and 400 geometries and predict the next anchor (300, 400 and 450). Level and last-anchor increment forecasts are evaluated separately; smaller values are better."
+  },
+  {
+    "stem": "06_additional_geometry_benefit",
+    "caption": "Modelled R\u00b2 increments over the observed baseline. With the same ten-fold protocol, total cohort size N implies 0.9 N training geometries per fold. Increments are differences of the fitted function, then anchored at the measured baseline; curves are conditional scenarios, not validated forecasts."
+  },
+  {
+    "stem": "07_projection_sensitivity",
+    "caption": "Whole-fold trajectory resampling (160 replicates). Bars: 2.5th to 97.5th percentiles; circles: medians; crosses: original fits. These are descriptive sensitivity ranges, not full prediction intervals. Monotonicity constrains both models to nonnegative gains."
+  },
+  {
+    "stem": "08_fit_window_sensitivity",
+    "caption": "Sensitivity to dropping early anchors before fitting. All points estimate the same doubling of training size; their dispersion shows how strongly the apparent data requirement depends on the fitted interval."
+  },
+  {
+    "stem": "09_training_validation_convergence",
+    "caption": "Separate power and exponential fits to the mean training R\u00b2 and pooled outer R\u00b2. Grey shading denotes unmeasured sizes. The two standard scores use their own target-variance denominators; a common-variance comparison is included in the numerical analysis."
+  },
+  {
+    "stem": "10_intersection_diagnostic_log",
+    "caption": "Entirely extrapolated intersection diagnostic. Markers identify mathematical roots, not measured equality. The green band illustrates a gap of \u00b10.02 R\u00b2; the dotted line marks 2,000 training geometries. Values implying R\u00b2 above one are omitted."
+  },
+  {
+    "stem": "11_shared_limit_hypothesis",
+    "caption": "Additional hypothesis of a common asymptote on a common target-variance scale. A vanishing asymptotic gap is built into the parameterisation and is not established by the observed anchors."
+  }
+]

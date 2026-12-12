@@ -1,0 +1,150 @@
+[
+  {
+    "path": "figures\\results\\final_learning_curve_all_geometries.pdf",
+    "sha256": "508e120bbaf4800277febb3b8e8ae8effede335ad6bb189f85ac291843a4ebeb"
+  },
+  {
+    "path": "figures\\results\\final_selected_input_heatmap.pdf",
+    "sha256": "c4de9e03ae1e1f1d5dd42b3619645972b404e0d8ace85bfc130be79df4274469"
+  },
+  {
+    "path": "figures\\results\\final_selected_input_heatmap_24.pdf",
+    "sha256": "fafe084d2173768afc6d1a568a66b5556b9781f38b9f255e2b6b6776c1d1aa32"
+  },
+  {
+    "path": "figures\\results\\gain_importance.pdf",
+    "sha256": "4a2d81684481d33212f434f99695e849fa7b7fade1391e20c925e53b046e3de6"
+  },
+  {
+    "path": "figures\\results\\observed_parameter_effects.pdf",
+    "sha256": "34eab62eec4b35dbee84b7e52327d7a6ead4548d7a00041516ea2eb229612bfd"
+  },
+  {
+    "path": "figures\\results\\optuna_fair_nested_oof_metrics.pdf",
+    "sha256": "17f3fe5c3cb78f8784f2a30458027f194ef0ff32e71a0c597adfe2662a4695e5"
+  },
+  {
+    "path": "figures\\results\\optuna_fair_nested_oof_recommendation.pdf",
+    "sha256": "a4f2abeb889dc4b3448859e51b2dbb0021439975ce7dc6f7050551af427e093a"
+  },
+  {
+    "path": "figures\\results\\optuna_fair_outer_fold_stability.pdf",
+    "sha256": "eb8369fad5b6105fdbf75c48e7967be90a426c3e30ac2b52c09060d2b85dd361"
+  },
+  {
+    "path": "figures\\results\\optuna_optimisation.pdf",
+    "sha256": "33269049781754ebb76a44bd4bff6edf5a57f047261ccccf4c76a095c4f21e2f"
+  },
+  {
+    "path": "figures\\results\\optuna_parameter_importance.pdf",
+    "sha256": "0d204de6efbd5646125ff446665ec4df2d2d57ef4b46288730d2529fe5e5153f"
+  },
+  {
+    "path": "figures\\results\\permutation_importance.pdf",
+    "sha256": "e407305891b83f10bccaaeacc4dd37c1947bae0ed7690695e8c60e8173d9666b"
+  },
+  {
+    "path": "figures\\results\\regression_diagnostics.pdf",
+    "sha256": "9488f9ff95efd5b57a73b4bae01aa1678b2ba8bb1dfca547a78806b3d7131890"
+  },
+  {
+    "path": "figures\\results\\removed_descriptor_overlap_extremes.pdf",
+    "sha256": "27aaaf5efba9618125438f20096c6c2df79de27c5cfcdb0dbc2a2cd902a91b7d"
+  },
+  {
+    "path": "figures\\results\\removed_descriptor_overlap_profile.pdf",
+    "sha256": "e914dfe5fcca42e8817158beb2ec254aec43a2505e53cccf4029ce4c18c01ef8"
+  },
+  {
+    "path": "figures\\results\\removed_descriptors_information_replaced.pdf",
+    "sha256": "4068c743a4b54796adce765c3089f4c81597cc1e738fe6b3ab1d3fd160e74996"
+  },
+  {
+    "path": "figures\\results\\removed_descriptors_low_incremental_value.pdf",
+    "sha256": "cfb3835d04201b1e61bbcd99c03ce4a0cf17102c1d9d96ffdbeb83fa16237fe7"
+  },
+  {
+    "path": "figures\\results\\round_based_pruning.pdf",
+    "sha256": "c4b03477ac8e1cc6a4fed7b0876d9d23c2b5c1910d94aeaf1e3877d76c387fa3"
+  },
+  {
+    "path": "figures\\results\\shap_setting_preference_avg_quality.pdf",
+    "sha256": "530ad131ba55a6b73d7502221e9df6c28be9d4cf9e668e5946521dccaf3cdbe2"
+  },
+  {
+    "path": "figures\\results\\shap_setting_preference_min_quality.pdf",
+    "sha256": "3c19b961b3848a399b37bd6ef07c72f015d71620cb6a08815b991b98a85ce71d"
+  },
+  {
+    "path": "figures\\results\\shap_summary_beeswarm_avg_quality.pdf",
+    "sha256": "d510fac3b7d00e8c708756c49c3e27dd364890af4d15d196a300ba7c8bf7b459"
+  },
+  {
+    "path": "figures\\results\\shap_summary_beeswarm_min_quality.pdf",
+    "sha256": "d981607f9632ef66849711b244583f67c3e5e82dd2124d05b0e709de1f321a8c"
+  },
+  {
+    "path": "figures\\results\\target_distributions.pdf",
+    "sha256": "a70bdc7b368c6988561f28bc14bd0310e9edbf0e941d624f4f5b788d763e052c"
+  },
+  {
+    "path": "figures\\results\\target_quality_spearman.pdf",
+    "sha256": "b0906a52bf65f12fdea24ad673be59457a97b266b8e655a7ba64c2ef9d2af766"
+  },
+  {
+    "path": "figures\\results\\zusatz_01_empfehlungsbudget_qualitaetsverlust.pdf",
+    "sha256": "9b54ef91e35ed619108113146344b7223c9a3c4b570ae203ae2654acc87595fe"
+  },
+  {
+    "path": "figures\\results\\zusatz_02_fehlerverteilung_je_koerper.pdf",
+    "sha256": "9ecbb792ba7aa67bf1e5eaa8836ebee9ceddb22dfff282462f7d0240bedb84cf"
+  },
+  {
+    "path": "figures\\results\\zusatz_03_verfuegbarkeit_rohmerkmale.pdf",
+    "sha256": "7de2c7fdd8ce4ba0ae60cd28da4a756d7a6c668de81efa584f9b21c8a45127f3"
+  },
+  {
+    "path": "learning_curves\\plots\\01_observed_learning_curve.pdf",
+    "sha256": "4ec343c73d7726a7308dd14b94398e3c98ea3d9e0ff5adafa43f99fb348d1a3c"
+  },
+  {
+    "path": "learning_curves\\plots\\02_observed_log.pdf",
+    "sha256": "4bd0cf172814479e03e3de4f3f00bad834ddf7e469e11ae7b318324ca163aac7"
+  },
+  {
+    "path": "learning_curves\\plots\\03_curve_models_linear.pdf",
+    "sha256": "ce1321adb718daf44ae4a098a2465ac2a45e2b2811c7325908338e3608bf616d"
+  },
+  {
+    "path": "learning_curves\\plots\\04_curve_models_log.pdf",
+    "sha256": "b0e1cb6fe3065276e4dd3ae3aeec5ed757576acbd0e0550776d39b22fe8e4b8b"
+  },
+  {
+    "path": "learning_curves\\plots\\05_forward_checks.pdf",
+    "sha256": "4e78d4d4941bb0f1e243cfe04c1c94deb7c85bbfee46df09d71d2617e2c1cf6f"
+  },
+  {
+    "path": "learning_curves\\plots\\06_additional_geometry_benefit.pdf",
+    "sha256": "0a7c0d7fe610d53a36ba67f76b2c17ea6d31551e4a9015c15cb165b83d0def5c"
+  },
+  {
+    "path": "learning_curves\\plots\\07_projection_sensitivity.pdf",
+    "sha256": "79e401eca4d73b02b4a09dc8c8e99c6a69d6a73eb02842ff8fb09b5505350c97"
+  },
+  {
+    "path": "learning_curves\\plots\\08_fit_window_sensitivity.pdf",
+    "sha256": "399c6d9e2f633f16a155cb696d13537d25215a01b7188b2220f92f50bf3767e1"
+  },
+  {
+    "path": "learning_curves\\plots\\09_training_validation_convergence.pdf",
+    "sha256": "faf2d336fa4980e0ef47e7fb0883ffec8f2d518962efe80535f2289e14469cea"
+  },
+  {
+    "path": "learning_curves\\plots\\10_intersection_diagnostic_log.pdf",
+    "sha256": "0e4b9aed043503742bdffeb19fcd18f0dfc04abf861051c9a6b68d8eead8f079"
+  },
+  {
+    "path": "learning_curves\\plots\\11_shared_limit_hypothesis.pdf",
+    "sha256": "8f0be271ad6d4a3156abca77be03188e2d5446ef63cbd92a5769d378b6a387da"
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "expected_rows_per_file": 9,
+  "geometries_total": 68,
+  "geometries_with_flags": 24,
+  "thresholds": {
+    "best_min_q10": 0.10489848839983906,
+    "best_avg_q10": 0.5979761380084786,
+    "runtime_max_q95": 28.938759589195232,
+    "nodes_max_q95": 40496.79999999998,
+    "face_aspect_max_q95": 3477708.7429264444,
+    "face_aspect_p95_q95": 14167.492934674083,
+    "small_feature_ratio_q05": 0.00250759145666238,
+    "edge_length_min_q05": 1.314760870977968e-14,
+    "curved_entity_ratio_q95": 0.9066361556064073
+  },
+  "audit_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\B5760-5839_atypical_audit_tmp\\atypical_geometry_audit.csv",
+  "critical_audit_csv": "C:\\Users\\Lenovo\\Desktop\\DrQ_upload_ready\\B5760-5839critical_geometry_audit.csv",
+  "top10": [
+    {
+      "file": "B5774.step",
+      "suspicion_score": 12,
+      "suspicion_flags": "best_min_quality_bottom10pct; runtime_max_top5pct; num_nodes_max_top5pct; face_aspect_max_top5pct; face_aspect_max_gt_1e6; face_aspect_p95_top5pct",
+      "ok_rows": 9,
+      "failed_rows": 0,
+      "failure_rate": 0.0,
+      "min_quality_max": 0.0391215481767027,
+      "avg_quality_max": 0.6049161206755299
+    },
+    {
+      "file": "B5824.step",
+      "suspicion_score": 9,
+      "suspicion_flags": "high_failure_rate=1.00; low_ok_rows=0; no_quality_rows",
+      "ok_rows": 0,
+      "failed_rows": 9,
+      "failure_rate": 1.0,
+      "min_quality_max": null,
+      "avg_quality_max": null
+    },
+    {
+      "file": "B5832.step",
+      "suspicion_score": 9,
+      "suspicion_flags": "high_failure_rate=1.00; low_ok_rows=0; no_quality_rows",
+      "ok_rows": 0,
+      "failed_rows": 9,
+      "failure_rate": 1.0,
+      "min_quality_max": null,
+      "avg_quality_max": null
+    },
+    {
+      "file": "B5836.step",
+      "suspicion_score": 9,
+      "suspicion_flags": "high_failure_rate=1.00; low_ok_rows=0; no_quality_rows",
+      "ok_rows": 0,
+      "failed_rows": 9,
+      "failure_rate": 1.0,
+      "min_quality_max": null,
+      "avg_quality_max": null
+    },
+    {
+      "file": "B5763.step",
+      "suspicion_score": 8,
+      "suspicion_flags": "best_min_quality_bottom10pct; best_avg_quality_bottom10pct; runtime_max_top5pct; num_nodes_max_top5pct",
+      "ok_rows": 9,
+      "failed_rows": 0,
+      "failure_rate": 0.0,
+      "min_quality_max": 0.0990958937806632,
+      "avg_quality_max": 0.59430169772067
+    },
+    {
+      "file": "B5831.step",
+      "suspicion_score": 7,
+      "suspicion_flags": "best_min_quality_bottom10pct; runtime_max_top5pct; num_nodes_max_top5pct; small_feature_ratio_bottom5pct",
+      "ok_rows": 9,
+      "failed_rows": 0,
+      "failure_rate": 0.0,
+      "min_quality_max": 0.1005162245935603,
+      "avg_quality_max": 0.6815683959989561
+    },
+    {
+      "file": "B5762.step",
+      "suspicion_score": 6,
+      "suspicion_flags": "face_aspect_max_top5pct; face_aspect_max_gt_1e6; face_aspect_p95_top5pct",
+      "ok_rows": 9,
+      "failed_rows": 0,
+      "failure_rate": 0.0,
+      "min_quality_max": 0.1884713382721802,
+      "avg_quality_max": 0.6116484443005609
+    },
+    {
+      "file": "B5778.step",
+      "suspicion_score": 6,
+      "suspicion_flags": "best_min_quality_bottom10pct; runtime_max_top5pct; num_nodes_max_top5pct",
+      "ok_rows": 9,
+      "failed_rows": 0,
+      "failure_rate": 0.0,
+      "min_quality_max": 0.0840888190204199,
+      "avg_quality_max": 0.6096902686948672
+    },
+    {
+      "file": "B5804.step",
+      "suspicion_score": 6,
+      "suspicion_flags": "best_min_quality_bottom10pct; best_avg_quality_bottom10pct; small_feature_ratio_bottom5pct; edge_length_min_bottom5pct",
+      "ok_rows": 9,
+      "failed_rows": 0,
+      "failure_rate": 0.0,
+      "min_quality_max": 0.0555208803306939,
+      "avg_quality_max": 0.5705224375278255
+    },
+    {
+      "file": "B5810.step",
+      "suspicion_score": 6,
+      "suspicion_flags": "face_aspect_max_top5pct; face_aspect_max_gt_1e6; face_aspect_p95_top5pct",
+      "ok_rows": 9,
+      "failed_rows": 0,
+      "failure_rate": 0.0,
+      "min_quality_max": 0.240039962393893,
+      "avg_quality_max": 0.6573984083395578
+    }
+  ]
+}
