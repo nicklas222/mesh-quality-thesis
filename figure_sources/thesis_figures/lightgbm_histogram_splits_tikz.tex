@@ -1,0 +1,235 @@
+% Pure TikZ content for the LightGBM histogram split-search diagram.
+% Required in the main document preamble:
+%   \usepackage{amsmath}
+%   \usepackage{tikz}
+%   \usetikzlibrary{arrows.meta,calc,positioning}
+
+\begin{tikzpicture}[
+  font=\sffamily,
+  flow/.style={
+    -{Latex[length=1.4mm,width=1.0mm]},
+    draw=lgbLine,
+    line width=0.75pt
+  },
+  panel/.style={
+    draw=lgbBorder,
+    fill=lgbPaper,
+    line width=0.7pt,
+    minimum height=35mm,
+    align=center,
+    inner sep=2.5mm
+  },
+  panel title/.style={
+    font=\footnotesize\bfseries,
+    text=lgbNavy,
+    align=center,
+    anchor=north
+  },
+  step tag/.style={
+    rectangle,
+    draw=lgbNavy,
+    fill=lgbNavy,
+    text=white,
+    font=\tiny\bfseries,
+    minimum width=4.8mm,
+    minimum height=4.2mm,
+    inner sep=0pt
+  },
+  axis/.style={draw=lgbSlate, line width=0.65pt},
+  sample/.style={
+    circle,
+    draw=lgbNavy,
+    fill=white,
+    line width=0.55pt,
+    minimum size=1.4mm,
+    inner sep=0pt
+  },
+  hist bar/.style={
+    rectangle,
+    draw=lgbSlate,
+    fill=lgbFill,
+    line width=0.6pt,
+    inner sep=0pt
+  },
+  gain bar/.style={
+    rectangle,
+    draw=lgbSlate,
+    fill=lgbFill,
+    line width=0.6pt,
+    inner sep=0pt
+  },
+  split box/.style={
+    rectangle,
+    draw=lgbNavy,
+    fill=white,
+    line width=0.7pt,
+    minimum height=6mm,
+    align=center,
+    inner xsep=1mm,
+    inner ysep=0.7mm
+  }
+]
+
+% Restrained palette matching the GBDT process figure.
+\definecolor{lgbNavy}{HTML}{26384A}
+\definecolor{lgbSlate}{HTML}{5E6B78}
+\definecolor{lgbLine}{HTML}{65717D}
+\definecolor{lgbBorder}{HTML}{9AA3AC}
+\definecolor{lgbPaper}{HTML}{FCFCFD}
+\definecolor{lgbFill}{HTML}{E9EDF1}
+
+% --------------------------------------------------------------------------
+% Step 0: continuous feature values.
+% --------------------------------------------------------------------------
+\node[panel, minimum width=32mm] (values) at (1.6,0) {};
+\node[step tag, anchor=north west] at (values.north west) {0};
+\node[panel title]
+  at ([yshift=-4.8mm]values.north)
+  {Continuous\\[-0.2ex] feature values};
+
+\draw[axis]
+  ([xshift=-11.5mm,yshift=0.5mm]values.center)
+  -- ([xshift=11.5mm,yshift=0.5mm]values.center);
+% Eighteen observations. When the same range is divided into six equal
+% illustrative bins, the resulting counts are 2, 4, 5, 3, 2, and 2.
+\foreach \dx/\dy in {
+  -10.9/0,-9.0/0,
+  -7.3/0,-6.5/1.2,-5.5/0,-4.5/-1.2,
+  -3.5/0,-2.8/1.2,-2.0/0,-1.2/-1.2,-0.4/0,
+  0.7/0,1.8/1.2,3.2/0,
+  4.8/0,6.4/0,
+  8.4/0,10.5/0
+} {
+  \node[sample]
+    at ([xshift=\dx mm,yshift={0.5mm+\dy mm}]values.center) {};
+}
+\node[font=\tiny, text=lgbSlate, anchor=north west]
+  at ([xshift=-11.5mm,yshift=-1.1mm]values.center) {$x_{(1)}$};
+\node[font=\tiny, text=lgbSlate, anchor=north east]
+  at ([xshift=11.5mm,yshift=-1.1mm]values.center) {$x_{(18)}$};
+\node[font=\tiny, text=lgbSlate, align=center, anchor=south]
+  at ([yshift=1.5mm]values.south)
+  {$n=18$ observations\\17 value-wise candidates};
+
+% --------------------------------------------------------------------------
+% Step 1: histogram bins and their boundaries.
+% --------------------------------------------------------------------------
+\node[panel, minimum width=46mm] (histogram) at (5.75,0) {};
+\node[step tag, anchor=north west] at (histogram.north west) {1};
+\node[panel title]
+  at ([yshift=-4.8mm]histogram.north)
+  {Histogram bins};
+
+\draw[axis]
+  ([xshift=-18mm,yshift=-5.8mm]histogram.center)
+  -- ([xshift=18mm,yshift=-5.8mm]histogram.center);
+% Bar heights are proportional to the observation counts shown in step 0.
+\foreach \dx/\count/\height/\top in {
+  -15/2/4.5/-0.6,
+  -9/4/9/3.9,
+  -3/5/11.25/6.15,
+  3/3/6.75/1.65,
+  9/2/4.5/-0.6,
+  15/2/4.5/-0.6
+} {
+  \node[
+    hist bar,
+    anchor=south,
+    minimum width=6mm,
+    minimum height=\height mm
+  ] at ([xshift=\dx mm,yshift=-5.8mm]histogram.center) {};
+  \node[font=\tiny\bfseries, text=lgbSlate]
+    at ([xshift=\dx mm,yshift=\top mm]histogram.center) {\count};
+}
+
+% All possible split boundaries after binning.
+\foreach \dx/\idx in {-12/1,-6/2,6/4,12/5} {
+  \draw[draw=lgbBorder, line width=0.55pt]
+    ([xshift=\dx mm,yshift=-5.8mm]histogram.center)
+    -- ([xshift=\dx mm,yshift=7mm]histogram.center);
+  \node[font=\tiny, text=lgbSlate, anchor=north]
+    at ([xshift=\dx mm,yshift=-6.3mm]histogram.center) {$b_{\idx}$};
+}
+% The third boundary is highlighted and carried through the remaining steps.
+\draw[draw=lgbNavy, line width=1.15pt]
+  ([yshift=-5.8mm]histogram.center)
+  -- ([yshift=7mm]histogram.center);
+\node[font=\tiny\bfseries, text=lgbNavy, anchor=north]
+  at ([yshift=-6.3mm]histogram.center) {$b_3$};
+
+\node[font=\tiny, text=lgbSlate, align=center, anchor=south]
+  at ([yshift=1.3mm]histogram.south)
+  {counts: $2+4+5+3+2+2=18$\\$B=6$ bins $\Rightarrow B-1=5$ boundaries};
+
+% --------------------------------------------------------------------------
+% Step 2: evaluate the split gain at each boundary.
+% --------------------------------------------------------------------------
+\node[panel, minimum width=36mm] (gains) at (10.15,0) {};
+\node[step tag, anchor=north west] at (gains.north west) {2};
+\node[panel title]
+  at ([yshift=-4.8mm]gains.north)
+  {Evaluate split gain};
+
+\node[font=\tiny, text=lgbSlate, anchor=west]
+  at ([xshift=-14mm,yshift=6.5mm]gains.center) {$\operatorname{Gain}(b_k)$};
+\draw[axis]
+  ([xshift=-12mm,yshift=-5.8mm]gains.center)
+  -- ([xshift=12mm,yshift=-5.8mm]gains.center);
+\foreach \dx/\height/\idx in {-10/3.5/1,-5/6.5/2,5/7.5/4,10/4.5/5} {
+  \node[
+    gain bar,
+    anchor=south,
+    minimum width=3.7mm,
+    minimum height=\height mm
+  ] at ([xshift=\dx mm,yshift=-5.8mm]gains.center) {};
+  \node[font=\tiny, text=lgbSlate, anchor=north]
+    at ([xshift=\dx mm,yshift=-6.3mm]gains.center) {$b_{\idx}$};
+}
+\node[
+  rectangle,
+  draw=lgbNavy,
+  fill=lgbNavy,
+  line width=0.65pt,
+  anchor=south,
+  minimum width=3.7mm,
+  minimum height=10.5mm,
+  inner sep=0pt
+] at ([yshift=-5.8mm]gains.center) {};
+\node[font=\tiny\bfseries, text=lgbNavy, anchor=north]
+  at ([yshift=-6.3mm]gains.center) {$b_3$};
+\node[font=\tiny, text=lgbSlate, anchor=south]
+  at ([yshift=1.3mm]gains.south)
+  {maximum gain: $b_3$};
+
+% --------------------------------------------------------------------------
+% Step 3: apply the selected threshold to create the two children.
+% --------------------------------------------------------------------------
+\node[panel, minimum width=34mm] (partition) at (14.0,0) {};
+\node[step tag, anchor=north west] at (partition.north west) {3};
+\node[panel title]
+  at ([yshift=-4.8mm]partition.north)
+  {Apply best split};
+
+\node[split box, minimum width=20mm, font=\scriptsize]
+  (rule) at ([yshift=4.5mm]partition.center) {$x_j\leq b_3$};
+\node[split box, minimum width=14mm, font=\tiny]
+  (leftchild) at ([xshift=-8mm,yshift=-6.5mm]partition.center) {bins 1--3};
+\node[split box, minimum width=14mm, font=\tiny]
+  (rightchild) at ([xshift=8mm,yshift=-6.5mm]partition.center) {bins 4--6};
+
+% Right-angled tree connectors.
+\draw[draw=lgbNavy, line width=0.7pt]
+  (rule.south) -- ++(0,-2mm) -| (leftchild.north);
+\draw[draw=lgbNavy, line width=0.7pt]
+  (rule.south) -- ++(0,-2mm) -| (rightchild.north);
+\node[font=\tiny, text=lgbSlate, anchor=north]
+  at ([yshift=-0.8mm]leftchild.south) {left child};
+\node[font=\tiny, text=lgbSlate, anchor=north]
+  at ([yshift=-0.8mm]rightchild.south) {right child};
+
+% One horizontal process line with only short interruptions at the panels.
+\draw[flow] (values.east) -- (histogram.west);
+\draw[flow] (histogram.east) -- (gains.west);
+\draw[flow] (gains.east) -- (partition.west);
+
+\end{tikzpicture}

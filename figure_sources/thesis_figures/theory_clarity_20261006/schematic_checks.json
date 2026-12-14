@@ -1,0 +1,31 @@
+{
+  "delaunay": {
+    "points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        2.0,
+        0.0
+      ],
+      [
+        2.0,
+        1.0
+      ],
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "non_delaunay_circle_radius": 1.4142135623730951,
+    "distance_of_C": 1.0,
+    "after_both_circumcircles_empty": true
+  },
+  "refinement_schematic": {
+    "coarse_nodes": 45,
+    "global_nodes": 153,
+    "local_nodes": 97
+  },
+  "origin": "Original schematics created for this thesis; no simulation results."
+}

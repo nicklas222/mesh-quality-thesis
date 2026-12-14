@@ -1,0 +1,100 @@
+removed,retained_partner,spearman_rho,absolute_rho,mean_normalised_gain,non_missing_geometries,removed_label,retained_label
+feature_face_aspect_proxy_median,feature_face_aspect_proxy_mean,0.6210687024059658,0.6210687024059658,0.0086101489704895,501,Face-aspect proxy median,Face-aspect proxy mean
+feature_bbox_min_z,feature_bbox_dz,-0.35115250353965033,0.35115250353965033,0.0081710349135534,501,BBox minimum z,BBox extent z
+feature_bbox_max_y,feature_face_area_max,0.3023322949957362,0.3023322949957362,0.0078805207588153,501,BBox maximum y,Face area max
+feature_edge_length_p10,feature_edge_length_min,0.8694661274600939,0.8694661274600939,0.0078075441086681,501,Edge length p10,Edge length min
+feature_circle_radius_count,feature_curved_entity_count,0.69776175715938,0.69776175715938,0.0065312567697893,501,Circle radius count,Curved-entity count
+feature_surface_area,feature_face_area_max,0.9664093106968145,0.9664093106968145,0.0064517419839135,501,Surface area,Face area max
+feature_small_face_ratio_lt_0_0001_bbox_area,feature_small_edge_ratio_lt_0_005_bbox,0.5777312296545482,0.5777312296545482,0.0064389746918773,501,Small-face ratio (<0.01% BBox area),Small-edge ratio (<0.5% BBox)
+feature_freecad_surface_plane_count,feature_file_size_bytes,0.7271573509355689,0.7271573509355689,0.0064217662826398,497,Surface: plane count,STEP file size
+feature_bbox_dy,feature_face_area_max,0.6814298879220616,0.6814298879220616,0.0062152313375376,501,BBox extent y,Face area max
+feature_effective_edge_length_min,feature_edge_length_min,0.8886192353692474,0.8886192353692474,0.005930711711414,501,Effective edge length min,Edge length min
+feature_face_area_p05,feature_face_area_p10,0.9862039843750635,0.9862039843750635,0.0056056173238074,501,Face area p5,Face area p10
+feature_face_aspect_proxy_min,feature_bbox_aspect_ratio,0.38443977555633874,0.38443977555633874,0.0052198599422123,501,Face-aspect proxy min,BBox aspect ratio
+feature_circle_radius_min,feature_edge_length_median,0.727015717618808,0.727015717618808,0.0051361171455734,358,Circle radius min,Edge length median
+feature_bbox_diag,feature_face_area_max,0.942276397123208,0.942276397123208,0.0050553375494823,501,BBox diagonal,Face area max
+feature_face_count,feature_file_size_bytes,0.9280585054324973,0.9280585054324973,0.0049530460689584,501,Face count,STEP file size
+feature_face_aspect_proxy_p10,feature_bbox_aspect_ratio,0.33198404544757293,0.33198404544757293,0.0049045031509,501,Face-aspect proxy p10,BBox aspect ratio
+feature_freecad_curve_line_count,feature_file_size_bytes,0.7279641784938149,0.7279641784938149,0.0047752397056189,366,Curve: line count,STEP file size
+feature_face_area_p01,feature_face_area_min,0.9969252360765456,0.9969252360765456,0.0045487327814019,501,Face area p1,Face area min
+feature_edge_length_p01,feature_edge_length_min,0.9932797466931541,0.9932797466931541,0.0043967309092271,501,Edge length p1,Edge length min
+feature_freecad_curve_circle_count,feature_curved_entity_count,0.9566541394188519,0.9566541394188519,0.0042397706309654,354,Curve: circle count,Curved-entity count
+feature_cylinder_radius_p95,feature_face_area_p90,0.4707664332046019,0.4707664332046019,0.0040517279968134,394,Cylinder radius p95,Face area p90
+feature_edge_length_mean,feature_edge_length_p90,0.9549948056924833,0.9549948056924833,0.0040406742128304,501,Edge length mean,Edge length p90
+feature_edge_length_p95,feature_edge_length_p90,0.9573758970705167,0.9573758970705167,0.0036858646606421,501,Edge length p95,Edge length p90
+feature_edge_length_p99,feature_edge_length_p90,0.9047680066088026,0.9047680066088026,0.003561319810365,501,Edge length p99,Edge length p90
+feature_effective_face_area_mean,feature_face_area_p90,0.9779783139776909,0.9779783139776909,0.0034465582257169,501,Effective face area mean,Face area p90
+feature_small_face_count_lt_0_0001_bbox_area,feature_small_edge_ratio_lt_0_005_bbox,0.5799181976824125,0.5799181976824125,0.0033544803724352,501,Small-face count (<0.01% BBox area),Small-edge ratio (<0.5% BBox)
+feature_small_feature_size_estimate,feature_face_area_min,0.8586955934318766,0.8586955934318766,0.0033126626400461,501,Small-feature size estimate,Face area min
+feature_circle_radius_max,feature_face_area_median,0.4753348119621075,0.4753348119621075,0.0030716130709038,358,Circle radius max,Face area median
+feature_cylinder_radius_count,feature_curved_entity_count,0.8982752514829366,0.8982752514829366,0.0030507001272846,501,Cylinder radius count,Curved-entity count
+feature_effective_edge_length_median,feature_edge_length_median,0.9898320518672716,0.9898320518672716,0.0029490272321978,501,Effective edge length median,Edge length median
+feature_edge_length_max,feature_face_area_max,0.8967235486636961,0.8967235486636961,0.002914562074988,501,Edge length max,Face area max
+feature_freecad_curve_bsplinecurve_count,feature_curved_entity_count,0.7493916492575404,0.7493916492575404,0.0029139220585715,357,Curve: B-spline curve count,Curved-entity count
+feature_face_aspect_proxy_p05,feature_bbox_aspect_ratio,0.33634079822325397,0.33634079822325397,0.0023822074115156,501,Face-aspect proxy p5,BBox aspect ratio
+feature_curved_entity_ratio,feature_curved_entity_count,0.6175894024219294,0.6175894024219294,0.0023759050922119,501,Curved-entity ratio,Curved-entity count
+feature_circle_radius_p90,feature_face_area_median,0.499799320064935,0.499799320064935,0.0023576431210656,358,Circle radius p90,Face area median
+feature_face_aspect_proxy_p01,feature_bbox_aspect_ratio,0.3512832945186519,0.3512832945186519,0.0023374302508392,501,Face-aspect proxy p1,BBox aspect ratio
+feature_edge_count,feature_file_size_bytes,0.9369199362336879,0.9369199362336879,0.0022756784094036,501,Edge count,STEP file size
+feature_freecad_surface_bsplinesurface_count,feature_file_size_bytes,0.5012896595347464,0.5012896595347464,0.001925853582416,39,Surface: B-spline surface count,STEP file size
+feature_freecad_surface_toroid_count,feature_curved_entity_count,0.5951434116466138,0.5951434116466138,0.0017701335928934,76,Surface: toroid count,Curved-entity count
+feature_cylinder_radius_max,feature_face_area_p90,0.45446353440766796,0.45446353440766796,0.0017426865984664,394,Cylinder radius max,Face area p90
+feature_cylinder_radius_p90,feature_face_area_p90,0.48753679388700066,0.48753679388700066,0.001733834509426,394,Cylinder radius p90,Face area p90
+feature_effective_face_area_p99,feature_face_area_max,0.9994610730874469,0.9994610730874469,0.0017319744257506,501,Effective face area p99,Face area max
+feature_freecad_surface_cylinder_count,feature_curved_entity_count,0.8646838615767817,0.8646838615767817,0.0017054198140879,388,Surface: cylinder count,Curved-entity count
+feature_circle_radius_median,feature_edge_length_median,0.6629341819200227,0.6629341819200227,0.0016926513554868,358,Circle radius median,Edge length median
+feature_effective_face_area_p95,feature_face_area_max,0.9734580736780928,0.9734580736780928,0.0016907946639414,501,Effective face area p95,Face area max
+feature_cylinder_radius_min,feature_edge_length_median,0.7289231781288646,0.7289231781288646,0.0016314716995866,394,Cylinder radius min,Edge length median
+feature_cylinder_radius_p05,feature_edge_length_median,0.7307471825157432,0.7307471825157432,0.0016105147897588,394,Cylinder radius p5,Edge length median
+feature_cylinder_radius_median,feature_edge_length_median,0.6610660539883245,0.6610660539883245,0.0015965198865213,394,Cylinder radius median,Edge length median
+feature_small_edge_count_lt_0_001_bbox,feature_small_edge_ratio_lt_0_001_bbox,0.9998969615915709,0.9998969615915709,0.0015560740523336,501,Small-edge count (<0.1% BBox),Small-edge ratio (<0.1% BBox)
+feature_edge_length_p05,feature_edge_length_min,0.9316698741213278,0.9316698741213278,0.0014377053092999,501,Edge length p5,Edge length min
+feature_vertex_count,feature_file_size_bytes,0.9310400007797001,0.9310400007797001,0.0014358921795741,501,Vertex count,STEP file size
+feature_circle_radius_mean,feature_face_area_median,0.5944510389924548,0.5944510389924548,0.0014226125508579,358,Circle radius mean,Face area median
+feature_effective_edge_length_p05,feature_edge_length_min,0.8431597312938409,0.8431597312938409,0.0013858582252427,501,Effective edge length p5,Edge length min
+feature_circle_radius_p95,feature_face_area_median,0.48383176022745966,0.48383176022745966,0.0012916903477768,358,Circle radius p95,Face area median
+feature_effective_face_area_p90,feature_face_area_p90,1.0,1.0,0.0012193172058692,501,Effective face area p90,Face area p90
+feature_freecad_surface_cone_count,feature_curved_entity_count,0.34684066089559007,0.34684066089559007,0.0011393792367966,91,Surface: cone count,Curved-entity count
+feature_effective_edge_length_p10,feature_face_area_p10,0.827164516587184,0.827164516587184,0.001066083517398,501,Effective edge length p10,Face area p10
+feature_face_aspect_proxy_p99,feature_face_aspect_proxy_max,0.9990630502709134,0.9990630502709134,0.0010303296898559,501,Face-aspect proxy p99,Face-aspect proxy max
+feature_volume,feature_face_area_max,0.9542388200878934,0.9542388200878934,0.0010160451875571,125,Volume,Face area max
+feature_effective_edge_length_p01,feature_edge_length_min,0.882074172717306,0.882074172717306,0.0008165985722626,501,Effective edge length p1,Edge length min
+feature_effective_face_area_p10,feature_face_area_p10,1.0,1.0,0.0007625355228293,501,Effective face area p10,Face area p10
+feature_freecad_curve_ellipse_count,feature_small_feature_ratio_to_bbox,-0.4473558474620273,0.4473558474620273,0.0007323578635914,38,Curve: ellipse count,Small-feature ratio / BBox
+feature_cylinder_radius_mean,feature_edge_length_median,0.5786607827515057,0.5786607827515057,0.000683980082347,394,Cylinder radius mean,Edge length median
+feature_effective_edge_length_p90,feature_edge_length_p90,0.9996209788707952,0.9996209788707952,0.0006481079302666,501,Effective edge length p90,Edge length p90
+feature_geometry_noise_floor,feature_face_area_max,0.9422757543642155,0.9422757543642155,0.0006146700487123,501,Geometry noise floor,Face area max
+feature_effective_edge_length_p95,feature_edge_length_p90,0.9569100598800179,0.9569100598800179,0.0005053992848145,501,Effective edge length p95,Edge length p90
+feature_cylinder_radius_p10,feature_edge_length_median,0.7227035864382816,0.7227035864382816,0.0004311751553136,394,Cylinder radius p10,Edge length median
+feature_effective_edge_length_mean,feature_edge_length_p90,0.9540454876616561,0.9540454876616561,0.0003704129300888,501,Effective edge length mean,Edge length p90
+feature_small_edge_count_lt_0_005_bbox,feature_small_edge_ratio_lt_0_005_bbox,0.998903372275487,0.998903372275487,0.0003581080320849,501,Small-edge count (<0.5% BBox),Small-edge ratio (<0.5% BBox)
+feature_effective_face_area_p05,feature_face_area_p10,0.9862039843750635,0.9862039843750635,0.0003492565163965,501,Effective face area p5,Face area p10
+feature_cylinder_radius_p01,feature_edge_length_median,0.7297059126285513,0.7297059126285513,0.0003113087227551,394,Cylinder radius p1,Edge length median
+feature_effective_face_area_p01,feature_face_area_min,0.9969252360765456,0.9969252360765456,0.0002492970974878,501,Effective face area p1,Face area min
+feature_suggested_small_feature_tolerance_start,feature_face_area_min,0.8587265196510897,0.8587265196510897,0.0002446211141237,501,Suggested small feature tolerance start,Face area min
+feature_effective_edge_length_p99,feature_edge_length_p90,0.9047239180211828,0.9047239180211828,0.0002415809192693,501,Effective edge length p99,Edge length p90
+feature_circle_radius_p99,feature_face_area_median,0.4744761666865421,0.4744761666865421,0.0002070877514535,358,Circle radius p99,Face area median
+feature_circle_radius_p05,feature_edge_length_median,0.7228211438500487,0.7228211438500487,0.0001924413424617,358,Circle radius p5,Edge length median
+feature_circle_radius_p10,feature_edge_length_median,0.7313100338452622,0.7313100338452622,0.0001824686037601,358,Circle radius p10,Edge length median
+feature_edge_length_count,feature_file_size_bytes,0.9352558599755818,0.9352558599755818,0.0001569842258817,501,Edge length count,STEP file size
+feature_face_area_count,feature_file_size_bytes,0.9280351608091276,0.9280351608091276,0.0001532729311542,501,Face area count,STEP file size
+feature_effective_edge_length_max,feature_face_area_max,0.8967235486636961,0.8967235486636961,0.0001502228858279,501,Effective edge length max,Face area max
+feature_face_area_mean,feature_face_area_p90,0.9779783139776909,0.9779783139776909,0.0001470675513313,501,Face area mean,Face area p90
+feature_effective_face_area_median,feature_face_area_median,1.0,1.0,0.0001376962712868,501,Effective face area median,Face area median
+feature_cylinder_radius_p99,feature_face_area_p90,0.45755801614426206,0.45755801614426206,0.0001241010914751,394,Cylinder radius p99,Face area p90
+feature_effective_edge_length_count,feature_file_size_bytes,0.9338685023232722,0.9338685023232722,0.0001093590361048,501,Effective edge length count,STEP file size
+feature_effective_face_area_min,feature_face_area_min,1.0,1.0,0.0001090320735074,501,Effective face area min,Face area min
+feature_effective_face_area_max,feature_face_area_max,0.9999999999999998,0.9999999999999998,7.513106937304649e-05,501,Effective face area max,Face area max
+feature_freecad_surface_sphere_count,feature_edge_length_min,-0.8708589502781564,0.8708589502781564,2.04708439429264e-05,62,Surface: sphere count,Edge length min
+feature_circle_radius_p01,feature_edge_length_median,0.7260169378979118,0.7260169378979118,8.633207275061486e-06,358,Circle radius p1,Edge length median
+feature_effective_face_area_count,feature_file_size_bytes,0.9280351608091276,0.9280351608091276,0.0,501,Effective face area count,STEP file size
+feature_degenerate_edge_ratio_lt_noise_floor,feature_edge_length_min,-0.4581825098175849,0.4581825098175849,0.0,501,Degenerate-edge ratio below noise floor,Edge length min
+feature_degenerate_edge_count_lt_noise_floor,feature_edge_length_min,-0.45868906719002517,0.45868906719002517,0.0,501,Degenerate-edge count below noise floor,Edge length min
+feature_face_aspect_proxy_count,feature_file_size_bytes,0.9280585054324973,0.9280585054324973,0.0,501,Face-aspect proxy count,STEP file size
+feature_face_area_p95,feature_face_area_max,0.9734580736780928,0.9734580736780928,0.0,501,Face area p95,Face area max
+feature_face_area_p99,feature_face_area_max,0.9994610730874469,0.9994610730874469,0.0,501,Face area p99,Face area max
+feature_freecad_surface_surfaceofextrusion_count,feature_face_area_min,-0.6033182655825006,0.6033182655825006,0.0,48,Surface: extrusion surface count,Face area min
+feature_shell_count,feature_face_aspect_proxy_mean,0.05231022766422067,0.05231022766422067,0.0,501,Shell count,Face-aspect proxy mean
+feature_freecad_surface_surfaceofrevolution_count,feature_edge_length_min,-0.3918802171407212,0.3918802171407212,0.0,47,Surface: revolution surface count,Edge length min
+feature_solid_count,feature_face_aspect_proxy_mean,0.06091653663254114,0.06091653663254114,0.0,501,Solid count,Face-aspect proxy mean
+feature_suggested_min_aspect_ratio_start,feature_face_aspect_proxy_p95,-0.9228089875643831,0.9228089875643831,0.0,501,Suggested min aspect ratio start,Face-aspect proxy p95

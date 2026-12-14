@@ -1,0 +1,157 @@
+% Aligned to main.tex, Sections 3.2.1, 3.2.2 and 3.3.1.
+% This figure deliberately shows the Optuna branch, not the two fixed strategies.
+% Two pipeline headings, no numbered stage titles or footer prose.
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\rmfamily\fontsize{8.3}{10}\selectfont,
+  every node/.style={align=center,inner sep=1mm,outer sep=0pt,text=navy},
+  flow/.style={-{Latex[length=1.6mm,width=1.1mm]},draw=slate,line width=.6pt},
+  quiet/.style={draw=border,line width=.5pt},
+  panel/.style={draw=border,fill=paper,line width=.52pt,rounded corners=1.3mm},
+  small/.style={font=\rmfamily\fontsize{7.3}{8.8}\selectfont},
+  dot/.style={circle,draw=navy,fill=white,minimum size=1.65mm,inner sep=0pt},
+  leaf/.style={rectangle,draw=navy,fill=train,minimum width=2.4mm,minimum height=1.5mm,inner sep=0pt}
+]
+\definecolor{navy}{HTML}{26384A}
+\definecolor{slate}{HTML}{657684}
+\definecolor{border}{HTML}{95A1AA}
+\definecolor{paper}{HTML}{FCFCFD}
+\definecolor{train}{HTML}{B9D2DF}
+\definecolor{valid}{HTML}{E9CAAB}
+\definecolor{test}{HTML}{C5DDB5}
+
+\newcommand{\modeltree}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[quiet,draw=navy] (0,2.5)--(-3,0)--(-4.6,-2.8)
+      (-3,0)--(-1.4,-2.8) (0,2.5)--(3,0)--(1.4,-2.8) (3,0)--(4.6,-2.8);
+    \node[dot] at (0,2.5){};\node[dot] at (-3,0){};\node[dot] at (3,0){};
+    \foreach \x in {-4.6,-1.4,1.4,4.6}{\node[leaf] at (\x,-2.8){};}
+  \end{scope}}
+\newcommand{\innerfolds}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \r in {0,1,2}{
+      \foreach \c in {0,1,2}{
+        \ifnum\r=\c\relax
+          \fill[valid] (\c*14,-\r*4.6) rectangle ++(14,3.3);
+        \else
+          \fill[train] (\c*14,-\r*4.6) rectangle ++(14,3.3);
+        \fi
+        \draw[white,line width=.5pt] (\c*14,-\r*4.6) rectangle ++(14,3.3);
+      }
+    }
+    \draw[quiet] (0,-9.2) rectangle (42,3.3);
+  \end{scope}}
+
+\node[font=\rmfamily\fontsize{9.4}{11.5}\selectfont\bfseries,
+      text width=77mm,align=center,anchor=south,inner sep=0pt] at (38.5,-1)
+  {Nested Optuna pipeline\\Assess prediction and recommendation\\performance on held-out geometries};
+\node[font=\rmfamily\fontsize{9.4}{11.5}\selectfont\bfseries,
+      text width=77mm,align=center,anchor=south,inner sep=0pt] at (131.5,-1)
+  {Full-data Optuna pipeline\\Train final quality models and analyse\\hyperparameter importance};
+\draw[quiet,draw=border!55] (86,-6)--(86,-218);
+
+% Same geometry cohort; the left branch holds one outer fold out.
+\node at (38.5,-13) {500 geometries};
+\node at (131.5,-13) {500 geometries};
+\foreach \i in {0,...,9}{
+  \ifnum\i=9\relax\fill[test] (\i*7.7,-22) rectangle ++(7.7,5.7);
+  \else\fill[train] (\i*7.7,-22) rectangle ++(7.7,5.7);\fi
+  \draw[white,line width=.52pt] (\i*7.7,-22) rectangle ++(7.7,5.7);
+  \fill[train] (93+\i*7.7,-22) rectangle ++(7.7,5.7);
+  \draw[white,line width=.52pt] (93+\i*7.7,-22) rectangle ++(7.7,5.7);
+}
+\draw[quiet] (0,-22) rectangle (77,-16.3);
+\draw[quiet] (93,-22) rectangle (170,-16.3);
+\draw[decorate,decoration={brace,amplitude=1mm,mirror},draw=slate] (0,-23)--(69.3,-23);
+\node[small] at (34.65,-28.1) {Development: $\approx450$ (90\%)};
+\node[small,anchor=east] at (77,-33) {Test: $\approx50$ (10\%)};
+\node[small] at (131.5,-28.1) {Full cohort: 500 (100\%)};
+\draw[flow] (26,-31)--(26,-37);
+\draw[flow] (119,-31)--(119,-37);
+\draw[flow] (73.15,-22.4)--(80,-22.4)--(80,-157)--(72.5,-157);
+\node[small,rotate=90,fill=white] at (80,-85) {untouched outer test geometries};
+
+% A configuration is proposed first, then evaluated inside the inner folds.
+\foreach \x/\lab in {5/1,21/2,37/51,98/1,114/2,130/101}{
+  \draw[panel] (\x,-45) rectangle ++(12,7);
+  \node[small] at (\x+6,-41.5) {$\boldsymbol\lambda_{\lab}^{(t)}$};
+}
+\node at (35,-41.5) {$\cdots$};
+\node at (128,-41.5) {$\cdots$};
+\node[small] at (27,-49.5) {50 TPE-sampled trials + 1 fixed reference};
+\node[small] at (120,-49.5) {100 TPE-sampled trials + 1 fixed reference};
+\draw[flow] (26,-53)--(26,-62.5);
+\draw[flow] (119,-53)--(119,-62.5);
+
+\innerfolds{5}{-67}
+\innerfolds{98}{-67}
+\node[small,anchor=west,align=left] at (50,-70) {Training: $\approx300$\\Validation: $\approx150$};
+\node[small,anchor=west,align=left] at (143,-70) {Training: $\approx333$\\Validation: $\approx167$};
+\foreach \x in {26,119}{
+  \node[small] at (\x,-81) {3 grouped inner folds per trial\\$2/3$ training\quad $1/3$ validation};
+}
+\foreach \x in {38.5,131.5}{
+  \node[small] at (\x,-88.5) {Each fit: $\leq1{,}400$ iterations, early-stopping patience 50};
+  \node[small] at (\x,-93.5) {Median pruner may stop a trial from fold 2};
+  \draw[flow] (\x,-96)--(\x,-99);
+  \node[panel,minimum width=75mm,minimum height=12mm,small] (record\x) at (\x,-106)
+    {Completed trials: mean validation RMSE over all 3 folds\\
+     Per trial: rounded mean of the 3 best iteration counts};
+  \draw[flow] (\x,-113)--(\x,-117.3);
+  \node[panel,fill=train!40,minimum width=75mm,minimum height=11mm,small] (select\x) at (\x,-124)
+    {Select the completed trial with the lowest mean RMSE\\
+     Retain its target-specific configuration $\widehat{\boldsymbol\lambda}^{(t)}$ and $M^{(t)}$};
+}
+
+% Outer refitting and testing do not reuse any inner validation fit.
+\draw[flow] (38.5,-130.5)--(38.5,-140)--(14,-140)--(14,-153.2);
+\modeltree{14}{-157}
+\node[small] at (14,-167) {Refit pipeline\\on $\approx450$};
+\draw[flow] (23,-157)--(40,-157);
+\draw[panel,fill=test] (42,-164) rectangle (72,-150);
+\node[small,text width=27mm] at (57,-157) {Predict $\approx50$\\held-out geometries\\All 9 settings each};
+\draw[flow] (57,-165)--(57,-180.5);
+\foreach \i in {0,...,9}{
+  \fill[test] (\i*7.7,-187) rectangle ++(7.7,5.5);
+  \draw[white,line width=.52pt] (\i*7.7,-187) rectangle ++(7.7,5.5);
+}
+\draw[quiet] (0,-187) rectangle (77,-181.5);
+\node[small] at (38.5,-193) {Pool all 10 outer test folds: 500 geometry grids};
+\draw[flow] (38.5,-196)--(38.5,-199.5);
+\node[panel,fill=train!25,text width=72mm,minimum height=11mm] at (38.5,-206)
+  {4,500 OOF predictions per target\\Regression and recommendation performance};
+
+% Full-data search: selected trials yield final models; completed trial
+% records, not the selected models, feed the two fANOVA analyses.
+\draw[flow] (131.5,-130.5)--(131.5,-140)--(151,-140)--(151,-150);
+\draw[quiet,draw=slate] (144.5,-150)--(158,-150);
+\draw[flow] (144.5,-150)--(144.5,-153.2);
+\draw[flow] (158,-150)--(158,-153.2);
+\modeltree{144.5}{-157}
+\modeltree{158}{-157}
+\node[small] at (144.5,-166) {$\widehat q^{\min}$};
+\node[small] at (158,-166) {$\widehat q^{\mathrm{avg}}$};
+\node[small] at (151,-173) {Refit both pipelines on all 500};
+\draw[flow] (151,-177)--(151,-183.3);
+\node[panel,fill=train!25,text width=31mm,minimum height=13mm] at (151,-191)
+  {Quality predictions\\for new geometries};
+
+\draw[flow] (94,-106)--(90.5,-106)--(90.5,-146)--(108,-146)--(108,-156.7);
+\node[panel,text width=32mm,minimum height=16mm,small] at (108,-166)
+  {Completed full-data trials\\60 min. / 42 avg.\\Fixed reference included};
+\draw[flow] (108,-175.3)--(108,-178.8);
+\node[panel,text width=32mm,minimum height=15mm,small] at (108,-187.5)
+  {Random-forest surrogate\\Separate for each target\\
+   $\boldsymbol\lambda^{(t)}\rightarrow$ mean RMSE\\64 trees, depth limit 64};
+\draw[flow] (108,-196.3)--(108,-200);
+\node[panel,fill=black!4,text width=32mm,minimum height=15mm,small] at (108,-208.5)
+  {fANOVA\\11 importances per target\\$\sum_{j=1}^{11} I_j^{(t)}=1$};
+
+% Reading key. These are diagram annotations, not subheadings.
+\fill[train] (0,-227) rectangle (3,-224);
+\node[small,anchor=west] at (4,-225.5) {Training / development};
+\fill[valid] (51,-227) rectangle (54,-224);
+\node[small,anchor=west] at (55,-225.5) {Inner validation};
+\fill[test] (92,-227) rectangle (95,-224);
+\draw[quiet] (92,-227) rectangle (95,-224);
+\node[small,anchor=west] at (96,-225.5) {Outer test};
+\end{tikzpicture}

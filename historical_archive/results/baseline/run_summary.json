@@ -1,0 +1,29 @@
+{
+  "input_csv": "/content/B5680-6545drq_step_feature_training_progress_current.csv",
+  "output_dir": "/content/lgbm_mesher_recommender_outputs",
+  "output_zip": "/content/lgbm_mesher_recommender_outputs.zip",
+  "targets": [
+    "min_quality",
+    "avg_quality"
+  ],
+  "features_used": 125,
+  "training_rows": 4501,
+  "training_geometries": 501,
+  "ranking_primary_target": "min_quality",
+  "ranking_secondary_target": "avg_quality",
+  "near_optimal_tolerance": 0.02,
+  "report": "/content/lgbm_mesher_recommender_outputs/reports/model_report.md",
+  "atypical_geometry_audit": "/content/lgbm_mesher_recommender_outputs/data_quality/atypical_geometry_audit.csv",
+  "atypical_geometry_flagged": 244,
+  "round_pruning_quality": "/content/lgbm_mesher_recommender_outputs/feature_ablation/round_based_pruning/round_based_pruning_quality_by_round.csv",
+  "round_pruning_removed_feature_relevance": "/content/lgbm_mesher_recommender_outputs/feature_ablation/round_based_pruning/round_based_pruning_removed_feature_relevance.csv",
+  "round_pruning_features_removed": 123,
+  "round_pruning_best_features": "/content/lgbm_mesher_recommender_outputs/feature_ablation/round_based_pruning/round_based_pruning_best_features.csv",
+  "round_pruned_features_applied": false,
+  "features_before_round_pruning": 125,
+  "features_after_optional_round_pruning": 125,
+  "feature_ablation_ranking": "/content/lgbm_mesher_recommender_outputs/feature_ablation/individual_feature_ablation_ranking.csv",
+  "feature_ablation_features": 123,
+  "insights_index": "/content/lgbm_mesher_recommender_outputs/INSIGHTS_INDEX.html",
+  "output_manifest": "/content/lgbm_mesher_recommender_outputs/output_manifest.csv"
+}

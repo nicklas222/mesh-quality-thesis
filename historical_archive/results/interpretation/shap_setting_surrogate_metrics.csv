@@ -1,0 +1,5 @@
+target,parameter,accuracy,balanced_accuracy
+min,size_factor,0.746,0.5766266683697877
+min,maximum_refinement,0.74,0.6708534458250632
+avg,size_factor,0.646,0.5767323408176576
+avg,maximum_refinement,0.694,0.5737984772409424

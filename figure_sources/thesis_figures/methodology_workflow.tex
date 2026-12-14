@@ -1,0 +1,95 @@
+% One-page provenance overview. Row numbers express execution order;
+% explicit input references also show branches and reuse of earlier artefacts.
+\begin{tikzpicture}[
+    x=1mm,y=0.97mm,
+    every node/.style={font=\fontsize{8}{10}\selectfont,align=left,
+        inner sep=2mm,outer sep=0pt},
+    process/.style={draw=black!45,fill=black!3,rounded corners=1.5pt,
+        text width=43mm,anchor=north west},
+    data/.style={draw=blue!45!black,fill=blue!4,rounded corners=1.5pt,
+        text width=51mm,anchor=north west},
+    use/.style={draw=green!40!black,fill=green!5,rounded corners=1.5pt,
+        text width=40mm,anchor=north west},
+    arrow/.style={-Stealth,draw=black!55,line width=.45pt}
+]
+\node[anchor=north west,text width=150mm,fill=blue!4,draw=blue!45!black,
+    minimum height=11mm] at (0,0)
+    {\textbf{Study cohort: 500 ABC geometries --- nine settings per geometry}\\
+    Read top to bottom. Each row links the generating program to its output and later use.};
+\node[anchor=north west,font=\bfseries\small] at (0,-13) {Step / program};
+\node[anchor=north west,font=\bfseries\small] at (51,-13) {Generated dataset / artefact};
+\node[anchor=north west,font=\bfseries\small] at (110,-13) {Subsequent use};
+
+\node[process,minimum height=21mm] (p1) at (0,-22)
+    {\textbf{1. Meshing experiment}\\Dr.Q/RESS~0.3.14, Python\\
+    \path{drq_mesh_batch_fixed.py}};
+\node[data,minimum height=21mm] (d1) at (51,-22)
+    {\path{mesh_quality_summary.csv}\\4,500 mesh-quality records\\
+    Settings, $q^{\min}$ and $q^{\mathrm{avg}}$};
+\node[use,minimum height=21mm] (u1) at (110,-22)
+    {Select valid geometries (2)\\and supply regression targets (4).};
+
+\node[process,minimum height=22mm] (p2) at (0,-46)
+    {\textbf{2. Geometry selection}\\Python\\
+    \path{prepare_step_subset_from_drq_ok.py}};
+\node[data,minimum height=22mm] (d2) at (51,-46)
+    {Study subset derived from (1):\\500 geometries with a complete\\$3\times3$ parameter grid\\(\texttt{complete-ok}, fixed cohort)};
+\node[use,minimum height=22mm] (u2) at (110,-46)
+    {Valid STEP input for (3).\\Complete-grid membership for\\model comparison and ranking.};
+
+\node[process,minimum height=20mm] (p3) at (0,-71)
+    {\textbf{3. Descriptor extraction}\\FreeCAD~1.1, Python\\
+    \path{analyze_step_features.py}};
+\node[data,minimum height=20mm] (d3) at (51,-71)
+    {\path{step_geometry_features.csv}\\One row per selected geometry with\\raw counts and dimensional statistics};
+\node[use,minimum height=20mm] (u3) at (110,-71)
+    {Raw geometry predictors for (4).\\Overlap analysis (8) uses the\\normalised export from (4).};
+
+\node[process,minimum height=25mm] (p4) at (0,-94)
+    {\textbf{4. Join and normalise}\\{\fontsize{7}{8}\selectfont\path{build_training_progress_from_drq_ok.py}\\\path{normalize_dataset.py}}\\Python / pandas. Inputs (1), (3)};
+\node[data,minimum height=25mm] (d4) at (51,-94)
+    {\path{quality_training_dataset_used.csv}\\4,500 dimensionless predictor rows.\\500 geometries, nine settings each.\\
+    \path{used_model_features.csv}:\\78 descriptors + 2 mesher controls};
+\node[use,minimum height=25mm] (u4) at (110,-94)
+    {500 geometries for all analyses\\in (5)--(8).\\
+    Preserve IDs and feature order.};
+
+\node[process,minimum height=27mm] (p5) at (0,-122)
+    {\textbf{5. Nested model comparison}\\{\fontsize{7}{8}\selectfont\path{run_optuna_nested_evaluation.py}}\\Python / LightGBM / Optuna\\Two targets. 10 outer / 3 inner\\grouped folds.\\Fixed 600, CV rounds, Optuna};
+\node[data,minimum height=27mm] (d5) at (51,-122)
+    {\path{optuna_nested_oof_predictions.csv}\\
+    \path{nested_best_by_outer_fold.csv}\\
+    \path{optuna_studies_v3.db}\\\path{all_trials.csv}\\
+    OOF predictions, selected settings,\\and tuning history};
+\node[use,minimum height=27mm] (u5) at (110,-122)
+    {Regression metrics and paired\\bootstrap comparisons,\\candidate ranking (6), and models\\for exploratory analyses (8).};
+
+\node[process,minimum height=21mm] (p6) at (0,-152)
+    {\textbf{6. Candidate ranking}\\{\fontsize{7}{8}\selectfont\path{run_optuna_nested_evaluation.py}}\\OOF predictions from (5).\\Rank by $q^{\min}$ and break ties with $q^{\mathrm{avg}}$};
+\node[data,minimum height=21mm] (d6) at (51,-152)
+    {\path{*_oof_recommendations.csv}\\Nine candidate ranks and Top-1\\outcome per complete geometry};
+\node[use,minimum height=21mm] (u6) at (110,-152)
+    {Top-1 success, regret and\\bootstrap intervals, plus target-wise\\Top-1 labels for interpretation.};
+
+\node[process,minimum height=21mm] (p7) at (0,-176)
+    {\textbf{7. Learning curves}\\{\fontsize{7}{8}\selectfont\path{retrain_learning_curves.py}\\\path{analyse_learning_curves.py}}\\Python / LightGBM / SciPy\\Fixed reference with input (4)};
+\node[data,minimum height=21mm] (d7) at (51,-176)
+    {\path{learning_anchors.csv}\\\path{curve_fits.csv}\\\path{budget_projections.csv}\\Measured curves and fitted functions};
+\node[use,minimum height=21mm] (u7) at (110,-176)
+    {Training-size dependence,\\training--validation gap, and\\conditional data-budget forecasts.};
+
+\node[process,minimum height=28mm] (p8) at (0,-200)
+    {\textbf{8. Exploratory analyses}\\{\fontsize{7}{8}\selectfont \path{generate_extended_results.py}\\\path{generate_removed_descriptor_overlap.py}\\\path{generate_shap_setting_preferences.py}}\\Python. Exports and models (4)--(6)};
+\node[data,minimum height=28mm] (d8) at (51,-200)
+    {\path{bidirectional_pruning_*.csv}\\Fold-specific reduced subsets,\\descriptive Top-24 gain reference,\\importance, overlap and SHAP values,\\and secondary setting-label datasets};
+\node[use,minimum height=28mm] (u8) at (110,-200)
+    {Fold-specific pruning comparison,\\descriptor redundancy,\\feature contributions, and\\mesher-setting preferences.};
+
+\foreach \i in {1,...,8} {
+    \draw[arrow] (p\i.east) -- (d\i.west);
+    \draw[arrow] (d\i.east) -- (u\i.west);
+}
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7,7/8} {
+    \draw[arrow] (p\i.south) -- (p\j.north);
+}
+\end{tikzpicture}

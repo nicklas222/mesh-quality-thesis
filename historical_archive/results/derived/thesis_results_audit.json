@@ -1,0 +1,87 @@
+{
+  "dataset": {
+    "rows_total": 5294,
+    "rows_successful": 4501,
+    "rows_failed": 792,
+    "rows_other": 1,
+    "success_rate": 0.8502077823951644,
+    "geometries_total": 590,
+    "geometries_with_quality": 501,
+    "complete_geometries": 500,
+    "incomplete_geometries": 1,
+    "parameter_combinations": 9,
+    "model_features": 125,
+    "geometric_features": 123,
+    "min_quality": {
+      "mean": 0.14549163489730235,
+      "std": 0.058721746747249184,
+      "min": 0.0001179806732813,
+      "q25": 0.106643502917973,
+      "median": 0.1591598877621094,
+      "q75": 0.1863846017942131,
+      "max": 0.3846078372234279
+    },
+    "avg_quality": {
+      "mean": 0.5768573841424404,
+      "std": 0.07500557777897802,
+      "min": 0.009842016398501,
+      "q25": 0.5844424980091341,
+      "median": 0.5947453361345335,
+      "q75": 0.6064670832982759,
+      "max": 0.6815683959989561
+    }
+  },
+  "recommendation_comparison": {
+    "fixed_parameter": {
+      "geometries": 500,
+      "top_1_hit_rate": 0.16,
+      "near_optimal_top_1_rate": 0.414,
+      "mrr": 0.3767579365079365,
+      "mean_min_quality_regret": 0.03276667634489118,
+      "median_min_quality_regret": 0.026035568336303813
+    },
+    "lightgbm": {
+      "geometries": 500,
+      "top_1_hit_rate": 0.292,
+      "near_optimal_top_1_rate": 0.584,
+      "top_3_hit_rate": 0.608,
+      "near_optimal_top_3_rate": 0.842,
+      "top_5_hit_rate": 0.784,
+      "near_optimal_top_5_rate": 0.938,
+      "mrr": 0.48449126984126983,
+      "mean_min_quality_regret": 0.022709199310235392,
+      "median_min_quality_regret": 0.0149003819559681
+    }
+  },
+  "best_pruning_round": {
+    "round": 87,
+    "removed_features_count": 87,
+    "removed_feature": "feature_freecad_surface_plane_count",
+    "remaining_features": 38,
+    "remaining_cad_features": 36,
+    "remaining_features_json": "[\"size_factor\", \"maximum_refinement\", \"feature_file_size_bytes\", \"feature_bbox_dx\", \"feature_bbox_dy\", \"feature_bbox_dz\", \"feature_bbox_diag\", \"feature_bbox_aspect_ratio\", \"feature_edge_length_min\", \"feature_edge_length_p10\", \"feature_edge_length_median\", \"feature_edge_length_p90\", \"feature_edge_length_max\", \"feature_effective_edge_length_min\", \"feature_face_area_min\", \"feature_face_area_p10\", \"feature_face_area_median\", \"feature_face_area_p90\", \"feature_face_area_max\", \"feature_face_aspect_proxy_p90\", \"feature_face_aspect_proxy_p95\", \"feature_face_aspect_proxy_max\", \"feature_circle_radius_count\", \"feature_circle_radius_min\", \"feature_small_feature_ratio_to_bbox\", \"feature_small_edge_ratio_lt_0_005_bbox\", \"feature_small_face_ratio_lt_0_0001_bbox_area\", \"feature_curved_entity_count\", \"feature_bbox_max_x\", \"feature_bbox_max_z\", \"feature_bbox_min_x\", \"feature_bbox_min_y\", \"feature_cylinder_radius_p95\", \"feature_face_aspect_proxy_mean\", \"feature_face_aspect_proxy_median\", \"feature_face_aspect_proxy_min\", \"feature_face_aspect_proxy_p10\", \"feature_surface_area\"]",
+    "mean_mae": 0.029029998929986745,
+    "mean_rmse": 0.048409830900576885,
+    "mean_r2": 0.46767415991751793,
+    "mean_spearman_corr": 0.5536654836783259,
+    "mean_pearson_corr": 0.6827438584041519,
+    "min_quality_mae": 0.033820744810218295,
+    "min_quality_rmse": 0.044980179483995034,
+    "min_quality_r2": 0.4131313156975249,
+    "min_quality_spearman_corr": 0.633740420322729,
+    "min_quality_pearson_corr": 0.6428188987359742,
+    "avg_quality_mae": 0.024239253049755195,
+    "avg_quality_rmse": 0.051839482317158736,
+    "avg_quality_r2": 0.5222170041375109,
+    "avg_quality_spearman_corr": 0.4735905470339229,
+    "avg_quality_pearson_corr": 0.7226688180723294,
+    "ranking_top_1_hit_rate": 0.33532934131736525,
+    "ranking_near_optimal_top_1_rate": 0.6007984031936128,
+    "ranking_top_3_hit_rate": 0.6367265469061876,
+    "ranking_near_optimal_top_3_rate": 0.8622754491017964,
+    "ranking_top_5_hit_rate": 0.7864271457085829,
+    "ranking_near_optimal_top_5_rate": 0.93812375249501,
+    "ranking_mrr": 0.5139617590216393,
+    "ranking_mean_primary_regret": 0.022055397559702553
+  }
+}

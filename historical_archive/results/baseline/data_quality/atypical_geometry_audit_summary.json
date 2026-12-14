@@ -1,0 +1,17 @@
+{
+  "expected_rows_per_file": 9,
+  "geometries_total": 590,
+  "geometries_with_flags": 244,
+  "thresholds": {
+    "best_min_q10": 0.0950706569173746,
+    "best_avg_q10": 0.5933753501072128,
+    "runtime_max_q95": 56.17494277954117,
+    "nodes_max_q95": 98670.0,
+    "face_aspect_max_q95": 1051.4801502737184,
+    "face_aspect_p95_q95": 382.03147463758,
+    "small_feature_ratio_q05": 0.0029553147188053353,
+    "edge_length_min_q05": 3.344029149662185e-15,
+    "curved_entity_ratio_q95": 0.8991640440597952
+  },
+  "audit_csv": "/content/lgbm_mesher_recommender_outputs/data_quality/atypical_geometry_audit.csv"
+}

@@ -1,0 +1,22 @@
+{
+  "fixed_parameter": {
+    "geometries": 500,
+    "top_1_hit_rate": 0.16,
+    "near_optimal_top_1_rate": 0.414,
+    "mrr": 0.3767579365079365,
+    "mean_min_quality_regret": 0.03276667634489118,
+    "median_min_quality_regret": 0.026035568336303813
+  },
+  "lightgbm": {
+    "geometries": 500,
+    "top_1_hit_rate": 0.292,
+    "near_optimal_top_1_rate": 0.584,
+    "top_3_hit_rate": 0.608,
+    "near_optimal_top_3_rate": 0.842,
+    "top_5_hit_rate": 0.784,
+    "near_optimal_top_5_rate": 0.938,
+    "mrr": 0.48449126984126983,
+    "mean_min_quality_regret": 0.022709199310235392,
+    "median_min_quality_regret": 0.0149003819559681
+  }
+}

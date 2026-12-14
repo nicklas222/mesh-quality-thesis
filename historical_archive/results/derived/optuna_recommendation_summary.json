@@ -1,0 +1,38 @@
+{
+  "fixed_lightgbm": {
+    "geometries": 500,
+    "top_1_hit_rate": 0.318,
+    "near_optimal_top_1_rate": 0.578,
+    "top_3_hit_rate": 0.606,
+    "near_optimal_top_3_rate": 0.834,
+    "top_5_hit_rate": 0.792,
+    "near_optimal_top_5_rate": 0.942,
+    "mrr": 0.498034126984127,
+    "mean_min_quality_regret": 0.023000413176436724,
+    "median_min_quality_regret": 0.014325853862344404
+  },
+  "fixed_cv_rounds_lightgbm": {
+    "geometries": 500,
+    "top_1_hit_rate": 0.324,
+    "near_optimal_top_1_rate": 0.598,
+    "top_3_hit_rate": 0.634,
+    "near_optimal_top_3_rate": 0.848,
+    "top_5_hit_rate": 0.804,
+    "near_optimal_top_5_rate": 0.934,
+    "mrr": 0.5027246031746032,
+    "mean_min_quality_regret": 0.022717523308501405,
+    "median_min_quality_regret": 0.013095627563359441
+  },
+  "optuna_lightgbm": {
+    "geometries": 500,
+    "top_1_hit_rate": 0.318,
+    "near_optimal_top_1_rate": 0.588,
+    "top_3_hit_rate": 0.636,
+    "near_optimal_top_3_rate": 0.842,
+    "top_5_hit_rate": 0.826,
+    "near_optimal_top_5_rate": 0.94,
+    "mrr": 0.5015230158730158,
+    "mean_min_quality_regret": 0.02267970303896085,
+    "median_min_quality_regret": 0.013415748688756904
+  }
+}

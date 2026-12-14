@@ -1,0 +1,114 @@
+% Pure TikZ content for the machine-learning workflow diagram.
+
+\begin{tikzpicture}[
+    font=\small,
+    process/.style={
+        rectangle,
+        rounded corners=1.2pt,
+        draw=wfBorder,
+        fill=wfPaper,
+        line width=0.65pt,
+        minimum height=10.5mm,
+        text width=42mm,
+        align=center,
+        inner xsep=2.5mm,
+        inner ysep=1.7mm
+    },
+    data/.style={
+        process,
+        fill=wfData
+    },
+    source/.style={
+        process,
+        fill=wfSource,
+        text width=38mm
+    },
+    result/.style={
+        process,
+        fill=wfResult
+    },
+    flow/.style={
+        -{Latex[length=1.8mm,width=1.25mm]},
+        draw=wfArrow,
+        line width=0.72pt
+    },
+    secondary flow/.style={
+        flow,
+        draw=wfSecondary
+    }
+]
+
+% Restrained, print-friendly palette.
+\definecolor{wfBorder}{HTML}{7B8187}
+\definecolor{wfArrow}{HTML}{555C62}
+\definecolor{wfSecondary}{HTML}{9AA0A6}
+\definecolor{wfPaper}{HTML}{FBFBFC}
+\definecolor{wfSource}{HTML}{ECEBF7}
+\definecolor{wfData}{HTML}{ECF8EB}
+\definecolor{wfResult}{HTML}{FFF1E4}
+
+% Input and preprocessing.
+\node[source] (source) at (0,0)
+    {ABC Dataset\\STEP files};
+
+\node[process] (preprocess) at (0,-1.75)
+    {Geometry selection\\and preprocessing};
+
+% Parallel geometry and meshing branches.
+\node[process] (import) at (-4.75,-3.75)
+    {FreeCAD import\\feature extraction};
+
+\node[process] (grid) at (4.75,-3.75)
+    {Dr.Q parameter grid\\all combinations};
+
+\node[data, text width=45mm] (features) at (-4.75,-5.65)
+    {\texttt{geometry\_features.csv}\\CAD descriptors};
+
+\node[process] (mesh) at (4.75,-5.65)
+    {Automated Dr.Q\\mesh generation};
+
+\node[process] (evaluation) at (4.75,-7.55)
+    {Mesh evaluation\\quality and cost};
+
+\node[data, text width=42mm] (scores) at (4.75,-9.45)
+    {\texttt{drq\_results.csv}\\scored mesh runs};
+
+% Dataset construction.
+\node[process] (merge) at (-1.55,-8.55)
+    {Merge tables\\by file name};
+
+\node[data, text width=49mm, minimum height=16mm] (dataset) at (-1.55,-10.65)
+    {\texttt{ml\_dataset.csv}\\
+     $X$: features $+$ parameters\\
+     $y$: mesh outcome};
+
+\node[process, text width=47mm] (split) at (-1.55,-12.75)
+    {Group split\\train / validation / test};
+
+% Modelling and comparison.
+\node[result, text width=55mm] (training) at (-5.55,-14.95)
+    {Model training\\RFR, LightGBM, XGBoost};
+
+\node[result, text width=48mm] (comparison) at (4.05,-14.95)
+    {Prediction and\\model comparison};
+
+% Connections. All connectors are straight and terminate at node borders.
+\draw[flow] (source.south) -- (preprocess.north);
+\draw[flow] (preprocess.south west) -- (import.north);
+\draw[flow] (preprocess.south east) -- (grid.north);
+
+\draw[flow] (import.south) -- (features.north);
+\draw[flow] (grid.south) -- (mesh.north);
+\draw[flow] (mesh.south) -- (evaluation.north);
+\draw[flow] (evaluation.south) -- (scores.north);
+
+\draw[flow] (features.south) -- (merge.north west);
+\draw[flow] (scores.west) -- (merge.east);
+\draw[flow] (merge.south) -- (dataset.north);
+\draw[flow] (dataset.south) -- (split.north);
+
+\draw[flow] (split.south west) -- (training.north);
+\draw[secondary flow] (split.south east) -- (comparison.north);
+\draw[flow] (training.east) -- (comparison.west);
+
+\end{tikzpicture}

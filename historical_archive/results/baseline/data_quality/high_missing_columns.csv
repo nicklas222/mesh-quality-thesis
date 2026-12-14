@@ -1,0 +1,14 @@
+column,missing_count,missing_ratio
+target_quality,5294,1.0
+num_elements,5294,1.0
+error,4501,0.8502077823951644
+feature_error,5294,1.0
+feature_freecad_curve_ellipse_count,4888,0.9233094068757084
+feature_freecad_surface_bsplinesurface_count,4871,0.9200982244049868
+feature_freecad_surface_cone_count,4304,0.8129958443520967
+feature_freecad_surface_offsetsurface_count,4970,0.9387986399697771
+feature_freecad_surface_sphere_count,4681,0.8842085379675104
+feature_freecad_surface_surfaceofextrusion_count,4853,0.9166981488477521
+feature_freecad_surface_surfaceofrevolution_count,4844,0.9149981110691349
+feature_freecad_surface_toroid_count,4375,0.8264072534945222
+feature_volume,4043,0.7636947487721949

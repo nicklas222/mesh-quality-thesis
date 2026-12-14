@@ -1,0 +1,169 @@
+% Pure TikZ content for the GBDT training diagram.
+% Required in the main document preamble:
+%   \usepackage{amsmath}
+%   \usepackage{tikz}
+%   \usetikzlibrary{arrows.meta,calc,positioning}
+
+\begin{tikzpicture}[
+  font=\sffamily,
+  flow/.style={
+    -{Latex[length=1.4mm,width=1.0mm]},
+    draw=gbLine,
+    line width=0.75pt
+  },
+  feedback/.style={
+    -{Latex[length=2.0mm,width=1.35mm]},
+    draw=gbNavy,
+    line width=0.8pt
+  },
+  stage/.style={
+    draw=gbBorder,
+    fill=gbPaper,
+    line width=0.7pt,
+    minimum height=32mm,
+    align=center,
+    inner xsep=2.5mm,
+    inner ysep=3mm
+  },
+  stage title/.style={
+    font=\footnotesize\bfseries,
+    text=gbNavy,
+    align=center,
+    anchor=north
+  },
+  step tag/.style={
+    rectangle,
+    draw=gbNavy,
+    fill=gbNavy,
+    text=white,
+    font=\tiny\bfseries,
+    minimum width=4.8mm,
+    minimum height=4.2mm,
+    inner sep=0pt
+  },
+  split node/.style={
+    circle,
+    draw=gbNavy,
+    fill=white,
+    line width=0.65pt,
+    minimum size=3.2mm,
+    inner sep=0pt
+  },
+  leaf/.style={
+    rectangle,
+    draw=gbSlate,
+    fill=gbFill,
+    line width=0.65pt,
+    minimum width=5.8mm,
+    minimum height=3.3mm,
+    inner sep=0pt
+  },
+  tree edge/.style={draw=gbNavy, line width=0.65pt}
+]
+
+% Restrained, print-friendly academic palette.
+\definecolor{gbNavy}{HTML}{26384A}
+\definecolor{gbSlate}{HTML}{5E6B78}
+\definecolor{gbLine}{HTML}{65717D}
+\definecolor{gbBorder}{HTML}{9AA3AC}
+\definecolor{gbPaper}{HTML}{FCFCFD}
+\definecolor{gbFill}{HTML}{E9EDF1}
+
+% --------------------------------------------------------------------------
+% Main boosting sequence: one horizontal process line with short connectors.
+% --------------------------------------------------------------------------
+\node[stage, minimum width=34mm] (current) at (1.6,0) {};
+\node[step tag, anchor=north west]
+  at (current.north west) {0};
+\node[stage title]
+  at ([yshift=-4.8mm]current.north)
+  {Current\\[-0.2ex] ensemble};
+\node[font=\small] at ([yshift=-1.0mm]current.center)
+  {$F_{m-1}(\mathbf x)$};
+\node[font=\scriptsize, text=gbSlate, anchor=south]
+  at ([yshift=2.8mm]current.south)
+  {$m=1:\;F_{m-1}=F_0$};
+
+\node[stage, minimum width=48mm] (residual) at (5.9,0) {};
+\node[step tag, anchor=north west]
+  at (residual.north west) {1};
+\node[stage title]
+  at ([yshift=-4.8mm]residual.north) {Pseudo-residuals};
+\node[font=\scriptsize, align=center]
+  at ([yshift=-1.2mm]residual.center) {%
+  $\displaystyle r_{i,m}=-\left[
+  \frac{\partial \ell\!\left(q_i,F(\mathbf x_i)\right)}
+       {\partial F(\mathbf x_i)}
+  \right]_{F=F_{m-1}}$
+};
+
+\node[stage, minimum width=32mm] (treebox) at (10.2,0) {};
+\node[step tag, anchor=north west]
+  at (treebox.north west) {2};
+\node[stage title]
+  at ([yshift=-4.8mm]treebox.north) {Fit tree $h_m$};
+
+% Monochrome decision-tree glyph.
+\coordinate (tr) at ([yshift=-0.6mm]treebox.center);
+\node[split node] (t0) at ([yshift=3.8mm]tr) {};
+\node[split node] (t1) at ([xshift=-6mm,yshift=-1.0mm]tr) {};
+\node[split node] (t2) at ([xshift=6mm,yshift=-1.0mm]tr) {};
+\node[leaf] (l1) at ([xshift=-9mm,yshift=-6.2mm]tr) {};
+\node[leaf] (l2) at ([xshift=-3mm,yshift=-6.2mm]tr) {};
+\node[leaf] (l3) at ([xshift=3mm,yshift=-6.2mm]tr) {};
+\node[leaf] (l4) at ([xshift=9mm,yshift=-6.2mm]tr) {};
+\draw[tree edge] (t0) -- (t1);
+\draw[tree edge] (t0) -- (t2);
+\draw[tree edge] (t1) -- (l1);
+\draw[tree edge] (t1) -- (l2);
+\draw[tree edge] (t2) -- (l3);
+\draw[tree edge] (t2) -- (l4);
+\node[font=\scriptsize, text=gbSlate, anchor=south]
+  at ([yshift=2.6mm]treebox.south)
+  {$h_m(\mathbf x_i)\approx r_{i,m}$};
+
+\node[stage, minimum width=40mm] (update) at (14.0,0) {};
+\node[step tag, anchor=north west]
+  at (update.north west) {3};
+\node[stage title]
+  at ([yshift=-4.8mm]update.north) {Update ensemble};
+\node[font=\small, align=center] at ([yshift=-1.4mm]update.center) {%
+  $F_m(\mathbf x)=F_{m-1}(\mathbf x)$\\[0.4ex]
+  ${}+\,\eta h_m(\mathbf x)$
+};
+
+% Short, collinear arrow segments form the main process line.
+\draw[flow] (current.east) -- (residual.west);
+\draw[flow] (residual.east) -- (treebox.west);
+\draw[flow] (treebox.east) -- (update.west);
+
+% Orthogonal feedback path; no curves or diagonal connectors.
+\draw[feedback]
+  (update.north) -- ++(0,8.5mm)
+  -- node[midway, above, font=\scriptsize\bfseries, text=gbNavy]
+     {If $m<M$: set $m\leftarrow m+1$}
+  ([yshift=8.5mm]current.north)
+  -- (current.north);
+
+% --------------------------------------------------------------------------
+% Final additive ensemble.
+% --------------------------------------------------------------------------
+\node[
+  draw=gbNavy,
+  fill=gbFill,
+  line width=0.85pt,
+  minimum width=100mm,
+  minimum height=18mm,
+  align=center
+] (final) at (8.4,-3.2) {%
+  \textbf{Final model after $M$ boosting steps}\\[1.0ex]
+  $\displaystyle F_M(\mathbf x)
+    =F_0(\mathbf x)+\eta\sum_{m=1}^{M}h_m(\mathbf x)$
+};
+
+% Orthogonal exit from the main process line.
+\draw[flow]
+  (update.south) -- node[right, font=\scriptsize, text=gbSlate] {$m=M$}
+  (14.0,-3.2) -- (final.east);
+
+\end{tikzpicture}

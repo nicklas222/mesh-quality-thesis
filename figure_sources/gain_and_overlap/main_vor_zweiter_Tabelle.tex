@@ -1,0 +1,2621 @@
+% !TeX TXS-program:bibliography = txs:///biber
+\documentclass[a4paper,12pt]{scrreprt}
+
+% -------------------------------------------------
+% Sprache und Zeichenkodierung
+% Für die Verwendung mit pdfLaTeX
+% -------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+
+% -------------------------------------------------
+% Schriftbild und Seitenlayout
+% -------------------------------------------------
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{multirow}
+
+\geometry{
+    left=3cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\onehalfspacing
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+
+% -------------------------------------------------
+% Mathematik
+% -------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\setcounter{MaxMatrixCols}{20}
+
+% -------------------------------------------------
+% Abbildungen und Positionierung
+% -------------------------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{subcaption}
+
+% Consistent float spacing and enough text on pages with illustrations.
+\raggedbottom
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+
+% -------------------------------------------------
+% Tabellen
+% -------------------------------------------------
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{longtable}
+
+% -------------------------------------------------
+% TikZ
+% -------------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+% -------------------------------------------------
+% Literaturverzeichnis
+% -------------------------------------------------
+\usepackage[
+    backend=biber,
+    style=numeric,
+    sorting=none
+]{biblatex}
+
+\addbibresource{references.bib}
+
+% -------------------------------------------------
+% URLs und Verlinkungen
+% Möglichst weit hinten laden
+% -------------------------------------------------
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% -------------------------------------------------
+% Gliederung
+% -------------------------------------------------
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{%
+    \thesection.\arabic{subsection}%
+}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+\renewcommand{\theequation}{\arabic{equation}}
+
+% -------------------------------------------------
+% Dokumentinformationen
+% -------------------------------------------------
+\title{XYZ}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+
+\chapter*{Abstract}
+\begingroup
+\setstretch{1.1}
+\setlength{\parskip}{0.5em}
+
+In product development, numerical simulations enable components to be evaluated under mechanical loads. Compared with physical testing, simulation-based approaches can shorten development cycles and reduce costs. Finite element analysis (FEA) software predicts stress distributions within a component based on inputs such as loading conditions, geometry, and meshing settings. While loads and geometric properties are often well defined, selecting suitable meshing parameters usually requires considerable expertise. As the number of available options increases, the number of possible parameter combinations grows rapidly, making the configuration process particularly challenging for inexperienced users.
+
+This thesis develops and evaluates a Python-based workflow that recommends suitable meshing settings based on the geometric properties of computer-aided design (CAD) models. FreeCAD is used to extract 78 geometric descriptors that capture length, area, volume, shape, and size characteristics. To ensure scale invariance, dimensional descriptors are normalized using the corresponding power of the bounding-box diagonal.
+
+The workflow is evaluated on 500 geometries from the ABC Dataset (A Big CAD Model Dataset for Geometric Deep Learning). Two meshing parameters are evaluated at three levels each, resulting in nine possible setting combinations per geometry and 4,500 geometry--setting observations.
+
+Mesh quality is represented by two target variables: minimum and average mesh quality. Both values are provided by the proprietary Dr.Q/RESS software. Because its internal quality-calculation method is not publicly available, the reported values are treated as black-box outputs.
+
+Grouped cross-validation ensures that all observations belonging to one geometry are assigned exclusively to either the training or validation partition. For minimum mesh quality, the proposed pipeline achieves an out-of-fold coefficient of determination of \(R^2=0.4649\) and a root mean squared error (RMSE) of \(0.04295\). For average mesh quality, it achieves \(R^2=0.7802\) and an RMSE of \(0.03517\).
+
+The resulting recommendations identify the best-performing meshing configuration for \(29.0\%\) of the geometries. A constant baseline strategy, which selects the overall best configuration within each training fold, achieves a rate of \(11.4\%\). In addition, the mean minimum-quality regret, the quality loss relative to the best observed configuration, is reduced by approximately \(25\%\), from \(0.03277\) to \(0.02456\).
+
+\endgroup
+
+\newpage
+\tableofcontents
+\newpage
+
+\section*{Key terms}
+\addcontentsline{toc}{section}{Key terms}
+\label{sec:key-terms}
+The terms below distinguish the data partitions, model settings, and evaluation quantities used throughout this thesis.
+
+\begingroup
+\setstretch{1.12}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Term & Meaning in this thesis \\
+\midrule
+Geometry descriptor & Numerical property extracted from a CAD model before meshing. \\
+Candidate mesher setting & One of nine size-factor and maximum-refinement combinations evaluated for each geometry. \\
+Target & Observed minimum or average mesh quality reported by Dr.Q/RESS. \\
+Hyperparameter & Setting controlling how LightGBM learns, such as learning rate or leaf count. It is distinct from a mesher setting. \\
+Boosting iteration & One training step that adds a correction tree to the ensemble. \\
+Development data & Geometries available for model selection and refitting in an outer fold: approximately 450 of the 500 geometries. \\
+Training and validation data & The inner-fold partitions of the development data. Trees and imputation medians are fitted on training data. Validation predictions guide model selection. \\
+Held-out test data & Approximately 50 geometries excluded from all selection and fitting in an outer fold, then used to evaluate the selected pipeline. \\
+Grouped nested CV & Cross-validation with an inner model-selection loop and an outer evaluation loop. All nine rows of a geometry stay in the same partition. \\
+OOF prediction & Out-of-fold prediction for a geometry excluded from the corresponding outer training and selection process. \\
+Trial and early stopping & A trial tests one hyperparameter configuration. Early stopping limits the trees fitted within a trial. Trial pruning can end evaluation of a configuration before all inner folds finish. \\
+Regret & Observed minimum-quality loss relative to the best candidate in the same nine-setting grid. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\newpage
+
+\section{Introduction}
+Numerical simulations have become an essential part of engineering design and product development. They allow the behavior of components to be investigated before physical prototypes are manufactured. They support early design decisions, help to identify critical regions, and can reduce the number of experimental tests required during the development process \cite{HanLiu2020}. In structural and mechanical applications, the finite element method (FEM) is one of the most widely used numerical approaches. It is commonly applied to estimate stresses, deformations, and other mechanical responses of complex geometries.
+The reliability of FEM simulations depends not only on the chosen material model, boundary conditions, and solver settings, but also on the quality of the underlying mesh. During meshing, a continuous geometry is discretized into a finite number of elements, which form the numerical basis for solving the governing equations. Poorly shaped elements, inadequate local refinement, or unsuitable global element sizes can therefore have a direct influence on the quality and robustness of the numerical results. If the mesh quality is insufficient, the resulting simulation may become inaccurate, numerically unstable, or computationally inefficient. 
+Selecting appropriate meshing parameters becomes more difficult as the complexity and geometric variation of the components increase. Although modern mesh generators automate much of the meshing process, defining and assessing suitable settings may still require considerable expert input \cite{Lo2002}. This effort becomes increasingly time-consuming when many geometries or parameter combinations have to be evaluated. Predicting suitable settings from the available geometry data could reduce the required manual intervention and provide a more consistent preprocessing procedure.
+Previous studies have applied machine learning to predict local mesh densities from geometric and problem-specific information and to assess the quality of generated meshes \cite{ZhangEtAl2020}. Building on these approaches, this thesis investigates the relationship between geometric features extracted from STEP files and the mesh quality obtained with different combinations of mesher settings. The resulting data are used to determine whether suitable parameter combinations can be recommended for a given geometry.
+This thesis trains two separate gradient-boosted decision-tree regressors using LightGBM. One predicts the minimum mesh quality, and the other predicts the average mesh quality. Their predictions are evaluated with respect to numerical accuracy and their ability to identify a suitable candidate setting. Furthermore, the influence of individual geometric features is analysed to identify the characteristics that are most relevant to the predictions and determine whether a reduced feature set can retain model performance.
+The central research question is whether LightGBM regressors can predict minimum and average mesh quality from geometric descriptors and candidate mesher settings and whether these predictions support the selection of suitable settings for unseen geometries.
+\newpage
+
+\section{Theoretical background}
+This section introduces the fundamental principles of the Finite Element Method (FEM). Subsequently, Gradient Boosted Decision Trees (GBDTs), which constitute the underlying framework of the machine learning model LightGBM, are presented. The available approaches for model fine-tuning, with a particular focus on hyperparameter selection, are then discussed, followed by the corresponding model evaluation methodology. Finally, sample-size learning curves are introduced as a means of assessing the expected performance gains achievable through the availability of additional training data and providing insight into the model's potential for further improvement.
+\Needspace{6\baselineskip}
+\subsection{Finite element method}\label{sec:fem}
+
+The finite element method (FEM) is a numerical method for approximating
+physical behaviour, such as the deformation of a loaded component. A real
+body has a continuous displacement field: in principle, a displacement must
+be determined at every point. FEM makes this problem manageable by dividing
+the body into a finite number of smaller regions called \emph{elements}.
+Together, these elements form a \emph{mesh}, and their connection points are
+called \emph{nodes} \cite{AxelssonBarker2001,Gosz2017}.
+
+In a displacement-based structural analysis, the primary unknowns are the
+displacements at the nodes. Within an element, \emph{shape functions}
+interpolate between these nodal values. They define how much each node
+contributes to the displacement at an interior point. Neighbouring elements
+share nodal values, so the individual approximations form a continuous
+displacement field across the mesh.
+
+Figure~\ref{fig:fem_analysis_example} illustrates the main steps using a
+beam fixed at one end and loaded at the other. The geometry, material,
+supports, and loads define the physical problem. After meshing, the element
+contributions are assembled into a system of equations. For a linear
+structural problem, this system is written as
+\(\mathbf K\mathbf d=\mathbf f\), where \(\mathbf K\) is the stiffness
+matrix, \(\mathbf d\) contains the unknown nodal displacements, and
+\(\mathbf f\) represents the applied forces. Boundary conditions specify
+the constrained displacements. Solving the system gives the nodal values, from which strains and stresses are then obtained using the displacement field and material law \cite{Gosz2017}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\linewidth]{figures/theory_clarity_20261006/fem_workflow_ohne_fusszeile.png}
+    \caption{Main steps of a displacement-based finite element analysis.}
+    \label{fig:fem_analysis_example}
+\end{figure}
+
+The mesh therefore provides the spatial basis for the approximation. Its
+resolution and element shapes influence what can be represented, but the
+accuracy of an FEM result also depends on the physical model, material law,
+loads, and boundary conditions. This thesis examines generated meshes and
+their reported geometric quality. It does not solve a structural problem or
+measure the error of an FEM solution. The following sections explain the
+element geometry and meshing decisions relevant to that narrower task.
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+\subsection{Linear tetrahedra and geometric mapping}
+
+A tetrahedron is a three-dimensional element with four vertices, six edges,
+and four triangular faces. It can be used to fill complex solid geometries
+with a volume mesh. The four-node linear tetrahedron, abbreviated TET4,
+has straight edges and planar faces. Its four nodes must not lie in one plane, as this would give the element zero volume. In structural analysis, each
+node can move in the three spatial directions. A TET4 therefore has twelve
+translational degrees of freedom, as shown in Figure~\ref{fig:tet4-element}.
+The node positions are denoted by
+\(\mathbf{x}_i=(x_i,y_i,z_i)^{\mathrm T}\), and their displacements by
+\(\mathbf{d}_i=(u_i,v_i,w_i)^{\mathrm T}\).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{tet4_displacement_exact.pdf}
+    \caption{Four-node linear tetrahedral element with the nodal displacement
+    components \(u_i\), \(v_i\), and \(w_i\) in the global \(x\)-, \(y\)-,
+    and \(z\)-directions.}
+    \label{fig:tet4-element}
+\end{figure}
+
+\emph{Linear} refers to the interpolation inside the element. The
+displacement varies linearly with position rather than being known
+independently at every interior point. To describe this interpolation for
+tetrahedra of different sizes and shapes, it is convenient to start with
+one simple \emph{reference tetrahedron}. Its vertices are
+\((0,0,0)\), \((1,0,0)\), \((0,1,0)\), and \((0,0,1)\).
+The local coordinates \(\boldsymbol{\xi}=(\xi,\eta,\zeta)^{\mathrm T}\)
+satisfy \(\xi,\eta,\zeta\geq0\) and \(\xi+\eta+\zeta\leq1\).
+The corresponding shape functions are \cite{Gosz2017}
+\begin{equation}
+ \widehat N_1=1-\xi-\eta-\zeta,\qquad
+ \widehat N_2=\xi,\qquad \widehat N_3=\eta,\qquad \widehat N_4=\zeta.
+ \label{eq:reference-tet-shape-functions}
+\end{equation}
+\begin{samepage}
+These functions act as weights. At a vertex, its own weight is one and
+the other three are zero. Inside the element, the weights are non-negative
+and sum to one. At the centroid, all four weights are \(1/4\), so the
+interpolated displacement is the average of the four nodal displacements.
+\par\end{samepage}
+
+The same weights also locate a point in the actual element. The
+\emph{geometric mapping} transfers the reference tetrahedron to the
+tetrahedron in the mesh:
+\begin{equation}
+ \mathbf{x}(\boldsymbol{\xi})=\sum_{i=1}^4\widehat N_i\mathbf{x}_i,
+ \qquad
+ \mathbf{u}(\boldsymbol{\xi})=\sum_{i=1}^4\widehat N_i\mathbf{d}_i.
+ \label{eq:tet4-displacement-interpolation}
+\end{equation}
+The first expression maps positions, while the second interpolates
+displacements. Both are linear in the local coordinates. Consequently,
+the displacement gradient and the small-strain tensor are constant within
+one TET4. A mesh needs enough elements to approximate a strain field that
+changes across a component. Its planar faces also approximate curved CAD
+surfaces piece by piece.
+
+The mapping is described by the \emph{Jacobian matrix}
+\(\mathbf J_e\). Its columns are the three edges starting at node~1:
+\begin{equation}
+ \mathbf J_e=\frac{\partial\mathbf{x}}{\partial\boldsymbol{\xi}}
+ =\begin{bmatrix}\mathbf{x}_2-\mathbf{x}_1 &
+ \mathbf{x}_3-\mathbf{x}_1 & \mathbf{x}_4-\mathbf{x}_1\end{bmatrix},
+ \qquad V_e=\frac{|\det\mathbf J_e|}{6}.
+ \label{eq:tet4-jacobian}
+\end{equation}
+The determinant measures the signed volume scaling of the mapping. Its
+absolute value divided by six is the tetrahedral volume \(V_e\).
+
+\begin{samepage}
+A shape-function gradient describes how the function changes in each
+spatial direction. These gradients are needed to calculate displacement
+gradients and strains in the actual element. The derivatives with respect
+to the reference coordinates must therefore be converted to derivatives
+with respect to the physical coordinates \(x\), \(y\), and \(z\).
+For an element with non-zero volume, \(\mathbf J_e\) is invertible, and
+the chain rule gives
+\begin{equation}
+ \nabla_{\mathbf x}N_i
+ =\begin{bmatrix}
+   \dfrac{\partial N_i}{\partial x}\\[10pt]
+   \dfrac{\partial N_i}{\partial y}\\[10pt]
+   \dfrac{\partial N_i}{\partial z}
+  \end{bmatrix}
+ =\left(\mathbf J_e^{-1}\right)^{\mathrm T}
+  \begin{bmatrix}
+   \dfrac{\partial\widehat N_i}{\partial\xi}\\[10pt]
+   \dfrac{\partial\widehat N_i}{\partial\eta}\\[10pt]
+   \dfrac{\partial\widehat N_i}{\partial\zeta}
+  \end{bmatrix},
+ \qquad i=1,\ldots,4.
+ \label{eq:tet4-gradient-map}
+\end{equation}
+\par\end{samepage}
+Here, \(\left(\mathbf J_e^{-1}\right)^{\mathrm T}\) is the transpose of
+the inverse Jacobian matrix. It accounts for the size, shape, and
+orientation of the actual tetrahedron.
+
+This relation explains why element shape matters. If a tetrahedron becomes
+very flat relative to its edge lengths, some shape functions change from
+zero to one over a very short distance. Their gradients therefore become
+large, and the Jacobian matrix approaches a singular matrix.
+
+The transformed derivatives form the \emph{strain--displacement matrix}
+\(\mathbf B_e\). For a TET4, this is a \(6\times12\) matrix mapping the
+12 nodal displacement components in \(\mathbf d_e\) to the six
+engineering-strain components in \(\boldsymbol\varepsilon_e\). In
+small-strain linear elasticity, the element strains and stresses are
+\cite{Gosz2017}
+\begin{equation}
+ \boldsymbol\varepsilon_e=\mathbf B_e\mathbf d_e,
+ \qquad
+ \boldsymbol\sigma_e=\mathbf D\boldsymbol\varepsilon_e,
+ \label{eq:tet4-strain-displacement}
+\end{equation}
+where \(\mathbf D\) is the constitutive matrix. Thus, element geometry
+directly affects the computed strains and stresses through \(\mathbf B_e\).
+
+Large entries in \(\mathbf B_e\) can amplify errors in nodal displacements.
+An ill-conditioned geometric mapping can also make its computed entries
+sensitive to coordinate perturbations and numerical roundoff. To first
+order, perturbations in both quantities give
+\begin{equation}
+ \Delta\boldsymbol\varepsilon_e\approx
+ \mathbf B_e\Delta\mathbf d_e+\Delta\mathbf B_e\mathbf d_e.
+ \label{eq:tet4-strain-sensitivity}
+\end{equation}
+This identity distinguishes displacement errors from errors in the
+computed strain--displacement matrix. Both can produce large local strain
+errors, which propagate to stresses through the material law. The same
+derivatives enter the element stiffness matrix and can also impair the
+conditioning of the global system \cite{Gosz2017,Shewchuk2002IMR}.
+
+Even with exact nodal values and exact arithmetic, a distorted element can
+give a poor approximation of the gradient of a non-linear displacement
+field. Shewchuk identifies gradient interpolation error as often the
+governing criterion for element quality. It can grow without bound as
+element angles approach \(180^{\circ}\) \cite{Shewchuk2002IMR}.
+For strain- and stress-based assessment, this loss of derivative accuracy
+can therefore be a dominant practical consequence of poor element shape.
+Poor shape does not by itself imply an incorrectly implemented
+\(\mathbf B_e\): a non-degenerate TET4 still reproduces an affine
+displacement field exactly. The concern is derivative approximation and
+sensitivity to perturbations, with the severity depending on the field
+and the element's orientation \cite{Gosz2017,Shewchuk2002IMR}.
+
+Simply making a well-shaped element smaller has a different effect: its
+volume decreases, but its shape is preserved. Small volume alone is
+therefore not evidence of poor quality. The distinction between size and
+shape is central to the mesh-quality measures in
+Section~\ref{sec:quality-measures}.
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+\subsection{Mesh generation}
+
+Mesh generation converts a geometric description into the nodes and
+elements needed for a numerical analysis. A CAD model describes surfaces, edges, and their connections, but does not already contain a finite element volume mesh. For a tetrahedral mesh, the boundary is represented by
+triangular faces and the interior is filled with tetrahedra. The elements must fit together to represent the intended domain. Small gaps in imported CAD geometry can arise from differing modelling tolerances and cannot always be eliminated completely. Such gaps require treatment within a suitable geometric tolerance. They are distinct from unintended gaps or overlaps between elements in the resulting volume mesh \cite{CubitGeometryRepair}.
+
+The mesher decides where to place nodes and which nodes to connect.
+Element-size controls guide the resolution, while geometric features
+constrain the boundary representation. A large planar face can often be
+represented more coarsely than a small curved feature. Automatic meshers
+therefore commonly use curvature and proximity controls
+\cite{SimmetrixMeshGeneration}.
+
+Finite element meshes can be generated by several algorithm families.
+For triangular and tetrahedral meshes, these include Delaunay-based,
+\emph{advancing-front}, and \emph{octree} methods. Advancing-front methods
+build elements progressively inward from a discretised boundary, updating
+the active front as the domain is filled. Octree methods recursively
+subdivide spatial cells, adapt them to the boundary, and use the resulting
+subdivision to construct elements. For quadrilateral and hexahedral
+meshes, mapped and sweeping methods are further options when the geometry
+permits them. Practical generators may combine techniques and apply
+smoothing or topological changes to improve the resulting mesh
+\cite{Owen1998,Lo2002}.
+
+Delaunay triangulation is one approach within this wider range. The
+following example illustrates its connectivity criterion. A complete
+mesh-generation algorithm also needs point placement and boundary handling
+\cite{Owen1998}. In two dimensions, three triangle vertices define a
+\emph{circumcircle}. The Delaunay condition requires that no other input
+point lie strictly inside this circle. Figure~\ref{fig:delaunay} shows
+four fixed vertices: the initial diagonal violates the condition, and
+flipping it produces two triangles with empty circumcircles. For a fixed
+planar point set, Delaunay triangulation maximises the smallest triangle
+angle, although an unfavourable point distribution can still force small
+angles \cite{TetGenManual}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/theory_clarity_20261006/delaunay_edge_flip.pdf}
+    \caption{A two-dimensional edge flip illustrating the Delaunay
+    empty-circle condition.}
+    \label{fig:delaunay}
+\end{figure}
+
+In three dimensions, the corresponding condition uses a tetrahedron's
+circumsphere. It still permits almost flat \emph{slivers}, and an
+unconstrained construction need not preserve a CAD boundary. Good volume
+meshing therefore also requires boundary constraints and quality
+improvement \cite{Si2015,TetGenManual}. The preceding discussion describes general principles of mesh refinement.
+It does not identify the internal refinement and stopping rules of the
+Simmetrix mesher used through Dr.Q/RESS in this study
+(Section~\ref{sec:meshing-experiment}).
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+\subsection{Mesh refinement and mesh quality}
+\label{sec:mesh-refinement-background}
+
+Generating a mesh establishes the element connectivity, but it does not
+by itself determine how finely every part of the geometry should be
+represented. A mesh that is adequate on a broad planar region may be too
+coarse near a curved surface or a narrow feature. \emph{Mesh refinement}
+increases resolution by introducing smaller elements where more detail is
+needed. The mesher settings influence this process, while mesh-quality
+measures describe selected properties of the resulting elements.
+
+\Needspace{5\baselineskip}
+\subsubsection{Resolution and the influence of mesher settings}
+
+Refinement can be global or local. \emph{Global refinement} reduces element sizes throughout the domain, whereas \emph{local refinement} concentrates smaller elements in selected regions. Figure~\ref{fig:global-local-refinement}
+illustrates the difference. Geometry-based refinement can help represent
+curvature, short edges, and narrow gaps. Solution-adaptive refinement uses
+information from a physical analysis, such as an estimated solution error
+\cite{Lo2002}. This thesis evaluates mesh generation using the minimum and average element-quality scores reported by the software. No subsequent finite element simulation is performed. The study therefore does not compare errors in displacement or stress, assess solution convergence, or evaluate refinement driven by a physical solution error.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/theory_clarity_20261006/global_local_refinement.pdf}
+    \caption{Global and local refinement of the same two-dimensional
+    domain.}
+    \label{fig:global-local-refinement}
+\end{figure}
+
+\begin{samepage}
+The \emph{size factor} sets the overall scale of the characteristic element
+size. A smaller factor generally requests a finer mesh, while a larger
+factor permits a coarser one. The values \(0.5\), \(1.0\), and \(2.0\)
+used in this study therefore vary the general resolution. They are relative
+controls rather than element lengths in millimetres. Local geometric
+requirements can still make element sizes vary across the component.
+\par\end{samepage}
+
+The \emph{maximum refinement} setting limits the extent of automatic
+refinement. A higher limit gives the mesher more scope to add detail where
+needed. The tested values \(5\), \(10\), and \(20\) are upper bounds,
+rather than required numbers of refinements. Increasing the limit may have
+little effect if the mesh already satisfies the refinement criteria.
+
+An \emph{angle criterion} can guide how finely curved geometry is
+represented: in a typical curvature-based control, a stricter allowed
+angular change requires smaller surface elements \cite{SimmetrixMeshGeneration}.
+The refinement angle in the present experiment is held at \(20^{\circ}\),
+so this control is not varied. 
+
+These controls act together. A finer general size can already resolve
+features that would need additional refinement in a coarser mesh, whereas
+a higher refinement limit can allow more local detail while keeping the
+general size factor unchanged. The outcome depends on the geometry.
+More, smaller elements increase resolution and usually computational cost,
+but they need not have better shapes. The controlled grid is specified in
+Section~\ref{sec:meshing-experiment}.
+
+\begin{samepage}
+\Needspace{5\baselineskip}
+\subsubsection{Element measures and mesh-level summaries}
+\label{sec:quality-measures}
+
+Resolution describes how finely the domain is subdivided. Shape quality
+describes properties such as flattening, stretching, or orientation of the
+individual elements. The two must be assessed separately: a fine mesh can
+contain poorly shaped tetrahedra. A geometric quality score describes selected properties of an element.
+It does not by itself establish the accuracy of a finite element solution.
+Solution accuracy also depends, for example, on mesh resolution, boundary
+conditions, and the physical quantity of interest
+\cite{Shewchuk2002IMR}.
+\par\end{samepage}
+
+Geometric quality measures express selected aspects of shape, size, or
+orientation. They use different reference values, so their numerical values
+must be interpreted using their respective definitions \cite{Knupp2001}.
+The following two examples both describe tetrahedral shape, but retain
+different information about element orientation. For positive
+geometric volume \(V_e\) from Equation~\eqref{eq:tet4-jacobian} and the six
+edge lengths \(l_{e,k}\), the inverse Aspect Ratio Gamma is
+\cite{Parthasarathy1994,Stromberg2023}
+\begin{equation}
+ q_e^{\mathrm{ARG}}=
+ \frac{216V_e}{\sqrt{3}\left(\sum_{k=1}^6l_{e,k}^2\right)^{3/2}}
+ \in[0,1].
+ \label{eq:inverse-aspect-ratio-gamma}
+\end{equation}
+Zero denotes degeneracy and one a regular tetrahedron.
+This measure compares the tetrahedron's positive volume with a quantity
+derived from all six edge lengths.
+Flattening reduces the volume relative to the edge lengths and drives the
+score towards zero. Uniform scaling leaves the ratio unchanged. Because
+\(V_e\) is positive geometric volume, reversing the vertex ordering does not
+change the score. The measure therefore describes shape without recording
+the sign of the element orientation.
+
+Figure~\ref{fig:tetrahedron-shape-degeneracy} illustrates several ways in
+which tetrahedra can approach degeneracy. In particular, a sliver can have
+well-separated vertices but almost no volume, so edge lengths alone do not
+adequately describe element shape \cite{AlliezEtAl2005}.
+The rightmost sliver has four nearly cocircular vertices.
+\input{figures/literature_tetrahedron_shapes}
+
+\begin{samepage}
+An orientation-sensitive example is the scaled Jacobian. At vertex \(i\),
+let \(\mathbf e_{i1},\mathbf e_{i2},\mathbf e_{i3}\) be the incident edge
+vectors, ordered consistently with a positive reference orientation. Then
+\cite{LobosEtAl2022,Stromberg2023}
+\begin{equation}
+ \begin{gathered}
+ J_{\mathrm s,i}=
+ \frac{(\mathbf e_{i1}\times\mathbf e_{i2})\cdot\mathbf e_{i3}}
+ {\|\mathbf e_{i1}\|_2\|\mathbf e_{i2}\|_2\|\mathbf e_{i3}\|_2}
+ ,\\[5pt]
+ q_e^{\mathrm{SJ}}\equiv J_{\mathrm s,e}=\min_{i=1,\ldots,4}J_{\mathrm s,i},
+ \qquad -1\leq q_e^{\mathrm{SJ}}\leq\frac{\sqrt{2}}{2}.
+ \end{gathered}
+ \label{eq:scaled-jacobian}
+\end{equation}
+\par\end{samepage}
+At each vertex, the scaled Jacobian compares the signed volume formed by
+the three incident edge vectors with the product of their lengths. The
+normalisation removes the effect of uniform scaling. Nearly coplanar edge
+vectors give a value near zero. A negative value indicates reversed
+orientation under the stated ordering. Taking the minimum over the vertices
+retains the smallest corner value. The regular tetrahedron has
+\(J_{\mathrm s,e}=\sqrt{2}/2\) under this unrescaled definition.
+Some published definitions include an additional factor of \(\sqrt{2}\), so that a regular tetrahedron has value one \cite{VerdictTetMetric}. Equation~\eqref{eq:scaled-jacobian} uses the unrescaled convention.
+
+The measures are complementary because they retain different information,
+although both can indicate flattening. The inverse Aspect Ratio Gamma uses
+positive volume and all six edge lengths. The scaled Jacobian also retains
+the orientation sign of the corner edge vectors. For example, exchanging two
+vertex labels leaves the geometric shape and inverse Aspect Ratio Gamma
+unchanged, but reverses the orientation sign under the specified convention.
+Neither measure alone establishes the accuracy
+of a physical solution.
+
+For a mesh \(\mathcal T\) of \(N_e\) elements, minimum and average quality are defined separately for each measure:
+\begin{equation}
+ \begin{aligned}
+ q_{\min}^{\mathrm{ARG}}&=\min_{e\in\mathcal T}q_e^{\mathrm{ARG}},
+ & q_{\mathrm{avg}}^{\mathrm{ARG}}&=\frac{1}{N_e}\sum_{e\in\mathcal T}q_e^{\mathrm{ARG}},\\[3pt]
+ q_{\min}^{\mathrm{SJ}}&=\min_{e\in\mathcal T}J_{\mathrm s,e},
+ & q_{\mathrm{avg}}^{\mathrm{SJ}}&=\frac{1}{N_e}\sum_{e\in\mathcal T}J_{\mathrm s,e}.
+ \end{aligned}
+ \label{eq:mesh-quality-summaries}
+\end{equation}
+The signed scaled Jacobian can also be negative, so this positive interval does not apply to it without an additional orientation restriction.
+
+The minimum exposes the worst element, whereas the average describes the overall element population and can conceal a small number of poor elements. These
+summaries are therefore complementary. Their values can also change when
+refinement changes the element population, even without a corresponding
+improvement in solution accuracy. The measures above explain geometric quality in general but are not claimed to be the internal formula used for the mesher's recorded targets. 
+
+
+\Needspace{6\baselineskip}
+\subsection{Geometry representation and learning-assisted meshing}
+\label{sec:geometry-ml-background}
+
+Machine learning can support mesh generation at several stages
+\cite{LeiEtAl2023}. For example, \emph{MeshingNet} predicts local mesh
+densities from geometric and problem-specific information using error-based
+training data \cite{ZhangEtAl2020}. Sprave and Drescher instead classify the
+quality of existing mesh elements based on expert assessments, element
+properties, and adjacency information \cite{SpraveDrescher2021}. This thesis
+considers a third application: predicting the mesh quality produced by a
+candidate mesher configuration before the corresponding mesh is generated.
+
+To enable such predictions, CAD geometries must first be transformed into fixed-length numerical representations suitable for machine learning models. This requires extracting and interpreting geometric information that is relevant to the prediction task. In CAD systems, this information is typically described by two complementary concepts: boundary representation (B-Rep) and topology. B-Rep defines a solid through its faces, edges, and vertices, while topology specifies how these entities are connected. Together, they provide a complete description of the geometry and form the basis for feature extraction. Furthermore, these descriptors can be used to compare the characteristics of the complete ABC dataset with those of the subset investigated in this thesis \cite{koch2019abc}.
+
+However, this abstraction also reduces the complexity of the analysed geometries. Consequently, geometrically different models may exhibit similar statistical properties despite having different arrangements. The usefulness of a descriptor therefore depends on whether it retains sufficient information for the intended prediction task. 
+
+After the geometry descriptors have been defined, the mesher control variables
+are added as a second set of inputs. Let \(\mathbf{z}_g\) denote the descriptor
+vector of geometry \(g\), and let \(\boldsymbol{\theta}_s\) denote candidate
+mesher configuration \(s\). The surrogate model is then expressed as
+
+\begin{equation}
+    \widehat q_g(\boldsymbol{\theta}_s)
+    = f\!\left(\mathbf{z}_g,\boldsymbol{\theta}_s\right),
+    \label{eq:surrogate-quality-model}
+\end{equation}
+
+where \(\widehat q_g(\boldsymbol{\theta}_s)\) is the predicted mesh quality for
+geometry \(g\) under configuration \(\boldsymbol{\theta}_s\). The model is
+evaluated for every candidate configuration, and the resulting predictions are
+used to rank the candidates. Small prediction errors may lead to an incorrect ranking, particularly when
+the actual mesh qualities of the candidate configurations are very similar.
+If the absolute prediction error is bounded by \(\varepsilon\) for every
+candidate, the resulting quality loss satisfies
+
+\begin{equation}
+    0 \leq q_g(\boldsymbol{\theta}^{*})
+    - q_g(\widehat{\boldsymbol{\theta}})
+    \leq 2\varepsilon.
+    \label{eq:surrogate-regret-bound}
+\end{equation}
+
+The quality loss of the selected candidate is therefore bounded by twice the
+maximum prediction error. The factor \(2\) arises because the optimal
+candidate may be underestimated by \(\varepsilon\), while the selected
+candidate may be overestimated by the same amount. However, this error bound
+cannot be guaranteed for every evaluated geometry. Recommendation quality
+must therefore be assessed separately from prediction accuracy.
+
+\input{sections/machine_learning_system}
+\newpage
+\FloatBarrier
+\Needspace{6\baselineskip}
+\subsection{Generalisation and performance assessment}
+\label{sec:generalisation-theory}
+
+Applying these concepts requires a clear evaluation framework that
+defines how the available data are separated and how model performance is
+measured. This section first describes the validation procedure and then
+introduces the metrics used to quantify prediction and recommendation quality.
+
+\Needspace{5\baselineskip}
+\subsubsection{Validation, generalisation, and evaluation}
+
+Before describing the evaluation procedure, the roles of the three data
+partitions are briefly outlined. Generalisation refers to the model's
+performance on previously unseen geometries. Training data are used to fit the
+model, validation data guide model selection, and test data provide an
+independent assessment of the selected procedure
+\cite[Chapter~7]{hastie2009elements}.
+
+To maximise the value of the dataset, cross-validation (CV) is
+used. CV divides the dataset into several non-overlapping subsets, referred to
+as \emph{folds}. In each round, one fold is held out for validation, while the
+remaining folds are used for training. This process is repeated until every
+fold has been held out once, and the resulting validation scores are combined
+\cite[Chapter~7]{hastie2009elements}. Because every geometry occurs with nine
+mesher settings, all observations belonging to the same geometry remain in the
+same fold.
+
+However, when many hyperparameter configurations are evaluated on the same
+validation data, at least one configuration may obtain an unusually favourable
+score by chance. Selecting this configuration and reporting the same validation
+score can therefore overestimate its future performance
+\cite{CawleyTalbot2010}. Nested cross-validation reduces this problem by
+separating hyperparameter selection from the independent performance assessment
+shown in Figure~\ref{fig:nested-cross-validation}.
+
+At the beginning of each outer iteration, one fold is kept completely separate
+and serves as the test fold. The remaining folds form the outer development
+data. Only these development data enter the inner cross-validation loop.
+
+Within the inner loop, the TPE algorithm proposes candidate hyperparameter
+configurations. Each proposed configuration is evaluated across the inner
+folds. The validation results are then averaged and returned to TPE, which uses
+them to guide the selection of subsequent configurations. After completing the
+optimisation process, the configuration with the best mean validation
+performance is selected \cite{BergstraEtAl2011}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\linewidth]
+        {figures/literature/automatminer_nested_cross_validation.png}
+    \caption{Nested cross-validation for hyperparameter selection. Reproduced
+    from the Automatminer documentation \cite{AutomatminerNestedCV}.}
+    \label{fig:nested-cross-validation}
+\end{figure}
+
+All preprocessing steps are fitted only on the respective training partition and
+subsequently applied unchanged to the corresponding validation or test fold
+\cite{ParvandehEtAl2020}. Predictions generated for observations excluded from
+fitting are referred to as \emph{out-of-fold} (OOF) predictions.  The combined
+outer OOF predictions estimate performance on unseen geometries from the
+investigated dataset and provide the basis for the regression-error and
+association metrics introduced in the following subsection.
+
+\FloatBarrier
+
+\Needspace{5\baselineskip}
+\subsubsection{Regression errors and association}
+\label{sec:regression-metrics-theory}
+
+Before introducing the metrics in detail, a brief overview is provided of
+where the different error-related functions and measures are used within the
+modelling workflow. During model training, the squared-error loss quantifies
+the error of individual predictions, while the regularised objective guides
+the construction of the LightGBM trees. Within the inner cross-validation
+loop, the mean validation RMSE serves as the criterion for hyperparameter
+selection. After model selection, RMSE and the other metrics introduced below
+are also applied to the combined outer OOF predictions to assess the
+performance of the selected procedure.
+
+The evaluation begins with scale-dependent regression-error metrics by
+introducing the mean absolute error (MAE) alongside the previously mentioned
+root mean squared error (RMSE). Both metrics quantify the magnitude of the
+deviations between observed and predicted target values while retaining the
+unit of the target variable. Given the observed values \(y_i\), the
+corresponding predictions \(\widehat y_i\), and \(m\) evaluation observations,
+MAE and RMSE are defined as
+
+\begin{equation}
+    \operatorname{MAE}
+    =
+    \frac{1}{m}
+    \sum_{i=1}^{m}
+    \left|y_i-\widehat y_i\right|,
+    \label{eq:mae}
+\end{equation}
+
+and
+
+\begin{equation}
+    \operatorname{RMSE}
+    =
+    \sqrt{
+        \frac{1}{m}
+        \sum_{i=1}^{m}
+        \left(y_i-\widehat y_i\right)^2
+    }.
+    \label{eq:rmse}
+\end{equation}
+
+MAE weights all errors linearly, whereas RMSE gives greater weight to large
+errors. Since both depend on the target scale, \(R^2\) complements them by
+relating the squared prediction error to the variation around the observed
+mean \(\overline y\):
+
+\begin{equation}
+ R^2=1-\frac{\sum_{i=1}^{m}(y_i-\widehat y_i)^2}
+                    {\sum_{i=1}^{m}(y_i-\overline y)^2}.
+ \label{eq:r2}
+\end{equation}
+
+Provided that the target variance is nonzero, perfect predictions yield an
+\(R^2\) value of one, the mean reference yields zero, and worse predictions
+can produce negative values \cite{ChiccoEtAl2021}.
+
+While \(R^2\) evaluates numerical prediction accuracy relative to the mean
+reference, the recommendation task also depends on whether observations with
+higher mesh quality generally receive higher predictions. Spearman rank correlation measures the monotonic association between observed and predicted values by applying Pearson's correlation calculation to their ranks. For \(m\) evaluation observations, Pearson's correlation coefficient is defined on the left-hand side, whereas Spearman's rank correlation coefficient is obtained by applying the same calculation to the corresponding ranks, as shown on the right-hand side \cite{Pearson1896,Spearman1904}.
+
+\begin{equation}
+    \begin{aligned}
+        r_{\mathrm{P}}
+        &= \frac{
+            \sum_{i=1}^{m}(y_i-\overline{y})
+            (\widehat{y}_i-\overline{\widehat{y}})
+        }{
+            \sqrt{\sum_{i=1}^{m}(y_i-\overline{y})^2}
+            \sqrt{\sum_{i=1}^{m}
+            (\widehat{y}_i-\overline{\widehat{y}})^2}
+        },
+        \qquad
+        \rho_{\mathrm{S}}
+        &= r_{\mathrm{P}}\!\left(
+            \operatorname{rank}(\mathbf{y}),
+            \operatorname{rank}(\widehat{\mathbf{y}})
+        \right).
+    \end{aligned}
+    \label{eq:pearson-spearman}
+\end{equation}
+
+
+Here, \(y_i\) and \(\widehat{y}_i\) denote the observed and
+predicted mesh quality of evaluation sample \(i\), while \(\overline{y}\) and \(\overline{\widehat{y}}\) represent
+their corresponding sample means. The vectors
+\(\mathbf{y} = (y_1,\ldots,y_m)\) and
+\(\widehat{\mathbf{y}} = (\widehat{y}_1,\ldots,\widehat{y}_m)\)
+contain all observed and predicted values.
+
+For Spearman correlation, a value close to one indicates that observed and
+predicted quality values have a similar overall ordering. Because the
+correlation is calculated across all pooled OOF observations, it does not
+directly evaluate the ordering of the nine candidate settings within each
+geometry. Therefore, to evaluate whether the predictions lead to suitable
+mesher choices, geometry-specific recommendation metrics are needed.
+
+\Needspace{5\baselineskip}
+\subsubsection{From predictions to decisions}
+\label{sec:recommendation-metrics-theory}
+
+For each geometry, the predicted quality values are used to rank the candidate
+mesher settings and identify the most promising one. The resulting recommendation
+is then assessed using the complementary hit-rate and regret metrics introduced
+below.
+
+The top-\(k\) hit rate counts a prediction as successful if an observed optimum
+is included among the first \(k\) candidates in the predicted ranking. However,
+several mesher settings may achieve almost identical observed quality values, so
+treating every non-optimal selection as a complete failure can be misleading.
+Therefore, the near-optimal hit rate also counts a prediction as successful if
+the quality difference from the observed optimum does not exceed a predefined
+quality difference tolerance (Regret).
+
+While the hit-rate measures indicate whether a recommendation satisfies a
+defined success criterion, they do not show how much quality is lost when the
+recommended setting differs from the optimum. Regret therefore measures the
+difference between the observed quality of the best available setting and that
+of the recommended setting. For geometry \(g\), it is defined as
+
+\begin{equation}
+    \operatorname{Regret}_g
+    =
+    \max_{s\in\mathcal{S}_g} q_{g,s}
+    -
+    q_{g,\widehat{s}_g}.
+    \label{eq:recommendation-regret}
+\end{equation}
+
+Here, \(\mathcal{S}_g\) denotes the set of candidate settings for geometry \(g\),
+\(q_{g,s}\) is the observed quality obtained with the best setting \(s\), and
+\(\widehat{s}_g\) is the setting recommended by the model. 
+
+These measures complement the regression metrics by evaluating the practical consequences of the model's
+predictions.
+
+
+\Needspace{6\baselineskip}
+\subsection{Sample-size learning curves}
+\label{sec:learning-theory}
+
+Beyond evaluating the model at a single training-set size, it is useful to examine how its performance changes as additional geometries become available.
+Learning curves illustrate this development by comparing training and validation performance across progressively larger subsets of the dataset.
+They show whether performance continues to improve as more geometries are added and whether a gap remains between the training and validation results.
+
+\Needspace{5\baselineskip}
+\subsubsection{Learning curves and the training--validation gap}
+
+A learning curve is constructed by repeatedly training the model on
+progressively larger subsets of the available data. Starting with a small
+subset, additional geometries are added at each step. For every subset size,
+the model is refitted, and its performance is evaluated on both the training
+subset and the corresponding validation data. The resulting scores are plotted
+against the number of training geometries, producing separate training and
+validation curves \cite{MohrVanRijn2024}. Formally, for a fixed learning procedure \(\mathcal{A}\), the expected
+prediction error on previously unseen geometries after training on \(n\)
+independent geometries is defined as
+
+\begin{equation}
+    \mathcal{R}(n)
+    =
+    \mathbb{E}_{D_n,g,s}
+    \left[
+        \ell\!\left(
+            q_{g,s},
+            \mathcal{A}(D_n)
+            \left(\mathbf{z}_g,\boldsymbol{\theta}_s\right)
+        \right)
+    \right].
+    \label{eq:expected-risk}
+\end{equation}
+
+Here, \(D_n\) denotes the training data obtained from \(n\) independent
+geometries. The vector \(\mathbf{z}_g\) contains the descriptors of geometry
+\(g\), while \(\boldsymbol{\theta}_s\) contains the mesher-control parameters
+of setting \(s\). The corresponding observed mesh quality is denoted by
+\(q_{g,s}\). Depending on the target model, this value represents either
+minimum or average mesh quality.. Finally \(\ell\) , denotes the selected loss function in our Thesis (Squared Error Loss).
+ 
+Because the model cannot be evaluated on every possible unseen geometry, its
+expected prediction error is estimated using held-out validation data. Comparing this estimate with
+performance on the training data yields the training--validation gap.
+
+A direct comparison of ordinary training and validation \(R^2\) values is
+difficult because each score uses the target variance of its own dataset. If
+these variances differ, similar prediction errors can result in different
+\(R^2\) values. An additional common-reference score is therefore calculated
+using the same target variance for both datasets:
+
+\begin{equation}
+    R_{\mathrm{ref},D}^2
+    =
+    1-
+    \frac{\operatorname{MSE}_D}{V},
+    \label{eq:r2-common-reference}
+\end{equation}
+
+where \(D\) denotes either the training or validation dataset and
+\(\operatorname{MSE}_D\) is its mean squared error. The reference variance
+\(V\) is calculated once from the corresponding target values of the complete
+study cohort and is then kept fixed for both datasets. Consequently,
+differences between the two reference scores result from differences in
+prediction error rather than from different target variances. This score is
+used only for comparison and is reported separately from ordinary \(R^2\).
+
+The plotted performance scores can exhibit different trends as the number of training geometries increases. To describe these trends and estimate model performance beyond the observed data range, suitable curve models must be selected while accounting for their underlying assumptions and limitations.
+
+\FloatBarrier
+
+\Needspace{5\baselineskip}
+\subsubsection{Parametric Learning Curve Models}
+
+To describe how performance changes as more geometries are added, parametric
+functions are fitted to the loss \(L(n)=1-R^2(n)\), where \(n\) is the number
+of training geometries. Lower values for \(L(n)\)therefore indicate better performance.
+The relative training size is defined as
+
+\[
+    x=\frac{n}{n_{\mathrm{ref}}},
+\]
+
+with \(n_{\mathrm{ref}}=50\). Consequently, \(x=1\) represents 50 training
+geometries, while \(x=2\) represents 100. This sequence of increasing training sizes provides the basis for forward
+checking. In each forward check, a curve is fitted to the earlier observed
+training sizes and used to predict model performance at the next, larger
+training size \cite{MohrVanRijn2024}. This procedure is used to assess the
+short-range extrapolation ability of the fitted curve. Five candidate curve
+families are evaluated:
+
+\begin{align}
+    L_{\mathrm{pow}}(n)
+    &=c+a x^{-b},
+    &
+    L_{\mathrm{exp}}(n)
+    &=c+a\exp[-(x-1)/\tau],
+    \notag\\
+    L_{\log}(n)
+    &=a+b\log x,
+    &
+    L_{\mathrm{const}}(n)
+    &=c,
+    \notag\\
+    L_{\mathrm{VAP3}}(n)
+    &=\exp[a+b/x+c\log x].
+    &&
+    \label{eq:learning-families}
+\end{align}
+
+The power and exponential models describe diminishing improvements and approach
+the offset \(c\). The logarithmic model captures a local trend but may
+eventually predict an inadmissible negative loss. VAP3 permits more flexible,
+including nonmonotonic, shapes, while the constant model represents no further
+improvement. These alternatives reflect the variety of empirical learning
+curves \cite{VieringLoog2023}.
+
+Figure~\ref{fig:learning-curve-extrapolation-example} illustrates these
+differences using synthetic observations. The fitting range ends at \(n=400\),
+and predictions beyond this point depend on the assumed curve family. The
+figure extends the comparison of Brumen et al.~\cite[Fig.~3]{BrumenEtAl2021}.
+
+\input{figures/learning_extrapolation_families}  
+
+
+In summary, learning curves estimate the potential improvement in predictive performance achievable through the inclusion of additional geometries. However, they do not provide insight into how the LightGBM model utilizes the available features. Therefore, the final subsection investigates model interpretation and feature selection to assess the influence of individual parameters on the model predictions.
+
+\Needspace{6\baselineskip}
+\subsection{Model interpretation and feature selection}
+\label{sec:interpretation-theory}
+\label{sec:interpretation-protocol}
+
+While predictive metrics quantify the accuracy of a model, they do not explain
+how individual input features contribute to its predictions. To address this
+limitation, two complementary interpretation methods, SHAP (SHapley Additive
+exPlanations) and gain importance, are combined with an iterative
+feature-selection procedure \cite{Kaneko2022,LundbergLee2017}. 
+
+\paragraph{SHAP}
+
+is used to explain how individual model predictions are formed. The
+method decomposes a prediction into a baseline value and a set of
+feature-specific contributions \cite{LundbergLee2017}:
+
+\begin{equation}
+    f(\mathbf{x})
+    =
+    \phi_0
+    +
+    \sum_{j=1}^{p}\phi_j(\mathbf{x}),
+    \label{eq:shap-decomposition}
+\end{equation}
+
+where \(f(\mathbf{x})\) denotes the model prediction for input
+\(\mathbf{x}\), \(\phi_0\) represents the baseline prediction before
+accounting for the specific feature values of the input, and
+\(\phi_j(\mathbf{x})\) denotes the contribution of feature \(j\) to the
+prediction relative to this baseline.
+Positive SHAP values increase the prediction, whereas negative values decrease it. It should be noted that SHAP explains the behaviour of the fitted model rather than the underlying physical process. Therefore, the identified feature contributions should not be interpreted as evidence of causal relationships.
+
+By analysing the SHAP values of an individual geometry, the influence of each descriptor on a specific prediction can be understood. However, SHAP focuses on explaining model predictions rather than evaluating the role of features during model construction. To assess feature relevance from this complementary perspective, Gain Importance is employed.
+
+\paragraph{Gain importance}
+
+evaluates feature relevance based on the construction of the
+decision trees. It is computed as the cumulative reduction of the objective
+function achieved by all splits in which that feature is used. Features
+associated with larger cumulative reductions considered more important for the fitted model \cite{Kaneko2022}.
+In this thesis, Gain Importance is used to rank the available descriptors and to support the subsequent feature selection and overlap analyses.
+
+In practice, machine learning models may benefit from the removal of less informative features, as redundant or weak predictors can increase model complexity without providing meaningful gains in predictive accuracy. Based on the descriptor ranking obtained from Gain Importance, feature selection is employed to identify a subset of descriptors that retains predictive performance while reducing model complexity. Because several descriptor subsets are compared, the subset selection is
+performed only within the respective training partition. Using the held-out test data during this selection could make the reported performance appear
+better than it would be on new geometries \cite{CawleyTalbot2010}.
+
+\paragraph{Feature selection.}
+
+is implemented as an iterative pruning process based on the Gain Importance ranking. Here, pruning denotes the stepwise removal of descriptors with lower importance scores. Starting from the full descriptor set, lower-ranked descriptors are progressively removed and the resulting performance is monitored. Besides identifying compact descriptor subsets, this procedure enables the stability of selected features across folds to be analysed and compared with predictive performance \cite{ParvandehEtAl2020}.
+
+
+\section {Methodology}
+
+Building upon the theoretical foundations introduced in Chapter 2, this chapter describes their practical implementation within the scope of this thesis. To facilitate the connection between theory and application, the methodology follows the same structure as the theoretical background. Accordingly, the workflow is presented from data preparation and model development through hyperparameter optimization and performance assessment to learning-curve analysis and model interpretation.
+
+\Needspace{6\baselineskip}
+\subsection{Data preparation}\label{sec:data-methods}
+
+The dataset forms the foundation of the machine-learning workflow. Since model
+performance depends strongly on the quality and consistency of the input data,
+careful data preparation is essential.
+
+The experimental dataset consists of a predefined cohort of 500 geometries,
+each evaluated under the same nine mesher settings. An individual geometry
+represents the experimental unit, whereas each row corresponds to one
+geometry--setting combination. The following subsections describe the cohort
+selection, descriptor extraction, and controlled meshing procedure used to
+obtain the two regression targets: average mesh quality and minimum mesh
+quality.
+
+\Needspace{5\baselineskip}
+\subsubsection{Geometry cohort and data scope}
+\label{sec:geometry-cohort-scope}
+
+
+Since the objective of this work is to evaluate how mesher settings influence
+mesh quality, all configurations must be assessed using the same geometries.
+A fixed geometry cohort ensures that observed differences between configurations can be attributed to the mesher settings rather than variations in the underlying geometries.  Furthermore, maintaining the same cohort throughout data generation, model development, and evaluation provides a consistent basis for comparing hyperparameter configurations, feature subsets, and optimization strategies.
+
+The study cohort comprises 500 STEP geometries from the ABC Dataset
+\cite{koch2019abc}. Each retained geometry was evaluated using the complete
+set of nine mesher-parameter combinations, resulting in 4,500
+geometry--setting observations. For reproducibility, the cohort is defined by
+the exact list of geometries provided in the accompanying GitHub repository.
+Consequently, every geometry contributes the same number of observations, and
+all candidate configurations are compared under identical conditions.
+
+The evaluation is restricted to held-out geometries from this ABC-derived
+cohort. To characterise the diversity and representativeness of the selected
+sample, its topological complexity and entity-type distributions are compared
+with the published ABC reference. Figure~\ref{fig:geometry_comparison_myDataset}
+shows the patch and curve counts of both datasets. These quantities provide
+compact indicators of geometric complexity, ranging from relatively simple to
+more detailed components. The cohort distributions are calculated from the
+stored face and edge counts, whereas the ABC reference values were obtained by
+digitising the published figures in \cite{koch2019abc}. 
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.90\linewidth]
+        {figures/dataset_comparison_20261006/01_complexity_ABC_vs_subset.pdf}
+    \caption{Patch and curve counts in the ABC reference and the 500-geometry
+    study cohort. ABC values are digitised approximations from
+    \cite{koch2019abc}.}
+    \label{fig:geometry_comparison_myDataset}
+\end{figure}
+
+The distributions indicate comparable coverage of low- and medium-complexity
+geometries. However, the study cohort has a shorter upper tail, containing
+geometries with up to 66 faces and 175 edges. The displayed ABC reference
+extends to approximately 110 patches and more than 200 curves. Beyond the number of geometric entities, their type distribution also influences the representativeness of the selected cohort. Therefore, surface and curve entities are analysed separately in  Figure~\ref{fig:geometry_comparison_ABC}.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]
+        {figures/dataset_comparison_20261006/02_entity_types_ABC_vs_subset.pdf}
+    \caption{Surface and curve entity shares in the ABC reference and the
+    500-geometry study cohort. ABC values are digitised approximations from
+    \cite{koch2019abc}.}
+    \label{fig:geometry_comparison_ABC}
+\end{figure}
+
+The entity-type comparison leads to a similar conclusion. Both datasets are
+dominated by analytical primitives, with planar surfaces forming the largest
+surface class and straight lines the largest curve class. Nevertheless,
+differences in their relative proportions are visible. In the study cohort,
+planar surfaces account for \(59.6\%\) of all classified surfaces, compared
+with approximately \(49.8\%\) in the ABC reference. Cylindrical surfaces are
+also more frequent, accounting for \(30.1\%\) compared with \(18.6\%\).
+Conversely, B-spline surfaces are less represented, decreasing from
+approximately \(10.3\%\) in the ABC reference to \(1.0\%\) in the study
+cohort.
+
+Similar differences occur among the curve entities. Straight lines account for
+\(53.0\%\) of the classified curves in the study cohort, compared with
+approximately \(47.7\%\) in the ABC reference. The proportion of B-spline
+curves decreases from approximately \(23.8\%\) to \(20.7\%\).
+
+Overall, the selected cohort reflects the dominant characteristics of the ABC
+Dataset but contains a higher proportion of simple analytical entities and a
+lower proportion of free-form geometry. Having characterised the cohort, the
+next step is to convert each CAD model into a fixed-length numerical
+representation through geometric descriptor extraction.
+
+\Needspace{5\baselineskip}
+\subsubsection{Geometric descriptor extraction}
+
+Each STEP file is imported into FreeCAD~1.1 using
+\texttt{Part.Shape().read()}. Geometric properties, including edge lengths,
+face areas, radii, topological characteristics, and entity-type counts, are
+then extracted and aggregated into one descriptor vector per geometry. The
+resulting representation comprises 78 geometric descriptors. Together with the
+two varied mesher-control parameters, this yields 80 predictor variables for
+the regression models. 
+
+These descriptors are preferably dimensionless. Quantities containing length-related information are normalised to
+prevent the absolute size of a component from influencing the model
+independently of its geometric characteristics. The unified normalization approach adopted in this thesis uses the diagonal of an oriented bounding box as a reference length. This removes the influence of absolute size and ensures rotational invariance while preserving the geometric characteristics of the part. For a box with dimensions  \(b_1\), \(b_2\), and \(b_3\), the reference scale is defined as
+
+\begin{equation}
+    d
+    =
+    \sqrt{b_1^2+b_2^2+b_3^2}.
+    \label{eq:geometry-reference-scale}
+\end{equation}
+
+Lengths are divided by \(d\), areas by \(d^2\), and volumes by \(d^3\).
+The bounding-box dimensions are sorted from largest to smallest before the
+extent and aspect ratios are calculated. This removes dependence on the
+ordering of the box axes, while the body-oriented box prevents the descriptors
+from depending on the global orientation of the component. Count and
+proportion descriptors are already dimensionless and therefore remain
+unchanged.
+
+For clarity, the extracted descriptors are organised into thematic groups covering different aspects of geometry, topology, and entity composition. Table~\ref{tab:geometric_features} provides an overview of all 78 geometric descriptors used in the regression models. For distribution-based descriptors, \(P_p\) denotes the \(p\)-th percentile, while \(d\) represents the oriented bounding-box diagonal defined in Equation~\eqref{eq:geometry-reference-scale}.
+
+\begin{table}[!htbp]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.12}
+
+    \caption{Geometric descriptors used as model inputs.}
+    \label{tab:geometric_features}
+
+    \begin{tabularx}{\linewidth}{
+        @{}
+        >{\raggedright\arraybackslash}p{0.21\linewidth}
+        >{\raggedright\arraybackslash}X
+        r
+        @{}
+    }
+        \toprule
+        Descriptor group & Individual descriptors & No. \\
+        \midrule
+
+        Body-oriented box
+        & Normalised extents \(b_1/d\), \(b_2/d\), and \(b_3/d\), and
+        the aspect ratio \(b_1/b_3\), where \(b_1 \geq b_2 \geq b_3\).
+        & 4 \\
+
+        Topology
+        & Solid count, shell count, face count, edge count, and vertex count.
+        & 5 \\
+
+        Edge lengths
+        & Number of recorded edge lengths and their normalised minimum,
+        \(P_1\), \(P_5\), \(P_{10}\), mean, median, \(P_{90}\), \(P_{95}\),
+        \(P_{99}\), and maximum.
+        & 11 \\
+
+        Face areas
+        & Number of recorded face areas and their normalised minimum,
+        \(P_1\), \(P_5\), \(P_{10}\), mean, median, \(P_{90}\), \(P_{95}\),
+        \(P_{99}\), and maximum.
+        & 11 \\
+
+        Circle radii
+        & Number of detected circle radii and their normalised minimum,
+        \(P_1\), \(P_5\), \(P_{10}\), mean, median, \(P_{90}\), \(P_{95}\),
+        \(P_{99}\), and maximum.
+        & 11 \\
+
+        Cylinder radii
+        & Number of detected cylinder radii and their normalised minimum,
+        \(P_1\), \(P_5\), \(P_{10}\), mean, median, \(P_{90}\), \(P_{95}\),
+        \(P_{99}\), and maximum.
+        & 11 \\
+
+        Small features
+        & Normalised small-feature size estimate; small-feature-to-bounding-box
+        ratio; counts and proportions of edges below \(0.1\%\) and \(0.5\%\)
+        of the bounding-box scale; and count and proportion of faces below
+        \(0.01\%\) of the bounding-box area.
+        & 8 \\
+
+        Entity composition
+        & Curved-entity count and proportion; counts of B-spline curves,
+        circles, ellipses, and straight lines; and counts of B-spline,
+        conical, cylindrical, offset, planar, spherical, extruded,
+        revolved, and toroidal surfaces.
+        & 15 \\
+
+        Global geometry
+        & Normalised surface area and normalised volume.
+        & 2 \\
+
+        \midrule
+        \multicolumn{2}{r}{\textbf{Total}} & \textbf{78} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+All detected entities are retained when calculating the geometric descriptors to evaluate whether the regression models can handle potentially irrelevant or very small geometric features. 
+
+Missing values are replaced with median values calculated only from the
+training data. The same values are then applied to the validation and test
+data. This prevents information from the validation or test data from influencing
+model training and producing overly optimistic performance estimates.
+
+\Needspace{5\baselineskip}
+\subsubsection{Mesher settings and data assembly}
+\label{sec:meshing-experiment}
+
+Having introduced the geometric descriptors, this section describes the second
+component of the model input: the mesher settings. Meshes are generated with
+Dr.Q/RESS~0.3.14, which uses the Simmetrix Simulation Modeling Suite as its
+underlying mesh generator
+\cite{SimmetrixSimulationModelingSuite,DrQTechnology}.
+
+The mesher parameters introduced in
+Section~\ref{sec:mesh-refinement-background} are summarised in
+Table~\ref{tab:mesher-parameter-grid}. The two varied parameters,
+\emph{size factor} and \emph{maximum refinement}, are evaluated using a complete
+\(3\times3\) factorial design. Their levels follow approximately logarithmic
+progressions, allowing coarse, intermediate, and fine meshing behaviour to be
+represented with a limited number of experiments.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Controlled mesher settings used for every geometry.}
+    \label{tab:mesher-parameter-grid}
+
+    \begin{tabular}{lll}
+        \toprule
+        Setting & Levels or fixed value & Role \\
+        \midrule
+        \texttt{size\_factor}
+        & \(0.5,\ 1.0,\ 2.0\)
+        & Varied model input \\
+
+        \texttt{maximum\_refinement}
+        & \(5,\ 10,\ 20\)
+        & Varied model input \\
+
+        Refinement angle
+        & \(20^{\circ}\)
+        & Fixed \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Runtime and element count are not included in the optimisation objective,
+because this thesis aims to identify mesher settings that maximise mesh quality
+rather than computational efficiency.
+
+For each geometry--setting combination, the quality evaluator returns a minimum
+mesh quality \(q_{\min}\) and an average mesh quality \(q_{\mathrm{avg}}\).
+These quantities are retained as the two regression targets throughout this
+study. The geometric descriptor table is then joined with the corresponding
+quality records using the geometry file name. Since each geometry is evaluated
+under nine mesher configurations, its descriptor row is replicated for every
+setting combination.
+
+The resulting dataset contains \(4{,}500\) geometry--setting observations,
+each combining geometric descriptors, mesher-setting information, and the two
+target values. This dataset forms the basis for the subsequent model training.
+
+
+
+
+\Needspace{6\baselineskip}
+\subsection{Model training and hyperparameter optimisation}
+\label{sec:training-methods}
+
+With the combined dataset established, the focus shifts to model training and
+optimisation. While the theoretical foundations of LightGBM and hyperparameter
+selection were introduced in Sections~\ref{sec:lightgbm-theory}
+and~\ref{sec:hyperparameter-theory}, this section describes their practical
+implementation. This includes data preprocessing, target-specific model
+training, hyperparameter optimisation, and the computational budget allocated
+to model selection.
+
+\Needspace{5\baselineskip}
+\subsubsection{Regression setup and preprocessing}
+\label{sec:regression-setup}
+
+Separate LightGBM regressors are trained for minimum mesh quality
+\(q_{\min}\) and average mesh quality \(q_{\mathrm{avg}}\). Although both models
+use the same predictor set and preprocessing procedure, they are trained
+independently because the targets represent different aspects of mesh quality
+and may require different model configurations. Gain importance, SHAP, and
+feature selection are likewise applied separately and may produce
+target-specific feature rankings and descriptor subsets. Data preprocessing
+and regression are combined within a scikit-learn pipeline
+\cite{PedregosaEtAl2011}.
+
+The following subsection describes the common optimisation procedure used to
+identify the target-specific hyperparameter configurations.
+
+\Needspace{5\baselineskip}
+\subsubsection{Hyperparameter optimisation and training strategies}
+\label{sec:hyperparameter-methods}
+
+Although the optimal hyperparameter values may differ between the two
+target-specific models, both are optimised using the same procedure and search
+space. The objective is to identify suitable LightGBM configurations while
+obtaining an independent estimate of prediction performance on unseen
+geometries.
+
+For this purpose, grouped nested cross-validation is employed. In each outer
+iteration, the 500 geometries are divided into development and held-out test
+data. All nine mesher-setting observations belonging to the same geometry
+remain in the same partition. Only the development data participate in
+hyperparameter optimisation, while the held-out geometries are used exclusively
+to evaluate the selected model.
+
+Within the inner cross-validation loop, Optuna proposes candidate
+hyperparameter configurations using the tree-structured Parzen estimator (TPE)
+\cite{BergstraEtAl2011,AkibaEtAl2019}. The search space is summarised in
+Table~\ref{tab:lgbm-hyperparameter-space}.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \caption{Optuna search space used independently for both regression targets.}
+    \label{tab:lgbm-hyperparameter-space}
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        Hyperparameter & Sampling rule & Investigated values \\
+        \midrule
+        \texttt{learning\_rate} & continuous, logarithmic & \([0.015,0.08]\) \\
+        \texttt{num\_leaves} & integer, logarithmic & \([12,64]\) \\
+        \texttt{max\_depth} & categorical & \(\{-1,6,8,12\}\) \\
+        \texttt{min\_child\_samples} & integer & \([10,80]\) \\
+        \texttt{min\_split\_gain} & categorical & \(\{0,10^{-5},10^{-4},5\!\times\!10^{-4},10^{-3},2.5\!\times\!10^{-3},5\!\times\!10^{-3},10^{-2},2\!\times\!10^{-2},5\!\times\!10^{-2}\}\) \\
+        \texttt{reg\_alpha} & continuous, logarithmic & \([10^{-8},1]\) \\
+        \texttt{reg\_lambda} & continuous, logarithmic & \([10^{-8},1]\) \\
+        \texttt{colsample\_bytree} & continuous & \([0.70,1.00]\) \\
+        \texttt{subsample} & continuous & \([0.75,1.00]\) \\
+        \texttt{subsample\_freq} & categorical & \(\{0,1\}\) \\
+        \texttt{max\_bin} & categorical & \(\{127,255\}\) \\
+        \texttt{n\_estimators} & early stopping & maximum 1,400, patience 50 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+Each Optuna trial is evaluated using three-fold grouped inner
+cross-validation. The validation RMSE is calculated for every inner fold, and
+its mean value is returned to Optuna as the optimisation objective. LightGBM
+models are trained for a maximum of \(1{,}400\) boosting iterations. Within
+each fold, early stopping terminates training after 50 consecutive iterations
+without validation improvement. In addition, Optuna's median pruner may
+terminate unpromising trials before all inner folds have been evaluated.
+
+The configuration with the lowest mean validation RMSE is selected and
+subsequently refitted on the complete outer development partition. Pooling the
+predictions from all held-out outer test folds produces \(4{,}500\)
+out-of-fold predictions per target. These predictions provide the basis for
+all reported regression and recommendation results.
+
+After performance evaluation, a final optimisation study is conducted using
+the complete dataset. The best configurations from this study are used to fit
+the final models for subsequent quality prediction. In addition, the study's
+trial history provides the basis for the hyperparameter-importance analysis
+performed with Optuna's fANOVA method \cite{HutterEtAl2014}.
+
+However, the benefit of hyperparameter optimisation cannot be attributed to a single
+source. Improvements may result from selecting a more suitable number of
+boosting iterations or from optimising other hyperparameters controlling tree
+complexity, sampling, regularisation, and feature binning. To separate these
+effects, three training strategies are compared under otherwise identical
+conditions. The strategies are summarised in
+Table~\ref{tab:method-training-strategies}.
+
+\begin{table}[!htbp]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.12}
+
+    \begin{minipage}[t]{0.48\linewidth}
+        \vspace{0pt}
+        \centering
+        \textbf{(a) Compared training strategies}
+        \vspace{0.4em}
+
+        \begin{tabularx}{\linewidth}{
+            @{}
+            >{\raggedright\arraybackslash}p{0.34\linewidth}
+            >{\raggedright\arraybackslash}X
+            @{}
+        }
+            \toprule
+            Strategy & Training procedure \\
+            \midrule
+
+            \emph{Fixed 600}
+            & Reference configuration with 600 boosting iterations. \\
+
+            \emph{Fixed + CV rounds}
+            & Reference configuration with the iteration count selected by
+            grouped inner cross-validation. \\
+
+            \emph{Optuna}
+            & Boosting iterations and remaining hyperparameters optimised
+            using TPE. \\
+
+            \bottomrule
+        \end{tabularx}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\linewidth}
+        \vspace{0pt}
+        \centering
+        \textbf{(b) LightGBM reference configuration}
+        \vspace{0.4em}
+
+        \begin{tabularx}{\linewidth}{
+            @{}
+            >{\raggedright\arraybackslash}X
+            >{\centering\arraybackslash}p{0.22\linewidth}
+            @{}
+        }
+            \toprule
+            Hyperparameter & Value \\
+            \midrule
+
+            \path{n_estimators}        & 600 \\
+            \path{learning_rate}       & 0.03 \\
+            \path{num_leaves}          & 31 \\
+            \path{max_depth}           & \(-1\) \\
+            \path{min_child_samples}   & 20 \\
+            \path{min_split_gain}      & 0 \\
+            \path{reg_alpha}           & 0 \\
+            \path{reg_lambda}          & 0 \\
+            \path{colsample_bytree}    & 0.90 \\
+            \path{subsample}           & 0.90 \\
+            \path{subsample_freq}      & 0 \\
+            \path{max_bin}             & 255 \\
+
+            \bottomrule
+        \end{tabularx}
+    \end{minipage}
+
+    \caption{Compared training strategies and the LightGBM reference
+    configuration.}
+    \label{tab:method-training-strategies}
+\end{table}
+
+The \emph{Fixed 600} strategy uses the complete reference configuration with
+600 boosting iterations. \emph{Fixed + CV rounds} differs only in the
+selection of the number of boosting iterations through grouped inner
+cross-validation. The \emph{Optuna} strategy additionally optimises the
+remaining LightGBM hyperparameters.
+
+Consequently, comparing \emph{Fixed 600} with \emph{Fixed + CV rounds}
+isolates the effect of selecting the number of boosting iterations. Comparing
+\emph{Fixed + CV rounds} with \emph{Optuna} then assesses the additional
+benefit of broader hyperparameter optimisation.
+
+Having defined the training strategies and optimisation procedures, the next
+step is to assess how well the resulting models generalise to unseen
+geometries. The following section therefore introduces the evaluation protocol
+applied throughout this study.
+
+\Needspace{6\baselineskip}
+\subsection{Evaluation protocol}\label{sec:evaluation-methods}
+
+The primary comparison evaluates regression and recommendation performance
+on held-out geometries. Supplementary analyses examine model interpretation,
+feature pruning, and the effect of training-set size. The following sections
+define their partitions, recorded endpoints and uncertainty calculations.
+
+\Needspace{5\baselineskip}
+\subsubsection{Grouped nested cross-validation}\label{sec:nested-protocol}
+
+The evaluation uses ten shuffled grouped outer folds
+\cite{Breiman1996Bagging}, with seed 42. In each outer iteration, approximately 450
+geometries form the development set, while the remaining 50 are held out for
+testing. The same outer-fold assignments are used for both targets and all
+three training strategies. As illustrated in
+Figure~\ref{fig:method-nested-cv}, all nine mesher settings belonging to a
+geometry remain in the same fold.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/nested_cv_full_overview.png}
+    \caption{Grouped nested cross-validation and Optuna trial allocation.}
+    \label{fig:method-nested-cv}
+\end{figure}
+
+Within each outer iteration, the development data are divided into three
+grouped inner folds. Each inner round uses approximately 300 geometries for
+training and 150 for validation. The mean validation RMSE is used to select
+the boosting-iteration count for \emph{Fixed + CV rounds} and the
+hyperparameter configuration for \emph{Optuna}. For Optuna, a separate study
+is performed for each outer fold and target. Each of these 20 studies contains
+50 sampled configurations and one fixed reference, giving 1,020 trials in
+total. As described in Section~\ref{sec:regression-setup}, unpromising trials
+may be pruned before all inner folds have been evaluated.
+
+After selection, the pipeline is refitted on all outer development geometries
+and used to predict the quality of the held-out test geometries. In contrast,
+\emph{Fixed 600} uses the reference configuration and is fitted directly on
+the outer development data without inner-loop selection. 
+
+Repeating this procedure across all ten outer folds produces one out-of-fold
+(OOF) prediction for each geometry--setting observation, target, and strategy.
+The resulting 4,500 OOF predictions per target and strategy form the basis for
+the regression and recommendation evaluation.
+
+After the OOF assessment, two additional full-data studies are conducted to
+select the final hyperparameter configurations. One study is performed for
+each target and evaluates 100 sampled configurations and one fixed reference,
+resulting in 202 additional trials. These studies use all available geometries
+and do not contribute to the outer OOF assessment. In total, the optimisation
+comprises 22 studies and 1,222 completed or pruned trials.
+
+
+\FloatBarrier
+
+\Needspace{5\baselineskip}
+\subsubsection{Evaluation of the parameter recommendation}\label{sec:recommendation-protocol}
+
+While the regression models predict minimum mesh quality \(q_{\min}\) and
+average mesh quality \(q_{\mathrm{avg}}\), the practical objective is to
+recommend one mesher setting for each geometry. The nine candidate settings of
+a geometry are therefore ranked according to their predicted quality values.
+
+Because \(q_{\min}\) represents the quality of the weakest mesh element, it is
+used as the primary ranking criterion. Predicted average mesh quality
+\(\widehat{q}_{\mathrm{avg}}\) is used only to break ties between settings with
+identical predicted minimum quality.
+
+Recommendation performance is evaluated using Exact Top-\(1\), Exact
+Top-\(3\), Near-Optimal Top-\(1\) and Top-\(3\), and regret. Near-optimal
+results use the predefined tolerance \(\epsilon=0.02\). All metrics are
+calculated from the pooled OOF predictions, so that each geometry-specific
+candidate grid contributes equally to the final results.
+Table~\ref{tab:recommendation-metrics-overview} summarises the metrics used to
+evaluate the recommendation process.
+\begin{table}[H]
+    \small
+	\centering
+	\caption{Metrics used to evaluate the parameter recommendation.}
+	\label{tab:recommendation-metrics-overview}
+	\begin{tabularx}{\textwidth}{
+			>{\raggedright\arraybackslash}p{0.22\textwidth}
+			>{\raggedright\arraybackslash}X
+			>{\raggedright\arraybackslash}p{0.20\textwidth}
+		}
+		\toprule
+		\textbf{Metric}
+		& \textbf{Purpose}
+		& \textbf{Interpretation} \\
+		\midrule
+		
+		Top-1 hit rate
+		& Measures how often the candidate with the highest observed minimum
+		quality is selected directly.
+		& Range: \(0\) to \(1\). Higher is better. \\
+		
+		\addlinespace
+		
+		Top-3 hit rate
+		& Measures how often the observed best candidate is contained within
+		the first three predicted candidates.
+		& Range: \(0\) to \(1\). Higher is better. \\
+		
+		\addlinespace
+		
+		Near-optimal Top-1 / Top-3
+		& Counts geometries for which the best observed minimum quality among
+		the first one / three predicted candidates is within \(0.02\) of
+		the grid optimum.
+		& Range: \(0\) to \(1\). Higher is better. \\
+		
+		\addlinespace
+		Mean quality regret
+		& Measures the average loss in minimum quality relative to the best
+		observed candidate.
+		& Minimum: \(0\). Lower is better. \\
+		
+		\addlinespace
+		
+		Median quality regret
+		& Describes the typical quality loss while being less sensitive to
+		individual large errors.
+		& Minimum: \(0\). Lower is better. \\
+		
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+After evaluating the resulting mesher recommendations, the analysis turns to
+the input representation. The following subsection examines whether a reduced
+descriptor set can retain comparable predictive performance.
+
+\FloatBarrier
+
+\Needspace{5\baselineskip}
+\subsubsection{Bidirectional feature pruning and descriptor overlap}
+
+
+An exploratory staged pruning experiment examines whether the 78 geometric
+descriptors can be reduced while retaining predictive information.
+
+To assess whether the pruning direction influences the retained descriptor
+subset and model performance, two strategies are evaluated. In the
+\emph{principal direction}, descriptors are removed in ascending order of
+importance, such that the least important descriptors are removed first. In
+the \emph{reverse direction}, pruning proceeds in the opposite order, removing
+the most important descriptors first. Both strategies evaluate subsets
+containing 78, 60, 40, 24, 12, 6, and 0 geometric descriptors.
+
+The pruning workflow uses the \emph{Fixed 600} reference model and is applied
+independently to minimum mesh quality \(q_{\min}\) and average mesh quality
+\(q_{\mathrm{avg}}\). For each target and descriptor subset, the model is
+refitted using five grouped geometry folds.  The resulting
+out-of-fold (OOF) predictions are pooled to assess the effect of descriptor
+reduction on model performance. Pooled OOF \(R^2\) and Exact Top-\(1\) hit
+rates based on minimum mesh quality are recorded as evaluation endpoints.
+
+To distinguish potentially irrelevant descriptors from descriptors whose
+information is already represented by other features, an overlap analysis is
+performed after the pruning study. For each descriptor \(x_j\) outside the
+Top-\(K\) reference set \(\mathcal{K}\), the maximum absolute Spearman
+correlation with the reference descriptors is calculated as
+
+\begin{equation}
+\begin{aligned}
+    o_j
+    &=
+    \max_{k \in \mathcal{K}}
+    \left|
+        \rho_{\mathrm{S}}(x_j, x_k)
+    \right|,
+    \qquad
+    \begin{array}{rl}
+        0 \leq o_j < 0.50 &: \text{limited overlap},\\
+        0.50 \leq o_j < 0.80 &: \text{moderate overlap},\\
+        0.80 \leq o_j \leq 1 &: \text{strong overlap}.
+    \end{array}
+    \label{eq:descriptor-overlap}
+\end{aligned}
+\end{equation}
+
+Strong overlap suggests potentially redundant
+information, whereas limited overlap indicates that a descriptor may contain
+more distinct information.
+
+Having examined whether the descriptor set can be reduced, the following
+section considers the complementary question of how predictive performance
+changes as additional training geometries become available.
+
+
+\Needspace{6\baselineskip}
+\subsection{Sample-size learning curves}\label{sec:learning-protocol}
+
+The experiment varies the number of training geometries while keeping the
+Fixed 600 configuration from Section~\ref{sec:training-methods} unchanged
+for both targets. It repeats neither hyperparameter search, feature selection,
+nor early stopping. Its endpoints consequently describe this reference
+procedure and are separate from the tuned strategies in the primary comparison.
+\Needspace{5\baselineskip}
+\subsubsection{Repeated geometry-grouped refitting}
+
+Figure~\ref{fig:learning-curve-refitting} illustrates the repeated
+geometry-grouped refitting procedure. The fixed cohort of 500 geometries is
+partitioned into ten shuffled outer folds using seed 42. In each outer
+iteration, one fold containing 50 geometries is held out for evaluation. The
+remaining nine folds form a candidate training pool of 450 geometries. All
+nine mesher settings of a geometry remain in the same fold.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]
+        {figures/learning_curve_grouped_refitting_compact.png}
+    \caption{Geometry-grouped refitting for sample-size learning curves}
+    \label{fig:learning-curve-refitting}
+\end{figure}
+
+Within one outer iteration, progressively larger training subsets are selected
+from the same 450-geometry pool. The \emph{Fixed 600} model is refitted for
+each subset and evaluated on the same held-out fold. Rotating the held-out
+fold across all ten iterations ensures that every geometry is evaluated once
+as test data for each training size.
+
+For each target and training size, the predictions from all ten outer test
+folds are pooled. Squared errors are first averaged over the three subset
+repetitions and then over geometries and their nine settings. The pooled outer
+score is calculated as
+\begin{equation}
+  R^2_{\mathrm{out}}(n)=1-
+  \frac{\displaystyle\frac{1}{3GJ}
+    \sum_{r=1}^{3}\sum_{g=1}^{G}\sum_{j=1}^{J}
+       (y_{g,j}-\widehat y^{(r,n)}_{g,j})^2}{V},
+  \qquad G=500,\quad J=9,
+  \label{eq:learning-pooled-r2}
+\end{equation}
+where \(V\) is the variance of the corresponding target over the same
+\(GJ\) observations. At \(n=450\), all three permutations contain the same
+training geometries, so the common fit is reused. Mean training \(R^2\) and
+the common-reference score introduced in Section~\ref{sec:learning-theory}
+are recorded in parallel.
+
+
+\Needspace{5\baselineskip}
+\subsubsection{Parametric curve models and conditional projections}
+
+The five curve families in Equation~\ref{eq:learning-families} are fitted to
+\(L(n)=1-R_{\mathrm{out}}^2(n)\), with \(n_{\mathrm{ref}}=50\) and
+\(x=n/50\). Since Equation~\ref{eq:learning-pooled-r2} uses a fixed reference
+variance, the fitted response corresponds to a normalised mean squared error.
+All eight observed training sizes are fitted with equal weight using bounded
+least squares. The numerical fitting constraints are summarised in
+Table~\ref{tab:learning-curve-bounds}.
+
+\begin{table}[!htbp]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.15}
+    \caption{Numerical fitting constraints for the parametric learning-curve
+    models}
+    \label{tab:learning-curve-bounds}
+    \begin{tabularx}{\linewidth}{@{}lX@{}}
+        \toprule
+        Curve family & Fitted parameters and numerical constraints \\
+        \midrule
+        Power
+        & \(0 \leq a,c \leq 5\), \(\;0.02 \leq b \leq 5\) \\
+
+        Exponential
+        & \(0 \leq a,c \leq 5\), \(\;0.02 \leq \tau \leq 200\) \\
+
+        Logarithmic
+        & \(b \leq 0\) \\
+
+        VAP3
+        & \(-20 \leq a \leq 5\), \(\;-20 \leq b \leq 20\),
+        \(\;-5 \leq c \leq 5\) \\
+
+        Constant
+        & Single level parameter \(c\) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+A limited forward check is retained as an internal plausibility check. Curves
+fitted through 200, 300, or 400 geometries predict the next observed anchor at
+300, 400, or 450 geometries, respectively. These checks are not used for model
+selection and do not provide an independent validation because the outer folds
+overlap \cite{MohrVanRijn2024}.
+
+For a conditional projection beyond the observed endpoint \(n_0=450\), let
+\(f(n)=1-\widehat{L}(n)\) denote the fitted outer-score function. The projected
+change is defined as
+
+\begin{equation}
+    \Delta R^2(n)
+    =
+    f(n)-f(n_0),
+    \qquad
+    \widetilde{R}^2(n)
+    =
+    R_{\mathrm{out}}^2(n_0)+\Delta R^2(n).
+    \label{eq:learning-benefit}
+\end{equation}
+
+The projected curve is shifted to match the observed score at \(n_0=450\).
+Therefore, only the predicted change after 450 training geometries is treated
+as the potential benefit of additional data. 
+
+With the same ten-fold procedure, about \(90\%\) of a cohort with \(N\)
+geometries are used for training in each outer fold. The training size is
+therefore approximately \(n=0.9N\). These projections assume that future
+geometries and the modelling procedure remain comparable.
+
+\Needspace{10\baselineskip}
+\subsection{Reproducibility protocol}\label{sec:reproducibility}
+
+All experiments described above depend on fixed data partitions, random seeds,
+and modelling settings. To make the complete workflow reproducible, the
+following section documents these fixed inputs and the procedure used to
+recreate the reported results.
+
+Figure~\ref{fig:ml-workflow} links each program to its generated files and
+later uses. Input checks enforce the fixed cohort of 500 geometries, nine
+distinct settings per geometry, two targets, and 80 ordered predictors.
+The stored cohort manifest and \texttt{complete-ok} criterion define the
+analysis input. Geometry identifiers and mesher settings connect derived tables
+to the unchanged raw inputs.
+
+The primary environment uses LightGBM~4.6.0, Optuna~4.9.0,
+scikit-learn~1.8.0, SHAP~0.52.0, pandas~3.0.3, NumPy~2.4.4,
+SciPy~1.17.1, Matplotlib~3.10.9, and seaborn~0.13.2. Random state 42 applies
+unless a separate seed is specified above. Each LightGBM regressor uses
+\path{n_jobs}=1. The database and trial history are retained because seeds alone do not reproduce parallel trial ordering.
+Resuming a study requires matching cohort, feature order, fold manifest,
+and protocol version. Outer-fold predictions provide the performance record.
+Full-data fits and post-hoc analyses are stored separately.
+The fixed-setting comparison is evaluated from stored outer-fold predictions and recommendation outcomes. Its evaluation script and geometry-level tables are retained with the editorial revision records.
+
+The learning-curve package contains its own cohort copy, feature order,
+fold identifiers, nested-subset manifests, predictions, and parameters.
+The stored protocol records the fixed 600-tree configuration and seeds
+42, 137, and 2026. \path{retrain_learning_curves.py} implements the raw
+dimensionless learning-curve experiment. \path{analyse_learning_curves.py}
+generates the fitted curves, tables, and figures. The saved fold manifest
+defines which geometries were held out, and \path{learning_curve_models.json}
+stores the fitted functions.
+
+\newpage
+
+\begin{figure}[p]
+    \centering
+    \begingroup
+    \setstretch{1}
+    \input{figures/methodology_workflow}
+    \captionsetup{font=small}
+    \caption{Program execution, dataset provenance, and subsequent use throughout the methodology.}
+    \label{fig:ml-workflow}
+    \endgroup
+\end{figure}
+\clearpage
+\section{Results}
+
+This section reports the empirical results of the workflow described in the
+preceding sections. The analysis first characterises the observed target values
+and their distribution. Subsequently, the performance of the LightGBM variants
+is evaluated. After determining and interpreting the selected hyperparameter
+configurations, the effect of training-set size is measured. Finally,
+bidirectional feature pruning and SHAP are used to assess the extent to which
+predictive performance depends on the geometric descriptors and to interpret
+the fitted models.
+
+
+
+\Needspace{6\baselineskip}
+\subsection{Dataset characteristics}\label{sec:dataset-results}
+
+The cleaned dataset consists of 500 geometries, each of which was successfully meshed for all nine parameter combinations. Consequently, the dataset contains 4,500 successful meshing runs with valid quality values. 
+Figure~\ref{fig:target-distributions} illustrates the distributions of the target values. 
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=1\linewidth]{figures/corrected_results_20261006/target_distributions.pdf}
+	\caption{Distribution of minimum and average mesh quality over the 4,500
+		successful meshing runs. The dashed lines indicate the respective medians.}
+	\label{fig:target-distributions}
+\end{figure}
+
+For the first regression target, minimum mesh quality, the visually prominent
+range in Figure~\ref{fig:target-distributions} extends from 0 to approximately
+0.30. The distribution is centred around 0.16, with a larger proportion of observations located below the
+centre than above. With the 36 displayed bins, the highest frequency is 470 observations in the interval approximately 0.171--0.182. The central range is densely sampled, whereas the tails are sparse. The histogram alone does not establish whether the dataset is sufficient for training or evaluation.
+
+For the second regression target, average mesh quality, the visually prominent range extends from approximately 0.32 to 0.65. The few more extreme observations are quantified in Table~\ref{tab:target-distributions}. Most observations lie between 0.55 and 0.65, while the distribution exhibits a pronounced tail toward lower mesh-quality values. Compared to the first regression target, the distribution appears to be more concentrated, with the highest frequency
+occurring around 0.60 at approximately 1,900 observations. 
+This concentration can be attributed to the averaging process used to calculate the target:
+average mesh quality incorporates the quality values of all elements within a
+geometry, thereby reducing the influence of individual elements with
+exceptionally low or high mesh quality. To further investigate these results,
+Table~\ref{tab:target-distributions} reports the exact distributional values.
+
+\begin{table}[htbp]
+	\centering
+	\footnotesize
+	\caption{Descriptive statistics of the two quality targets over the 4,500
+		successful meshing runs.}
+	\label{tab:target-distributions}
+	\begin{tabular}{@{}lrrrrrrrr@{}}
+		\toprule
+		Target & \(n\) & Mean & SD & Minimum & \(Q_1\) & Median & \(Q_3\) & Maximum \\
+		\midrule
+		Minimum quality & 4,500 & 0.1455 & 0.0587 & 0.0001 & 0.1066 & 0.1592 & 0.1864 & 0.3846 \\
+		Average quality & 4,500 & 0.5769 & 0.0750 & 0.0098 & 0.5844 & 0.5947 & 0.6065 & 0.6816 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Compared with the visual impression provided by the histograms, the descriptive statistics allow for a more quantitative characterization of the two target distributions. Although minimum quality has a lower standard deviation (0.0587) than average quality (0.0750), its interquartile range is considerably larger (0.0798 compared with 0.0221). Thus, the central 50\% of the average-quality observations are much more tightly concentrated around the median. The comparatively high standard deviation of average quality can therefore be attributed to the pronounced lower tail, as a relatively small number of low-quality observations occur far from the center of the distribution. This interpretation is further supported by the mean of 0.5769 being lower than the median of 0.5947. The majority of average-quality observations therefore occupies a comparatively narrow range. This marginal distribution alone does not establish sensitivity to geometric descriptors or mesher settings. The parameter-specific means are examined below.
+
+To assess the relationship between the two target variables, their Spearman rank correlation was calculated over the 4,500 successful meshing runs. The resulting coefficient of $\rho = 0.384$ indicates a moderate positive monotonic association: runs with higher minimum quality also tend to exhibit higher average quality. However, the substantial dispersion in Figure~\ref{fig:target-spearman} shows that the two measures are not interchangeable. In particular, average-quality values close to 0.60 occur across a broad range of minimum-quality values. The coefficient is interpreted descriptively because each geometry contributes nine parameter combinations and the observations are therefore grouped rather than independent. Overall, the result supports treating minimum and average mesh quality as separate regression targets.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.82\linewidth]{figures/corrected_results_20261006/target_quality_spearman.pdf}
+	\caption{Hexagonal density plot of observed minimum and average mesh quality over the 4,500 successful meshing runs.}
+	\label{fig:target-spearman}
+\end{figure}
+
+
+
+In the second part of this subsection, the influence of different parameter combinations is analyzed to determine whether any global trend toward a preferred parameter combination exists. The results of this investigation are given in Figure~\ref{fig:observed-parameter-effects}. 
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=1 \linewidth]{figures/corrected_results_20261006/observed_parameter_effects.pdf}
+	\caption{Mean observed minimum and average quality for the nine combinations
+		of size factor and maximum refinement.}
+	\label{fig:observed-parameter-effects}
+\end{figure}
+
+For minimum mesh quality, the cell means vary within a relatively narrow range from 0.139 to 0.150, corresponding to a maximum relative difference of approximately 7.9\%. A general tendency toward higher minimum-quality values with increasing size factor can be observed. Depending on the maximum-refinement setting, increasing the size factor from 0.5 to 2.0 raises the mean minimum quality by approximately 1.4\% to 6.5\%. The highest cell mean of 0.150 is obtained for a size factor of 2.0 and a maximum refinement of 10.
+
+In contrast, average mesh quality shows a more systematic response to the parameter settings. Average quality generally decreases with increasing size factor and increases with increasing maximum refinement. The highest observed cell mean of 0.588 is obtained for a size factor of 0.5 and a maximum refinement of 20, whereas the lowest value of 0.539 occurs for a size factor of 2.0 and a maximum refinement of 5, representing a difference of approximately 9.1\% relative to the lowest value. However, this combination constitutes a pronounced low-value deviation from the remaining parameter combinations. Excluding this cell, the other eight mean values range only from 0.570 to 0.588, corresponding to a relative spread of approximately 3.2\%. This indicates that, despite the visible parameter-dependent trends, most parameter combinations result in comparatively similar average mesh-quality values. 
+Taken together, these results indicate two main findings. First, the aggregated
+means do not identify one parameter combination that is consistently preferable
+for both targets. They do not by themselves establish which setting is optimal
+for each individual geometry. Second, the parameter combinations with the
+highest mean quality differ between the two regression targets, demonstrating
+that minimum and average mesh quality respond differently to parameter changes.
+
+\FloatBarrier
+
+
+\Needspace{6\baselineskip}
+\subsection{Prediction for held-out geometry files and comparison of training strategies}
+
+As described in Section~\ref{sec:nested-protocol}, all three LightGBM variants
+use the same ten outer folds, grouped by geometry filename. Model selection
+uses only the corresponding outer training data. The resulting out-of-fold
+predictions therefore concern files excluded from model training and can
+be compared on identical observations. Section~\ref{sec:dataset-results} showed that the targets
+differ in their distributions and favourable mesher settings. The following
+comparison examines predictive performance under this file-grouped
+protocol and whether additional model selection improves it.
+
+\Needspace{5\baselineskip}
+\subsubsection{Out-of-fold regression performance}
+
+The first comparison examines the predictive accuracy and uncertainty of the
+three training strategies on the shared outer-fold observations.
+
+Before comparing their predictive performance, Table~\ref{tab:training-strategy-hyperparameters} reports the target-specific configurations selected for fitting the final models after the nested evaluation. These configurations were determined in two additional grouped cross-validation studies using the complete development dataset, with 100 sampled Optuna trials and one fixed reference trial per target. They are therefore distinct from the ten fold-specific configurations used to generate the nested out-of-fold predictions.
+
+\begin{table}[htbp]
+	\centering
+	\scriptsize
+	\setlength{\tabcolsep}{3.5pt}
+	\renewcommand{\arraystretch}{1.12}
+	\caption{Fixed reference settings and target-specific LightGBM configurations selected for the final models.}
+	\label{tab:training-strategy-hyperparameters}
+	\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\centering\arraybackslash}p{0.13\linewidth}>{\centering\arraybackslash}p{0.20\linewidth}>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+		\toprule
+		Hyperparameter & Fixed 600 & Fixed + CV rounds & Optuna minimum & Optuna average \\
+		\midrule
+Boosting iterations & 600 & \shortstack{301 (minimum)\\768 (average)} & 403 & 1034 \\
+\texttt{learning\_rate} & 0.03 & Same as Fixed 600 & 0.01676 & 0.02181 \\
+\texttt{num\_leaves} & 31 & Same as Fixed 600 & 37 & 46 \\
+\texttt{max\_depth} & $-1$ & Same as Fixed 600 & $-1$ & 12 \\
+\texttt{min\_child\_samples} & 20 & Same as Fixed 600 & 18 & 26 \\
+\texttt{min\_split\_gain} & 0 & Same as Fixed 600 & $5\times10^{-4}$ & $10^{-5}$ \\
+\texttt{reg\_alpha} & 0 & Same as Fixed 600 & $5.40\times10^{-7}$ & $1.87\times10^{-4}$ \\
+\texttt{reg\_lambda} & 0 & Same as Fixed 600 & $1.23\times10^{-4}$ & 0.07476 \\
+\texttt{colsample\_bytree} & 0.90 & Same as Fixed 600 & 0.8770 & 0.8232 \\
+\texttt{subsample} & 0.90 & Same as Fixed 600 & 0.7675 & 0.8926 \\
+\texttt{subsample\_freq} & 0 & Same as Fixed 600 & 1 & 1 \\
+\texttt{max\_bin} & 255 & Same as Fixed 600 & 127 & 255 \\
+
+\bottomrule
+	\end{tabularx}
+\end{table}
+
+Fixed 600 versus Fixed + CV rounds changes only the number of boosting iterations. The full-data reference studies selected 301 iterations for minimum quality and 768 for average quality. Optuna additionally changes tree structure, sampling, and regularisation, yielding 403 and 1034 iterations for the final minimum- and average-quality regressors. These deployable configurations are distinct from the configurations selected independently inside each outer training fold.
+
+The three evaluated LightGBM variants are compared in
+Table~\ref{tab:oof-regression}.
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Pooled ten-fold grouped out-of-fold regression performance.}
+	\label{tab:oof-regression}
+	\begin{tabular}{@{}llrrrr@{}}
+		\toprule
+		Target & Model & MAE & RMSE & \(R^2\) & Spearman \\
+		\midrule
+		Minimum & Fixed 600 & 0.0320 & 0.0435 & 0.451 & 0.679 \\
+Minimum & Fixed + CV rounds & 0.0321 & 0.0435 & 0.451 & 0.678 \\
+Minimum & Optuna & \textbf{0.0317} & \textbf{0.0430} & \textbf{0.465} & \textbf{0.691} \\
+\midrule
+Average & Fixed 600 & \textbf{0.0170} & 0.0355 & 0.776 & \textbf{0.653} \\
+Average & Fixed + CV rounds & 0.0171 & 0.0359 & 0.771 & 0.647 \\
+Average & Optuna & 0.0175 & \textbf{0.0352} & \textbf{0.780} & 0.637 \\
+
+\bottomrule
+	\end{tabular}
+\end{table}
+
+
+For minimum quality, RMSE ranges from 0.04295 to 0.04350 and \(R^2\) from 0.4510 to 0.4649. Optuna has the lowest MAE and RMSE and the highest \(R^2\) and Spearman point estimates, although the differences are small.
+
+For average quality, RMSE ranges from 0.03517 to 0.03591 and \(R^2\) from 0.7708 to 0.7802. Optuna has the most favourable RMSE and \(R^2\) point estimates, whereas Fixed 600 has the lowest MAE and highest Spearman correlation. Relative to Fixed + CV rounds, Optuna changes \(R^2\) from 0.7708 to 0.7802 and RMSE from 0.03591 to 0.03517, while MAE increases from 0.01713 to 0.01752 and Spearman correlation decreases from 0.647 to 0.637.
+
+For further analysis, Figure~\ref{fig:oof-regression-comparison} presents the corresponding RMSE and \(R^2\) estimates together with their 95\% geometry-level bootstrap confidence intervals.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.87\linewidth]{figures/corrected_results_20261006/optuna_fair_nested_oof_metrics.pdf}
+	\caption{Pooled nested out-of-fold RMSE and \(R^2\) for the three LightGBM
+		variants. Error bars show 95\% geometry-level bootstrap intervals.}
+	\label{fig:oof-regression-comparison}
+\end{figure}
+
+Overlap of the absolute confidence intervals does not by itself test the paired difference between strategies. In the paired geometry-level bootstrap, Optuna minus Fixed 600 gives a minimum-quality \(R^2\) difference of 0.0139 with a 95\% interval of [\(-0.0092\), 0.0384], and an RMSE difference of \(-0.000554\) with interval [\(-0.001526\), 0.000365]. Both intervals include zero, so this comparison does not establish a clear regression improvement. It also does not establish equivalence or sufficient predictive accuracy for an application.
+
+For average quality, the paired \(R^2\) difference is 0.0041, with a 95\% interval of [\(-0.0625\), 0.0938]. The RMSE difference is \(-0.000326\), with interval [\(-0.006442\), 0.005417]. These intervals also include zero. They quantify uncertainty under geometry-level resampling within this cohort and do not establish a distinct improvement from hyperparameter optimisation.
+
+\Needspace{5\baselineskip}
+\subsubsection{Prediction diagnostics}
+
+The regression metrics are complemented by a visual examination of where the
+Optuna-selected models make their largest errors. Figure~\ref{fig:regression-diagnostics} compares the predicted and observed quality values. Perfect predictions would lie on the identity line \(y=x\), while deviations from this line represent prediction errors. The lower panels show the corresponding residuals as a function of the predicted target values. These residual plots allow potential systematic prediction patterns to be identified, such as consistent over- or underprediction in specific regions of the prediction range.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.86\linewidth]{figures/corrected_results_20261006/regression_diagnostics.pdf}
+	\caption{Nested out-of-fold prediction and residual diagnostics for the
+		Optuna-selected LightGBM pipeline.}
+	\label{fig:regression-diagnostics}
+\end{figure}
+
+The figure shows that the predictions for minimum mesh quality are concentrated around the identity line, particularly within the densely populated central region of the target distribution. However, a systematic deviation becomes apparent toward the extremes. Low observed quality values tend to be overpredicted. The interpretation of model behaviour at higher observed quality values is limited by the relatively small number of observations in this range. In summary, the model is too optimistic for low minimum-quality values.
+
+
+The secondary target, average quality, appears to be less scattered at first glance. However, this visual impression is partly influenced by the broader axis range and the tighter central concentration of the target values. Most observations are concentrated around an average quality of approximately 0.6, where the predictions lie comparatively close to the identity line. Outside this densely populated region, considerably larger deviations become visible. In particular, lower observed quality values are frequently overpredicted, indicating that the model tends to shift predictions toward the central region of the target distribution. The residual plot supports this observation, as residuals remain relatively small for the dominant prediction range around 0.6 but increase substantially for less frequently represented observations outside this region. A distinct diagonal pattern is visible for predictions between approximately 0.2 and 0.6. Since the residual is defined as the difference between observed and predicted quality, this pattern corresponds to a large number of observations with target values close to 0.6. The structure therefore reflects the strong concentration of the average-quality target around this value.
+
+Taken together, these results indicate a tendency to overpredict low-quality observations for both regression targets.
+
+Figure~\ref{fig:geometry-error-distribution} complements these row-level
+diagnostics with the error distribution across geometries. For each held-out
+STEP file, the mean absolute error is first calculated over its nine settings.
+The empirical cumulative distributions then give equal weight to each of the
+500 files. The two horizontal axes have different ranges.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/corrected_results_20261006/zusatz_02_fehlerverteilung_je_koerper.pdf}
+    \caption{Cumulative per-geometry MAE for Optuna on 500 held-out files. Dashed guides mark the median and 90th percentile.}
+    \label{fig:geometry-error-distribution}
+\end{figure}
+
+The median per-geometry MAE is 0.02514 for minimum quality and 0.01086 for average quality. The corresponding 90th percentiles are 0.06017 and 0.03250, and the 95th percentiles are 0.08037 and 0.04546. Small errors for many geometries coexist with a tail of more difficult cases for both targets. The percentile guides describe the observed error distribution and are not confidence intervals.
+
+\FloatBarrier
+\Needspace{5\baselineskip}
+\subsubsection{Operational recommendation performance}\label{sec:recommendation-results}
+
+Regression accuracy is only an intermediate objective because the pipeline must ultimately rank the nine candidate mesher settings for each geometry. The following analysis therefore examines whether the observed regression errors affect the operational quality of the resulting recommendations.
+
+Figure~\ref{fig:oof-recommendation} presents the corresponding recommendation metrics.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=1\linewidth]{figures/corrected_results_20261006/optuna_fair_nested_oof_recommendation.pdf}
+	\caption{Nested out-of-fold recommendation performance on 500 complete
+		geometry grids.}
+	\label{fig:oof-recommendation}
+\end{figure}
+
+For Optuna, the exact Top-1 hit rate is 29.0\% and the near-optimal Top-1 rate is 56.0\%. A three-candidate shortlist contains the exact optimum for 60.8\% of geometries and a near-optimal candidate for 84.2\%. The model is therefore more reliable for narrowing the candidate set than for selecting the exact optimum directly.
+
+The median minimum-quality regrets for Fixed 600, Fixed + CV rounds, and
+Optuna are 0.01541, 0.01347, and 0.01525, respectively. Fixed + CV rounds
+therefore has the smallest typical quality loss.
+
+Figure~\ref{fig:recommendation-budget-regret} quantifies the minimum-quality
+loss when the first \(k\) model-ranked settings are evaluated and the best
+observed mesh among them is selected. The reference is the best observed
+minimum quality among all nine settings for the same geometry. Ranking uses
+predicted minimum quality, with predicted average quality breaking ties.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/corrected_results_20261006/zusatz_01_empfehlungsbudget_qualitaetsverlust.pdf}
+    \caption{Minimum-quality regret on 500 held-out geometries: evaluation budget (left) and cumulative Top-1 loss (right). Tolerance: 0.02.}
+    \label{fig:recommendation-budget-regret}
+\end{figure}
+
+The left panel shows the mean, median and 90th percentile. The dashed line
+in the right panel marks an illustrative quality-loss tolerance of 0.02.
+Evaluating one recommendation gives a mean loss of 0.02456 and a 90th-percentile
+loss of 0.06281. Evaluating three reduces these to 0.00846 and 0.02772,
+respectively. The share within 0.02 of the grid optimum increases from 56.0\%
+to 84.2\%. This is a retrospective budget analysis of the stored nine-setting
+grids. It assumes that all \(k\) shortlisted settings are actually meshed and
+the best observed result is selected. It does not measure runtime savings or
+an optimum outside the evaluated grid.
+
+\FloatBarrier
+The fixed-setting reference selects size factor 2.0 and maximum refinement 10
+in each of the ten outer development partitions. Table~\ref{tab:fixed-setting-baseline}
+compares its held-out performance with the Optuna recommendation on the same
+500 geometries. Exact Top-1 uses the observed ordering defined in
+Section~\ref{sec:recommendation-protocol}, including average-quality
+tie-breaking. The paired intervals are conditional on the stored outer-fold
+predictions and use 5,000 resamples of whole geometries.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Fixed setting versus Optuna on 500 held-out geometries. Differences: Optuna minus reference, with paired 95\% bootstrap intervals.}
+    \label{tab:fixed-setting-baseline}
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+        \toprule
+        Metric & Fixed setting & Optuna & Difference [95\% interval] \\
+        \midrule
+        Exact Top-1 & 11.4\% & 29.0\% & +17.6 pp [12.4, 22.8] \\
+Near-optimal Top-1 & 41.4\% & 56.0\% & +14.6 pp [9.0, 20.6] \\
+Mean minimum-quality regret & 0.03277 & 0.02456 & -0.00821 [-0.01141, -0.00489] \\
+
+\bottomrule
+    \end{tabularx}
+\end{table}
+
+The geometry-specific recommendation improves all three endpoints relative
+to this simple constant-setting policy. This comparison establishes the
+value of conditioning the decision on geometry within the evaluated cohort.
+It does not establish that Optuna is superior to the other LightGBM
+strategies, which are compared below.
+
+Relative to Fixed + CV rounds, Optuna has higher mean minimum-quality regret (0.02456 versus 0.02253). The difference is +0.00203, with a paired 95\% interval of [0.00021, 0.00393], which favours the primary comparator. Exact Top-1 decreases by 2.0 percentage points, with an interval of [-5.0, 0.8] points. Near-optimal Top-1 decreases by 1.2 points, with an interval of [-4.6, 2.2] points. Relative to Fixed 600, both hit-rate differences and the regret interval include zero. The broader search therefore does not provide a demonstrated recommendation advantage in this cohort.
+
+\Needspace{5\baselineskip}
+\subsubsection{Target-specific hyperparameter importance}
+
+The final part of the comparison examines which search dimensions account for
+performance differences among the evaluated trials. Figure~\ref{fig:optuna-parameter-importance}
+presents fANOVA importance shares from the completed trials of the two
+full-data studies, using the procedure described in
+Section~\ref{sec:hyperparameter-methods}. The eight displayed parameters account
+for 95.52\% of the total share for minimum quality and 99.21\% for average
+quality. The remaining shares belong to feature fraction and L1/L2
+regularisation. Shares are normalised across all eleven parameters,
+separately for each target.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.88\linewidth]{figures/corrected_results_20261006/optuna_parameter_importance.pdf}
+	\caption{Optuna hyperparameter importance from two full-data studies. Eight of eleven parameters are shown. Shares are normalised separately by target.}
+    \label{fig:optuna-parameter-importance}
+\end{figure}
+
+
+For minimum quality, minimum split gain has the largest importance share (51.9\%), followed by minimum samples per leaf (29.6\%) and row-sampling frequency (5.3\%). For average quality, minimum split gain also ranks first (45.9\%), followed by minimum samples per leaf (19.2\%), maximum bins (15.0\%), and row fraction (8.8\%). These shares describe variation within the investigated trial space. They are not measures of geometric-feature importance or evidence that the most important search dimension improves held-out recommendation performance.
+
+\FloatBarrier
+
+
+\Needspace{6\baselineskip}
+\subsection{Learning curves and projected data benefit}\label{sec:learning-results}
+
+\Needspace{5\baselineskip}
+\subsubsection{Observed learning behaviour}
+
+The experiment in Section~\ref{sec:learning-protocol} varies training size while keeping the fixed 600-tree LightGBM configuration, 78 geometric descriptors, and two mesher controls unchanged. Figure~\ref{fig:learning-curve} uses a logarithmic training-size axis. The curves describe this reference protocol. They do not replace the nested Optuna results. 
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{figures/learning_compact_20261006/02_observed_log.pdf}
+ \caption{Repeated file-grouped learning curves: training and outer \(R^2\). Shading shows conditional 95\% geometry-bootstrap intervals.}
+    \label{fig:learning-curve}
+\end{figure}
+
+From 50 to 450 training geometries, outer \(R^2\) increases from 0.140 to 0.451 for minimum quality and from 0.305 to 0.776 for average quality. Minimum quality reaches 0.456 at 400 before decreasing slightly. Average quality improves only marginally from 400 to 450. At 450, the training scores are 0.925 and 0.985, respectively. The remaining training--validation gaps describe the observed protocol and do not establish how much more data is sufficient.
+
+\Needspace{5\baselineskip}
+\subsubsection{Conditional benefit of additional data}
+
+Figure~\ref{fig:learning-data-benefit} and Table~\ref{tab:learning-budget} show the same projected gains from the five fitted families. For a total cohort of \(N\) geometries, the ten-fold protocol uses \(0.9N\) training geometries per fold. Equation~\ref{eq:learning-benefit} anchors each gain at the measured endpoint of 450 training geometries, preventing the fitting residual from being counted as a benefit. Markers denote the tabulated budgets, not new measurements. Added geometries refer to the complete cohort, so its total size is 500 plus the added count. Projections implying fitted or anchored \(R^2>1\) are omitted. Table dashes mark these inadmissible values.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{figures/learning_compact_20261006/06_additional_geometry_benefit_reviewed.pdf}
+ \caption{Projected outer-\(R^2\) gains beyond the 500-geometry cohort. Markers show the budgets in Table~\ref{tab:learning-budget}. Inadmissible projections are omitted.}
+    \label{fig:learning-data-benefit}
+\end{figure}
+
+\begin{table}[H]
+ \centering\setstretch{1.1}\footnotesize
+ \setlength{\tabcolsep}{6pt}
+ \caption{Projected \(\Delta R^2\) for five curve families at the budgets in Figure~\ref{fig:learning-data-benefit}. Total cohort: 500 plus added geometries. Dashes indicate \(R^2>1\).}
+    \label{tab:learning-budget}
+ \begin{tabular}{@{}rrrrrr@{}}
+ \toprule
+ Added geometries & Power & Exponential & Logarithmic & VAP3 & Constant \\
+ \midrule
+\multicolumn{6}{l}{Minimum quality} \\
+100 & 0.021 & 0.010 & 0.028 & 0.024 & 0.000 \\
+250 & 0.046 & 0.017 & 0.062 & 0.051 & 0.000 \\
+500 & 0.076 & 0.021 & 0.106 & 0.085 & 0.000 \\
+1,000 & 0.116 & 0.022 & 0.167 & 0.129 & 0.000 \\
+1,500 & 0.142 & 0.022 & 0.211 & 0.158 & 0.000 \\
+\midrule
+\multicolumn{6}{l}{Average quality} \\
+100 & 0.021 & 0.010 & 0.041 & 0.025 & 0.000 \\
+250 & 0.044 & 0.016 & 0.091 & 0.051 & 0.000 \\
+500 & 0.070 & 0.019 & 0.156 & 0.080 & 0.000 \\
+1,000 & 0.100 & 0.019 & -- & 0.113 & 0.000 \\
+1,500 & 0.118 & 0.019 & -- & 0.131 & 0.000 \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The forward checks do not identify a consistently superior non-constant curve
+family within the observed range. However, their projections beyond the
+available training sizes differ substantially. For 500 additional geometries,
+the projected \(R^2\) gain ranges from \(0.021\) to \(0.106\) for minimum
+quality and from \(0.019\) to \(0.156\) for average quality, depending on the
+curve family. The available data therefore provide only limited evidence about
+the future development of model performance. These projections should be
+interpreted as possible scenarios rather than reliable estimates of the benefit
+of additional geometries.
+
+\FloatBarrier
+
+\Needspace{6\baselineskip}
+\subsection{Bidirectional round-based pruning}\label{sec:pruning-results}
+
+Having examined the influence of model complexity and training-set size, the analysis now turns to the geometric input features. Bidirectional round-based pruning is used to assess whether comparable predictive performance can be maintained with a reduced set of geometric descriptors. In Figure~\ref{fig:round-based-pruning} two removal directions are compared.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=1\linewidth]{figures/corrected_results_20261006/round_based_pruning.pdf}
+	\caption{Analysis of the bidirectional staged pruning under grouped cross-validation.}
+	\label{fig:round-based-pruning}
+\end{figure}
+
+Removing the least important descriptors first preserves both targets across a broad range. With all 78 descriptors, mean \(R^2\) is 0.562, from 0.425 for minimum and 0.699 for average quality. Among the reduced stages, the highest mean, 0.578, occurs at 12 descriptors (0.432 minimum and 0.725 average). At 40 descriptors, mean \(R^2\) is 0.572 (0.433 minimum, 0.711 average). At 24 it is 0.567 (0.415 minimum, 0.719 average). Exact Top-1 is 31.0\% at 78 descriptors and reaches 32.0\% at both 24 and six descriptors. At 12 it is 29.4\%. The best regression stage therefore differs from the stages with the highest recommendation hit rate.
+
+Removing the most important descriptors first reduces mean \(R^2\) to 0.307 at 24 descriptors and 0.184 at 12. At six descriptors, mean \(R^2\) is 0.573 for least-important-first and 0.027 for most-important-first. The parameter-only endpoint is shared by both directions: \(R^2=-0.0024\) for minimum quality and 0.0322 for average quality, with mean 0.015 and Exact Top-1 of 11.4\%. The full pruning reference reaches 31.0\%. These values use the separate five-fold pruning protocol and are distinct from the nested Optuna evaluation.
+
+Taken together, the bidirectional pruning results show that predictive
+information is concentrated in a comparatively small subset of geometric
+descriptors. Thus, indicating hat many lower-ranked descriptors can be removed
+without a substantial loss of performance. This may mean that these descriptors
+provide little additional information or that their information is already
+represented by retained descriptors. The following section therefore examines
+the overlap between the descriptive Top-24 set and the remaining descriptors.
+
+
+\begin{table}[H]
+\centering\setstretch{1.1}\small
+\caption{Descriptive Top-24 geometric descriptors by mean normalised gain in the final full-data models. Mesher controls are excluded from this list.}
+\label{tab:best-pruning-features}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Feature group & Descriptors \\
+\midrule
+Small features & Edge fraction and edge count below \(0.005d\), and small-feature size estimate divided by \(d\) \\
+Body-frame box & Shortest extent divided by \(d\), and aspect ratio \\
+Complexity & Curved-entity count, face count, and B-spline curve count \\
+Edge length / \(d\) & Minimum, 1st, 5th and 10th percentiles, and median \\
+Face area / \(d^2\) & Minimum, 1st percentile, median, 95th percentile, maximum \\
+Radii / \(d\) & Minimum circle radius, and mean and maximum cylinder radius \\
+Global geometry & Surface area divided by \(d^2\), volume divided by \(d^3\), and body-to-box surface-area ratio \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\FloatBarrier
+
+
+\subsection{Analysis of the pruned descriptors}\label{sec:descriptor-overlap-results}
+
+ The descriptive Top-24 set in Table~\ref{tab:best-pruning-features} leaves 54 descriptors outside that set. Each is compared with all 24 reference descriptors using the maximum absolute Spearman correlation in Equation~\ref{eq:descriptor-overlap}.
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\linewidth]{figures/corrected_results_20261006/removed_descriptor_overlap_profile.pdf}
+	\caption{Overlap of 54 descriptors outside the Top-24 set, ranked by maximum absolute Spearman correlation with a Top-24 descriptor.}
+    \label{fig:removed-overlap-profile}
+\end{figure}
+
+Of the 54 descriptors, 31 have strong overlap (\(|\rho|\geq0.80\)), ten have moderate overlap (\(0.50\leq|\rho|<0.80\)), and 13 have limited overlap (\(|\rho|<0.50\)). All 54 correlations are defined. Figure~\ref{fig:removed-overlap-profile} ranks them from highest to lowest overlap. Each point represents one descriptor outside the descriptive Top-24 set.
+
+
+Table~\ref{tab:strong-overlap-gain} identifies the closest Top-24 counterpart for the 31 descriptors above the strong-correlation threshold. Several edge-length, face-area, and radius statistics have close counterparts in the reference set. Such overlap suggests shared information without establishing that removing a descriptor has no predictive cost.
+
+\input{strong_overlap_gain_table.tex}
+
+Figure~\ref{fig:removed-low-utility} shows the other 23 descriptors, whose strongest correlation with the Top-24 set is below 0.80. Their mean normalised gain is lower than that of the least-important Top-24 descriptor (approximately 0.712\%).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1.\linewidth,height=0.95\textheight,keepaspectratio]
+		{figures/corrected_results_20261006/removed_descriptors_low_incremental_value.pdf}
+	\caption{The 23 descriptors outside the Top-24 set without a strong retained substitute.}
+	\label{fig:removed-low-utility}
+\end{figure}
+
+The descriptive Top-24 representation has substantial correlation overlap with many of the other descriptors. The remaining descriptors have lower fitted gain, but neither this ranking nor the overlap analysis validates a reduced model. The fold-specific pruning results and the full-data gain ranking answer different questions and should be assessed separately.
+
+\FloatBarrier
+
+\Needspace{6\baselineskip}
+\subsection{SHAP-based interpretation of model predictions}
+
+The pruning analysis assesses the effect of reducing the descriptor set. SHAP addresses a complementary question by showing which inputs influence the fitted predictions and in which direction. In the following beeswarm plots, Figures~\ref{fig:shap-min-quality} and~\ref{fig:shap-avg-quality}, the features are ordered by their mean absolute SHAP value. The SHAP analysis is performed on the original full-feature models, including all 78 geometric descriptors as well as size factor and maximum refinement, rather than on the descriptive 24-descriptor gain subset discussed in Section~\ref{sec:pruning-results}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\linewidth]{figures/corrected_results_20261006/shap_summary_beeswarm_min_quality.pdf}
+	\caption{SHAP summary for the fitted full-feature minimum-quality model.}
+	\label{fig:shap-min-quality}
+\end{figure}
+
+For minimum quality, normalised minimum edge length has the largest mean absolute SHAP value, followed by normalised volume, surface area, and minimum face area. Very small minimum edge lengths often have negative contributions. The volume and area descriptors describe the fitted model's response to overall shape alongside local feature scales. Their effects can share attribution with correlated inputs and should not be read as isolated causal mechanisms.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.85\linewidth]{figures/corrected_results_20261006/shap_summary_beeswarm_avg_quality.pdf}
+	\caption{SHAP summary for the fitted full-feature average-quality model.}
+	\label{fig:shap-avg-quality}
+\end{figure}
+
+For average quality, normalised volume ranks first, followed by size factor, maximum refinement, the fraction of edges below \(0.005d\), and normalised surface area. Very low normalised volumes produce the most pronounced negative contributions. Higher size factor tends to reduce predictions, while higher maximum refinement tends to increase them. The body-to-box surface-area ratio ranks seventh for average quality and eleventh for minimum quality. These rankings describe the final fitted full-feature models.
+
+The targets share sensitivity to overall shape and small geometric features, but their SHAP rankings differ. Mesher controls are more prominent for average quality. Correlated descriptors can share attribution, and full-data explanations do not independently validate the descriptive Top-24 subset.
+
+\FloatBarrier
+
+
+\Needspace{6\baselineskip}
+\subsection{SHAP-based preference for mesher settings}
+
+While the preceding analysis identifies how individual inputs influence the predicted quality values, the following section reverses this perspective and examines which mesher settings are favoured for different geometric characteristics. Using the post-hoc procedure described in Section~\ref{sec:interpretation-protocol}, SHAP values are evaluated for the model-selected Top-1 settings across the 500 complete out-of-fold candidate grids. The resulting patterns describe global tendencies in the recommendation model rather than independently optimal parameter settings.
+
+The four setting classifiers have cross-validated accuracy / balanced accuracy of 0.798 / 0.611 (minimum-quality size factor), 0.798 / 0.674 (minimum-quality refinement), 0.750 / 0.661 (average-quality size factor), and 0.744 / 0.629 (average-quality refinement). Their descriptive Top-24 inputs were selected using the full-data gain ranking outside these classifier folds. The scores characterise exploratory surrogates and do not independently validate a feature-selection pipeline. The maps should therefore be interpreted as broad recommendation tendencies rather than deterministic parameter-selection rules.
+
+Figure~\ref{fig:shap-setting-min} shows the 12 strongest directional associations for the minimum quality target. 
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.88\linewidth]{figures/corrected_results_20261006/shap_setting_preference_min_quality.pdf}
+	\caption{SHAP-based setting-preference map for minimum quality.}
+	\label{fig:shap-setting-min}
+\end{figure}
+
+Green indicates that high descriptor values favour a parameter level, while orange indicates the opposite. Arrows show the direction and strength of the relationship. Dots indicate weak or inconsistent effects. Values are normalised within each panel.
+
+For minimum quality, high normalised small-feature size estimates favour size factor 2.0 and refinement 5, while opposing lower size factors and refinement 20. High normalised volume also favours size factor 2.0 and refinement 5. Other displayed descriptors have weaker or mixed associations. Most weaker associations should be interpreted cautiously because panel-wise normalisation expresses relative strength.
+
+Figure~\ref{fig:shap-setting-avg} presents the corresponding setting-preference map for average quality. In contrast to the minimum-quality target, the associations reveal a different pattern of geometric characteristics linked to the preferred mesher settings.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.88\linewidth]{figures/corrected_results_20261006/shap_setting_preference_avg_quality.pdf}
+	\caption{SHAP-based setting-preference map for average quality.}
+	\label{fig:shap-setting-avg}
+\end{figure}
+
+For average quality, high normalised volume strongly favours size factor 2.0 and refinement 5 while opposing size factor 0.5 and refinement 20. A high body-to-box surface-area ratio favours size factor 0.5 and opposes 2.0. Its refinement association is weaker. High normalised surface area has a weaker tendency toward the same smaller size factor. The small-feature estimate has weak associations with both parameters in this map. These differing patterns preclude a universal geometry-to-setting rule.
+
+Table~\ref{tab:shap-setting-trends} summarises the tendencies of ten geometric descriptors across the two targets. The entries follow the directional scores shown in the maps for increasing descriptor values. Arrows indicate whether larger, smaller, or intermediate parameter levels are favoured. Opposition to a particular level is stated explicitly.
+
+\begin{table}[H]
+    \centering\setstretch{1.1}
+    \small
+    \renewcommand{\arraystretch}{1.25}
+    \setlength{\tabcolsep}{5pt}
+    \caption{Summary of the geometry-dependent parameter tendencies derived from
+        the SHAP setting-preference maps.}
+    \label{tab:shap-setting-trends}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}p{2.35cm}
+        >{\raggedright\arraybackslash}p{2.35cm}
+        >{\raggedright\arraybackslash}p{2.35cm}
+        >{\raggedright\arraybackslash}p{2.35cm}@{}}
+        \toprule
+        & \multicolumn{2}{c}{Minimum quality} & \multicolumn{2}{c}{Average quality} \\
+        \cmidrule(lr){2-3}\cmidrule(l){4-5}
+        Increasing geometric property & Size factor & Max. refinement &
+        Size factor & Max. refinement \\
+        \midrule
+Volume / \(d^3\) & \(\uparrow\) toward 2.0 & \(\downarrow\) toward 5 & \(\uparrow\) toward 2.0 & \(\downarrow\) toward 5 \\
+\addlinespace[0.25em]
+Body-to-box surface-area ratio & -- & -- & \(\downarrow\) toward 0.5 & \(\leftrightarrow\) weak \\
+\addlinespace[0.25em]
+Small-feature size estimate / \(d\) & \(\uparrow\) toward 2.0 & \(\downarrow\) toward 5 & \(\leftrightarrow\) weak & \(\leftrightarrow\) weak \\
+\addlinespace[0.25em]
+Edge length: 10th percentile / \(d\) & \(\leftrightarrow\) away from 1.0 & \(\downarrow\) toward 5 & \(\uparrow\) away from 0.5 & \(\leftrightarrow\) weak \\
+\addlinespace[0.25em]
+Edge length: 5th percentile / \(d\) & \(\leftrightarrow\) weak & \(\downarrow\) away from 20 & \(\leftrightarrow\) weak & \(\leftrightarrow\) weak \\
+\addlinespace[0.25em]
+Minimum face area / \(d^2\) & \(\uparrow\) toward 2.0 & \(\leftrightarrow\) weak & -- & -- \\
+\addlinespace[0.25em]
+Face area: 95th percentile / \(d^2\) & \(\downarrow\) toward 0.5 & \(\leftrightarrow\) weak & \(\leftrightarrow\) weak & \(\leftrightarrow\) weak \\
+\addlinespace[0.25em]
+Surface area / \(d^2\) & -- & -- & \(\downarrow\) toward 0.5 & \(\leftrightarrow\) weak \\
+\addlinespace[0.25em]
+Maximum cylinder radius / \(d\) & -- & -- & \(\leftrightarrow\) toward 1.0 & \(\leftrightarrow\) weak \\
+\addlinespace[0.25em]
+Face count & \(\leftrightarrow\) toward 1.0 & \(\leftrightarrow\) weak & -- & -- \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \small
+        \(\uparrow\)/\(\downarrow\): tendency toward higher/lower parameter levels.
+        \(\leftrightarrow\): intermediate-level, mixed, or weak association.
+        ``Toward'' denotes support for a level, whereas ``away from'' denotes opposition.
+        ``Weak'' means that all three cells have absolute normalised scores below 0.20,
+        matching the dots in the maps. A dash denotes a descriptor outside the twelve
+        displayed rows for that target.
+    \end{minipage}
+\end{table}
+
+The setting-preference maps summarise exploratory associations with model-selected settings. Volume and the body-to-box surface-area ratio show different size-factor tendencies. Refinement preferences depend on target and descriptor. These summaries may guide a parameter search, but they do not replace geometry-specific evaluation of the recommended mesh.
+
+\FloatBarrier
+
+\newpage
+
+\section{Summary and outlook}
+\label{sec:summary-outlook}
+
+\Needspace{6\baselineskip}
+\subsection{Main findings}
+
+This thesis investigated whether predictions based on geometric descriptors
+can support the selection of mesher settings. The resulting workflow
+connects FreeCAD descriptor extraction, dimensionless preprocessing,
+LightGBM regression, and the ranking of a finite candidate grid. It uses
+500 ABC-derived STEP files with nine successful meshing configurations
+each. The 78 geometry descriptors and two mesher controls provide the
+inputs for separate minimum- and average-quality models. Minimum quality
+has priority in candidate ranking, with average quality breaking ties.
+
+The nested evaluation in Section~\ref{sec:nested-protocol} provides a common
+comparison of three training strategies on held-out geometry files.
+Optuna achieves pooled out-of-fold \(R^2=0.4649\) and RMSE~0.04295 for
+minimum quality, and \(R^2=0.7802\) and RMSE~0.03517 for average quality.
+These scores indicate useful predictive information, but substantial
+error remains. The diagnostics show that low observed quality tends to
+be overpredicted. A favourable predicted score therefore does not remove
+the need to generate and evaluate the recommended mesh.
+
+The clearest operational finding is the improvement over a constant-setting
+policy selected using training geometries only. Optuna increases Exact
+Top-1 from 11.4\% to 29.0\% and near-optimal Top-1 from 41.4\% to 56.0\%,
+while mean minimum-quality regret decreases from 0.03277 to 0.02456.
+The paired intervals in Table~\ref{tab:fixed-setting-baseline} support
+improvement on these endpoints within the evaluated cohort. This answers
+the research question with a qualified positive result: geometry-dependent
+predictions can improve candidate selection relative to a simple fixed
+mesher setting, under the present evaluation protocol.
+
+Broader hyperparameter search does not provide a demonstrated operational advantage over the LightGBM reference with cross-validated boosting rounds. That strategy achieves Exact Top-1 of 31.0\%, near-optimal Top-1 of 57.2\%, and mean minimum-quality regret of 0.02253. Optuna's mean regret is higher by 0.00203, with a paired interval excluding zero. Its hit-rate differences and the paired regression differences remain uncertain. A wider search is therefore not justified by a demonstrated recommendation improvement in this experiment.
+
+The supplementary analyses identify opportunities without establishing a final compact deployment model or sufficient data budget. In the separate pruning protocol, removing low-importance descriptors first yields mean \(R^2\) of 0.578 with 12 descriptors, compared with 0.562 for all 78. The reduced subsets vary by fold and target, and the descriptive Top-24 set is not a validated universal subset. SHAP highlights associations with normalised volume, small geometric features, the body-to-box surface-area ratio, and mesher controls, subject to correlated inputs. Learning curves show improvement over the measured training sizes. Forecasts beyond 450 training geometries remain conditional on the fitted families.
+
+\Needspace{6\baselineskip}
+\subsection{Scope and limitations}
+
+No external test set establishes transfer to other CAD populations. Restricting the
+cohort to complete, successful nine-setting grids also means that the
+evaluation does not measure behaviour on geometries or settings that fail
+to mesh.
+
+The reported quality targets are outputs of proprietary Dr.Q/RESS company
+software. Its internal quality formula is inaccessible, so the evaluator
+is treated as a black box. The models approximate its outputs under the
+recorded software version and meshing configuration. Changes to the software or its scoring procedure would require renewed
+validation.
+
+The minimum-quality learning curve shows little further improvement near
+the largest measured training sizes. Under the fixed 600-tree protocol,
+outer \(R^2\) changes from 0.456 at 400 training geometries to 0.451 at 450
+(Section~\ref{sec:learning-results}). This concerns prediction accuracy,
+not an increase in the measured mesh quality itself. The small change does
+not establish a permanent performance ceiling, but it also gives no evidence
+that adding more geometries alone will substantially improve this target.
+The experiment does not separate the effects of limited training data,
+the chosen descriptors, the fixed model configuration, and variability in
+the quality target.
+
+The current descriptors summarise each geometry through counts, global
+properties, and distributions of local entity sizes. They include small-feature
+indicators, but do not explicitly retain where small features occur or how
+neighbouring faces and edges interact. Different local configurations can
+therefore have similar summaries. Since minimum mesh quality is determined
+by the worst element, this loss of spatial information is a possible
+limitation. The present results do not establish that it causes the observed
+flattening of the learning curve.
+
+The training objective is another limitation. The regressors minimise
+squared prediction error, while the final decision depends on the order of
+the nine candidate settings. A lower regression error need not produce a
+better recommendation. No model trained directly to rank candidates was
+evaluated, so the results do not establish whether regression is the most
+effective approach to this selection task.
+
+Recommendation quality is measured relative to the best observed setting
+within the nine-candidate grid. This reference does not establish the best
+achievable quality across other mesher settings. Moreover, the near-optimal
+hit rates depend on the illustrative absolute tolerance of \(0.02\)
+(Section~\ref{sec:recommendation-protocol}). This threshold has not been
+calibrated to an application, and its influence on the reported hit rates
+and comparisons between models has not been systematically assessed.
+
+\Needspace{6\baselineskip}
+\subsection{Outlook}
+
+A first extension should strengthen the data and evaluation design.
+An independently collected test cohort should
+then assess transfer beyond the present ABC-derived files, including
+geometries with incomplete grids or meshing failures.
+
+The recommendation workflow can also be evaluated as a shortlist rather
+than a single unverified choice. In the retrospective budget analysis,
+meshing the three highest-ranked candidates and selecting the best observed
+result reduces mean minimum-quality loss from 0.02456 to 0.00846 and raises
+the share within 0.02 of the grid optimum from 56.0\% to 84.2\%. This is
+evidence within the stored grid, not a measured computational saving.
+A prospective experiment should record meshing time, descriptor-extraction
+cost, failures, and the quality of the selected mesh, and compare the
+shortlist with the fixed-setting policy and a full nine-setting search.
+
+Further work should assess recommendation quality and prediction uncertainty
+together, particularly for geometries outside the dense central target
+range. Such evidence could define when a recommendation is accepted and
+when additional candidates require evaluation.
+
+A sensitivity analysis should report near-optimal Top-1 and Top-3 rates
+over a range of quality-loss tolerances. This would show whether the
+comparisons between models remain consistent under stricter or more lenient
+definitions of near-optimality. Regret should remain part of the comparison
+because it reports the loss without choosing a tolerance. Such an analysis
+would assess sensitivity to the reporting threshold. An application-specific
+acceptance criterion would still require separate justification.
+
+To investigate the limited gains for minimum-quality prediction, larger
+training cohorts should be compared with an enriched geometric
+representation. Candidate additions include local wall thickness, distances
+between nearby surfaces, angles between adjacent faces, and curvature near
+small features. If element-level quality values and positions can be
+exported, the lowest-quality elements should also be located within each
+mesh and related to nearby CAD faces, edges, and local features. Repeated
+patterns could guide the development of descriptors that capture these
+regions before meshing. Element locations and measured qualities would
+serve only to develop and assess the descriptors. Prediction for a new
+geometry must use information available from its CAD representation.
+Such descriptors could help distinguish local configurations
+that the current summaries treat similarly. Their benefit should be tested
+by comparing the existing inputs with the enriched inputs on the same
+held-out geometries and at the same training sizes. Descriptor selection and
+any feature reduction must remain inside the training folds. Larger cohorts
+would also test the projected learning-curve gains. Neither extension can
+be assumed to overcome the observed flattening.
+
+A complementary experiment should compare the regression-based ranking
+with a model trained directly on the relative order of settings, for example
+a LambdaMART ranker~\cite{Burges2010}. Each geometry would form one ranking
+group containing its nine candidates, with the observed minimum-quality
+ordering and the existing average-quality tie-breaking rule defining the
+training preferences. The comparison should use the same outer folds,
+inputs, candidate grids, and comparable tuning budgets. Model selection
+should focus on recommendation outcomes within the inner folds, and the
+held-out comparison should report Exact Top-1, near-optimal Top-1, and
+minimum-quality regret. This would test whether learning the ordering
+directly improves selection without requiring equally accurate predictions
+of absolute quality values. A ranking score alone would still not establish
+that the selected mesh has acceptable quality.
+
+The mesher candidate space should also be extended beyond the present
+\(3\times3\) grid. Additional size-factor and maximum-refinement values
+could test whether better settings lie between or outside the sampled
+levels. After collecting the additional meshing results, all recommendation
+policies should be reassessed against the best observed setting in the
+expanded grid. This would distinguish improvements in candidate ranking
+from improvements made possible by offering more suitable settings.
+
+\begingroup
+\setstretch{1.1}
+\setlength{\bibitemsep}{0pt}
+\appto\bibsetup{\interlinepenalty=10000\relax}
+\printbibliography
+\endgroup
+
+\end{document}
+
+	

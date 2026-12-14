@@ -1,0 +1,32 @@
+{
+  "rows_total": 5294,
+  "rows_successful": 4501,
+  "rows_failed": 792,
+  "rows_other": 1,
+  "success_rate": 0.8502077823951644,
+  "geometries_total": 590,
+  "geometries_with_quality": 501,
+  "complete_geometries": 500,
+  "incomplete_geometries": 1,
+  "parameter_combinations": 9,
+  "model_features": 125,
+  "geometric_features": 123,
+  "min_quality": {
+    "mean": 0.14549163489730235,
+    "std": 0.058721746747249184,
+    "min": 0.0001179806732813,
+    "q25": 0.106643502917973,
+    "median": 0.1591598877621094,
+    "q75": 0.1863846017942131,
+    "max": 0.3846078372234279
+  },
+  "avg_quality": {
+    "mean": 0.5768573841424404,
+    "std": 0.07500557777897802,
+    "min": 0.009842016398501,
+    "q25": 0.5844424980091341,
+    "median": 0.5947453361345335,
+    "q75": 0.6064670832982759,
+    "max": 0.6815683959989561
+  }
+}

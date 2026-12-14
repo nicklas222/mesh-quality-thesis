@@ -1,0 +1,17 @@
+% Include at the desired location with:
+%   \input{figures/ml_workflow}
+%
+% Required in the document preamble:
+%   \usepackage{graphicx}
+%   \usepackage{tikz}
+%   \usetikzlibrary{arrows.meta,positioning}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.98\linewidth}{!}{%
+        \input{figures/ml_workflow_tikz}%
+    }
+    \caption{Workflow from CAD preprocessing and mesh generation to quality
+    prediction and model comparison.}
+    \label{fig:ml-workflow}
+\end{figure}

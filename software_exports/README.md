@@ -7,4 +7,4 @@ The available tables are CSV files, which can be imported into Excel. They are r
 - `source_results/` contains historical model input and output tables. These predate the corrected run and should not be mixed with its evaluation.
 - `corrected_data_for_review/` contains the corrected 4,500-row raw and normalised matrices and the ordered model inputs used in the current corrected analysis. Its README documents the versions and hashes. The corrected raw matrix is not an untouched software export.
 
-The original STEP cohort and complete original export are not available in this package. The provenance and corrections described in the corrected run should be consulted before reproducing results. Confirm permission to publish software exports and derived data.
+The original STEP cohort and complete original export are not available in this package. The provenance and corrections described in the corrected run should be consulted before reproducing results.

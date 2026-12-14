@@ -1,0 +1,14 @@
+{
+  "logged_attempts": 5294,
+  "geometries": 590,
+  "successful_runs": 4501,
+  "failed_runs": 792,
+  "skipped_rows": 1,
+  "complete_geometries": 500,
+  "partial_geometries": 1,
+  "all_failed_geometries": 88,
+  "skipped_geometries": 1,
+  "features_with_any_missingness": 33,
+  "maximum_descriptor_missing_fraction": 0.9241516966067864,
+  "target_spearman": 0.38408919242374134
+}

@@ -1,0 +1,23 @@
+display_order,feature,label,group
+1,feature_small_edge_ratio_lt_0_005_bbox,"Small-edge ratio
+(<0.5% bbox)",geometry descriptor
+2,feature_small_edge_ratio_lt_0_001_bbox,"Small-edge ratio
+(<0.1% bbox)",geometry descriptor
+3,feature_bbox_aspect_ratio,BBox aspect ratio,geometry descriptor
+4,feature_small_feature_ratio_to_bbox,"Small-feature ratio
+/ bbox",geometry descriptor
+5,feature_face_aspect_proxy_mean,"Mean face-aspect
+proxy",geometry descriptor
+6,feature_curved_entity_count,Curved-entity count,geometry descriptor
+7,feature_file_size_bytes,STEP file size,geometry descriptor
+8,feature_bbox_min_x,BBox minimum x,geometry descriptor
+9,feature_bbox_min_y,BBox minimum y,geometry descriptor
+10,feature_bbox_dx,BBox extent x,geometry descriptor
+11,feature_bbox_max_x,BBox maximum x,geometry descriptor
+12,feature_bbox_dz,BBox extent z,geometry descriptor
+13,feature_bbox_max_z,BBox maximum z,geometry descriptor
+14,feature_edge_length_min,Minimum edge length,geometry descriptor
+15,feature_face_area_p10,Face area p10,geometry descriptor
+16,feature_edge_length_median,Median edge length,geometry descriptor
+17,feature_edge_length_p90,Edge length p90,geometry descriptor
+18,feature_face_area_max,Face area max,geometry descriptor

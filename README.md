@@ -1,43 +1,53 @@
-# Mesh quality prediction: thesis reproducibility package
+# Mesh quality prediction: thesis code and data
 
-This package contains the code, prepared inputs, experimental protocols and saved outputs associated with the thesis analysis. The primary analysis uses the corrected run under `LightGBM&XGBoost Pipeline/outputs/scale_invariance_corrected_20261006/`. It contains two quality targets (minimum and average mesh quality), geometry descriptors and meshing settings.
+This repository contains the available code, extracted tables, training data, experimental protocols and results for the thesis on predicting tetrahedral mesh quality and recommending meshing settings. The main analysis contains 500 geometries, nine settings per geometry, and separate models for minimum and average quality.
 
-## Contents
+## Repository structure
 
-- `LightGBM&XGBoost Pipeline/outputs/scale_invariance_corrected_20261006/`: corrected input matrices, nested evaluation and Optuna study database, stored predictions, models, learning curves, protocols, scripts and figures.
-- `LightGBM&XGBoost Pipeline/mesh_parameter_ml/`: Python package, configuration, scripts and tests for the separate Gmsh pipeline. Its data directory is not included.
-- `LightGBM&XGBoost Pipeline/Datengenerierung_Skripte/`: available geometry feature and data preparation scripts.
-- `requirements-lock.txt`: recorded Python environment. The editable package path is relative to the repository root.
+- `LightGBM&XGBoost Pipeline/Datengenerierung_Skripte/` contains the Dr.Q/RESS batch script, the FreeCAD STEP feature extraction script, the scripts used to combine the tables, and the original training and audit scripts. Its README describes their original execution sequence.
+- `software_exports/raw/drq_batches/` contains the available batch tables, geometry feature exports and associated manifests. `software_exports/corrected_data_for_review/` contains the corrected raw and dimensionless matrices and ordered inputs. `software_exports/README.md` explains the contents.
+- `LightGBM&XGBoost Pipeline/outputs/scale_invariance_corrected_20261006/` contains the corrected study data, analysis scripts, grouped folds, Optuna database, saved predictions, models, learning curves and result tables. This is the data source for the script below.
+- `correction_scripts/` contains the available scripts and records for the corrections to the raw and dimensionless datasets. These are historical scripts with original paths and are provided alongside the already corrected CSVs.
+- `figure_sources/` contains available Python, TikZ and tabular sources for figures used in the thesis.
+- `file_manifest.csv` lists the included scripts, data tables and related files with SHA-256 checksums.
+- `historical_archive/` contains additional scripts and tabular outputs from earlier evaluations. These are retained for provenance and are distinct from the corrected study.
+- `LightGBM&XGBoost Pipeline/mesh_parameter_ml/` is the separately developed Gmsh pipeline with its source code, configuration, scripts, tests and available tabular data. It is not a replacement for the Dr.Q/RESS study.
 
-The training matrix is `LightGBM&XGBoost Pipeline/outputs/scale_invariance_corrected_20261006/data/source_results/model_metrics/quality_training_dataset_used.csv`. The associated feature lists are in the same folder. Saved study and evaluation outputs are in `analysis/` and the learning curve inputs, subsets and results are in `learning_curves/`.
+CSV files can be imported into Excel. Dr.Q/RESS output and FreeCAD features were merged and subsequently corrected and normalised, so batch exports, historical tables and corrected training data represent different stages. Use the corrected matrix for the main study.
 
-## Setup
+## Installation
 
-From the repository root, use a compatible Python environment and run:
+The recorded environment uses Python 3.12. From the repository root in PowerShell:
 
-```bash
-python -m venv .venv
-# Activate the virtual environment for your platform.
-python -m pip install -r requirements-lock.txt
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 ```
 
-The lock records the versions from the original environment. Availability may vary by operating system and Python version. For the separate pipeline, see its own README and `pyproject.toml`.
+The lock records the original environment and includes the editable local Gmsh package. Installation of optional CAD and meshing software is not necessary to train from the supplied CSVs.
 
-## Entry points
+## Train and inspect results from the CSVs
 
-```bash
-python "LightGBM&XGBoost Pipeline/outputs/scale_invariance_corrected_20261006/analysis/run_optuna_nested_evaluation.py" --help
-python "LightGBM&XGBoost Pipeline/outputs/scale_invariance_corrected_20261006/learning_curves/code/analyse_learning_curves.py" --help
+Run the fixed 600-tree reference protocol:
+
+```powershell
+.venv\Scripts\python.exe reproduce_from_csv.py
 ```
 
-The Optuna script uses the included SQLite study database and can resume and modify the studies and result files. Work on a copy when preserving the archived results. See each script and the saved protocol before running an experiment. Parallel optimisation can produce different trial orders despite fixed seeds.
+The script checks the 4,500 rows, 500 geometry groups, nine settings per geometry and ordered list of 80 inputs. It trains two LightGBM models in each of ten geometry-grouped outer folds. Missing feature values are imputed using the training fold only. It prints pooled out-of-fold R², RMSE and MAE for both targets, plus exact Top-1, near-optimal Top-1 (within 0.02 quality units) and mean regret for the minimum-quality recommendation. Ranking uses predicted minimum quality, followed by predicted average quality to break ties, as in the archived evaluation. Predictions, geometry-level recommendations, metrics, a JSON summary and a prediction plot are saved in a new timestamped folder under `reproduction_runs/`. This is the **Fixed 600 reference**, not the tuned Optuna result. It does not regenerate the full learning-curve, pruning or SHAP analyses.
 
-## Scope and limitations
+To rerun the nested Optuna study with the archived script and the original trial budgets:
 
-This is an archive of the available analysis, not a fully portable one-command reproduction. The original 500 STEP files and a complete original export are not included. Regenerating the original mesh-quality values requires access to the relevant CAD inputs and the proprietary Dr.Q/RESS software and its configuration. Some historical helper scripts refer to local paths, external files or desktop tools and need adaptation. The package does not include a licence grant for third-party datasets, software or derived data. Check permission to publish the included data and model outputs before making the repository public. No licence for this repository has been selected.
+```powershell
+.venv\Scripts\python.exe reproduce_from_csv.py --mode optuna
+```
 
-The original analysis and ancillary scripts are retained for transparency. Some README files describe historical project states and local file paths. The current thesis should be consulted for the final interpretation and evaluation protocol.
+This runs a separate fresh study in a new output directory. It uses 50 sampled trials per target and outer fold and 100 per full-data study, in addition to the reference trial. It can take substantial time and prints the resulting pooled metrics and recommendations. For a smaller functional check, add `--nested-trials 1 --final-trials 1`; this is not the thesis protocol. Parallel trial ordering and software or hardware differences can change the results. The archived database and tables remain untouched.
 
-## Software and tabular exports
+The original learning-curve and pruning scripts and the saved inputs and outputs are in the corrected study folder. Their saved results and scripts can be examined independently; the new entry point does not claim to rerun every analysis.
 
-See `software_exports/README.md` for the available Dr.Q/RESS and geometry feature tables, historical outputs, corrected matrices and their provenance. These are CSV files suitable for import into Excel. The SHA256 manifest records the copied files.
+## Reproducing data generation
+
+The supplied script in `Datengenerierung_Skripte/01_drq_batch/` was run in Dr.Q/RESS. `02_step_feature_analysis/analyze_step_features.py` extracts geometric descriptors using FreeCAD Python. The scripts in `03_merge_training_csv/` select complete successful geometries and combine Dr.Q results with the geometric features. The corrected input matrices in the study folder are the starting point for the CSV training script.
+
+The original 500 STEP files and a complete original export are not present in the available project archive. Running the original data generation from geometry therefore also requires the original cohort, Dr.Q/RESS and FreeCAD. Some historical scripts refer to machine-specific paths and must be configured for the local environment. Parallel Optuna trial ordering is not fixed by a seed alone.

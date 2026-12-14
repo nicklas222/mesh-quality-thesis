@@ -1,0 +1,6 @@
+column,unique_values
+target_quality,0
+refinement_angle_degrees,1
+num_elements,0
+element_cost_norm,1
+feature_error,0
