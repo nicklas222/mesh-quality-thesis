@@ -25,9 +25,6 @@ Dieser Ordner sammelt die Skripte, die fuer die Dr.Q-Datengenerierung und den Au
   - `train_lgbm_mesher_recommender.py`
   - Training, Ranking-Evaluation und atypical-geometry audit. Das ist nicht direkt Datengenerierung, aber wichtig zur Kontrolle der erzeugten CSV.
 
-- `support_mesh_parameter_ml/`
-  - Ausgewaehlte Projektmodule und Configs, falls du spaeter die Paketfunktionen nachvollziehen willst.
-
 ## Typischer Ablauf
 
 1. In Dr.Q STEP-Dateien plus `drq_mesh_batch_fixed.py` hochladen.

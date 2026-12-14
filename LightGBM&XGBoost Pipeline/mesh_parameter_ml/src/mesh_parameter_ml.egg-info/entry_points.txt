@@ -1,2 +1,0 @@
-[console_scripts]
-meshml = mesh_parameter_ml.cli:main

@@ -11,7 +11,6 @@ This repository contains the available code, extracted tables, training data, ex
 - `figure_sources/` contains available Python, TikZ and tabular sources for figures used in the thesis.
 - `file_manifest.csv` lists the included scripts, data tables and related files with SHA-256 checksums.
 - `historical_archive/` contains additional scripts and tabular outputs from earlier evaluations. These are retained for provenance and are distinct from the corrected study.
-- `LightGBM&XGBoost Pipeline/mesh_parameter_ml/` is the separately developed Gmsh pipeline with its source code, configuration, scripts, tests and available tabular data. It is not a replacement for the Dr.Q/RESS study.
 
 CSV files can be imported into Excel. Dr.Q/RESS output and FreeCAD features were merged and subsequently corrected and normalised, so batch exports, historical tables and corrected training data represent different stages. Use the corrected matrix for the main study.
 
@@ -24,7 +23,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 ```
 
-The lock records the original environment and includes the editable local Gmsh package. Installation of optional CAD and meshing software is not necessary to train from the supplied CSVs.
+The lock records the Python environment used for the analysis. Installation of CAD and meshing software is not necessary to train from the supplied CSVs.
 
 ## Train and inspect results from the CSVs
 
