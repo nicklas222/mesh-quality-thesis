@@ -137,9 +137,34 @@ def optuna_run(out, nested_trials, final_trials):
     print(json.dumps(results["recommendations"], indent=2))
 
 
+def supplementary_runs(out, *, learning, pruning):
+    """Run archived fixed-600 analyses in a separate, initially empty study."""
+    work = out / "supplementary_study"
+    source = work / "data/source_results/model_metrics"
+    source.mkdir(parents=True)
+    for name in ("quality_training_dataset_used.csv", "used_model_features.csv"):
+        shutil.copy2(INPUT / name, source / name)
+    # Historical path resolution searches parent folders for this marker.
+    (out / "project_paths.json").write_text("{}\n", encoding="utf-8")
+    for name in ("normalize_dataset.py", "runtime_paths.py", "retrain_learning_curves.py", "retrain_pruning.py"):
+        shutil.copy2(ARCHIVE / name, work / name)
+    shutil.copytree(ARCHIVE / "learning_curves/code", work / "learning_curves/code",
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    if learning:
+        print("\nTraining learning curves (10 folds, 3 repetitions and 8 sizes).", flush=True)
+        subprocess.run([sys.executable, str(work / "retrain_learning_curves.py")], cwd=work, check=True)
+        subprocess.run([sys.executable, str(work / "learning_curves/code/analyse_learning_curves.py")], cwd=work, check=True)
+        print("Learning curve results:", work / "learning_curves/results", flush=True)
+    if pruning:
+        print("\nTraining bidirectional feature pruning (5 folds).", flush=True)
+        subprocess.run([sys.executable, str(work / "retrain_pruning.py")], cwd=work, check=True)
+        metrics = work / "analysis/derived/bidirectional_pruning_metrics.csv"
+        print(pd.read_csv(metrics).to_string(index=False), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("fixed", "optuna"), default="fixed")
+    parser.add_argument("--mode", choices=("fixed", "optuna", "learning", "pruning", "all"), default="fixed")
     parser.add_argument("--output", type=Path, help="New output directory (must not already exist)")
     parser.add_argument("--nested-trials", type=int, default=50)
     parser.add_argument("--final-trials", type=int, default=100)
@@ -155,8 +180,10 @@ def main():
     print(f"2. Running {args.mode} training and evaluation", flush=True)
     if args.mode == "fixed":
         fixed_run(data, features, out)
-    else:
+    if args.mode in ("optuna", "all"):
         optuna_run(out, args.nested_trials, args.final_trials)
+    if args.mode in ("learning", "pruning", "all"):
+        supplementary_runs(out, learning=args.mode in ("learning", "all"), pruning=args.mode in ("pruning", "all"))
     print(f"\n3. Results saved in: {out}", flush=True)
 
 

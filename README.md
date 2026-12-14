@@ -34,7 +34,7 @@ Run the fixed 600-tree reference protocol:
 .venv\Scripts\python.exe reproduce_from_csv.py
 ```
 
-The script checks the 4,500 rows, 500 geometry groups, nine settings per geometry and ordered list of 80 inputs. It trains two LightGBM models in each of ten geometry-grouped outer folds. Missing feature values are imputed using the training fold only. It prints pooled out-of-fold R², RMSE and MAE for both targets, plus exact Top-1, near-optimal Top-1 (within 0.02 quality units) and mean regret for the minimum-quality recommendation. Ranking uses predicted minimum quality, followed by predicted average quality to break ties, as in the archived evaluation. Predictions, geometry-level recommendations, metrics, a JSON summary and a prediction plot are saved in a new timestamped folder under `reproduction_runs/`. This is the **Fixed 600 reference**, not the tuned Optuna result. It does not regenerate the full learning-curve, pruning or SHAP analyses.
+The script checks the 4,500 rows, 500 geometry groups, nine settings per geometry and ordered list of 80 inputs. It trains two LightGBM models in each of ten geometry-grouped outer folds. Missing feature values are imputed using the training fold only. It prints pooled out-of-fold R², RMSE and MAE for both targets, plus exact Top-1, near-optimal Top-1 (within 0.02 quality units) and mean regret for the minimum-quality recommendation. Ranking uses predicted minimum quality, followed by predicted average quality to break ties, as in the archived evaluation. Predictions, geometry-level recommendations, metrics, a JSON summary and a prediction plot are saved in a new timestamped folder under `reproduction_runs/`. This is the **Fixed 600 reference**, not the tuned Optuna result. It does not by itself regenerate the learning-curve, pruning or SHAP analyses.
 
 To rerun the nested Optuna study with the archived script and the original trial budgets:
 
@@ -44,7 +44,15 @@ To rerun the nested Optuna study with the archived script and the original trial
 
 This runs a separate fresh study in a new output directory. It uses 50 sampled trials per target and outer fold and 100 per full-data study, in addition to the reference trial. It can take substantial time and prints the resulting pooled metrics and recommendations. For a smaller functional check, add `--nested-trials 1 --final-trials 1`; this is not the thesis protocol. Parallel trial ordering and software or hardware differences can change the results. The archived database and tables remain untouched.
 
-The original learning-curve and pruning scripts and the saved inputs and outputs are in the corrected study folder. Their saved results and scripts can be examined independently; the new entry point does not claim to rerun every analysis.
+To train the learning curves and bidirectional feature pruning from the CSVs, either separately or after the nested Optuna study, use:
+
+```powershell
+.venv\Scripts\python.exe reproduce_from_csv.py --mode learning
+.venv\Scripts\python.exe reproduce_from_csv.py --mode pruning
+.venv\Scripts\python.exe reproduce_from_csv.py --mode all
+```
+
+Each command creates a new run directory. `all` runs nested Optuna, then learning curves and pruning. It is computationally intensive because it trains many models. The learning mode also fits and plots the learning-curve models, and pruning prints the per-stage metrics. The SHAP and other interpretation scripts and their saved inputs and outputs are provided separately in the corrected study folder and are not executed by `all`.
 
 ## Reproducing data generation
 
